@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "created": "2026-03-21",
+    "updated": "2026-03-21",
+    "purpose": "Skill trigger accuracy testing — verify each skill fires on the right prompts and does NOT fire on wrong ones",
+    "method": "Anthropic skill-creator methodology",
+    "changelog": "Removed ci-benchmark (merged into ci-eval). Added 2 trigger prompts per skill for new trigger phrases. Reviewed all prompts for realism and near-miss quality."
+  },
+  "skills": {
+    "ci-culprit-scout": {
+      "should_trigger": [
+        "CI failed on https://github.com/acme/api/actions/runs/12345 — can you figure out what happened?",
+        "Here's the error output from our build:\n\nERROR: markupsafe==3.0.3 has no wheel for current platform\nCommand 'uv sync --all-extras' returned exit code 2\n\nWhat broke?",
+        "Is test_websocket_reconnect flaky? It fails on main about half the time but passes on retries.",
+        "The build is broken on main — triage this for me.",
+        "Why did this CI run fail? https://github.com/org/repo/actions/runs/98765"
+      ],
+      "should_not_trigger": [
+        "What's our overall CI failure rate for the last 30 days? Which jobs fail the most?",
+        "Set up PostHog CI metrics tracking for our repo so we can monitor build health.",
+        "Help me write a GitHub Actions workflow that runs pytest on push to main."
+      ]
+    },
+    "ci-health": {
+      "should_trigger": [
+        "How is our CI doing? Are there any flaky tests we should look at?",
+        "Which CI jobs on the main branch have the highest failure rate over the last month?",
+        "Is our build reliability getting better or worse? Show me the trend.",
+        "Find the flakiest tests in our CI — which ones fail intermittently?",
+        "What are our failure patterns over time? Any jobs getting worse?"
+      ],
+      "should_not_trigger": [
+        "The build just failed on my PR — here's the error: TypeError: cannot read property 'split' of undefined. What went wrong?",
+        "I want to add PostHog tracking to our CI pipeline so we can see failure metrics.",
+        "Run the triage agent against 20 open-source repos and report accuracy."
+      ]
+    },
+    "ci-instrument": {
+      "should_trigger": [
+        "Set up PostHog CI metrics for this repo. We want to track build failures and flaky tests.",
+        "I want to add CI analytics — track our build failures in PostHog and set up Slack alerts when things break.",
+        "Add PostHog to our GitHub Actions so /ci-health and /ci-culprit-scout have data to work with.",
+        "Set up CI monitoring for this repo — I want to see when builds break.",
+        "I want CI analytics — can you instrument our pipeline?"
+      ],
+      "should_not_trigger": [
+        "Why did the deploy fail on the staging environment? Here's the Actions URL.",
+        "What's our CI failure rate trend? Are we getting better?",
+        "How accurate is the triage agent at classifying failures?"
+      ]
+    },
+    "ci-eval": {
+      "should_trigger": [
+        "How accurate is the CI triage agent? Run it against our labeled test fixtures and show me a confusion matrix.",
+        "Score the classifier against the ground truth labels in evals/labeled/manifest.json.",
+        "Evaluate the triage pipeline — run the scripts on the test fixtures and compare classifications to expected results.",
+        "Benchmark the agent against real failures from 20 open-source repos — Python, Rust, Go, everything.",
+        "Test how well the agent works on repos it has never seen. Use the benchmark-repos.json config.",
+        "Benchmark the agent — I want to see how it handles diverse real-world CI failures.",
+        "Test the agent against real repos and tell me where it gets confused."
+      ],
+      "should_not_trigger": [
+        "The build failed with an OOM error — what category is that?",
+        "Set up a CI health dashboard in PostHog.",
+        "How is CI doing overall? Show me failure rates by job."
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "repos": [
+    { "name": "pytorch/pytorch", "count": 10 },
+    { "name": "grafana/grafana", "count": 10 },
+    { "name": "vercel/next.js", "count": 10 },
+    { "name": "pandas-dev/pandas", "count": 5 },
+    { "name": "pydantic/pydantic", "count": 5 },
+    { "name": "tiangolo/fastapi", "count": 5 },
+    { "name": "prisma/prisma", "count": 5 },
+    { "name": "astral-sh/ruff", "count": 5 },
+    { "name": "tokio-rs/tokio", "count": 5 },
+    { "name": "apache/kafka", "count": 5 }
+  ]
+}

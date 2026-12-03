@@ -1,0 +1,165 @@
+﻿2026-03-19T11:51:02.1460577Z Current runner version: '2.332.0'
+2026-03-19T11:51:02.1536408Z ##[group]Runner Image Provisioner
+2026-03-19T11:51:02.1537713Z Hosted Compute Agent
+2026-03-19T11:51:02.1538580Z Version: 20260213.493
+2026-03-19T11:51:02.1539436Z Commit: 5c115507f6dd24b8de37d8bbe0bb4509d0cc0fa3
+2026-03-19T11:51:02.1540597Z Build Date: 2026-02-13T00:28:41Z
+2026-03-19T11:51:02.1541602Z Worker ID: {9678f293-9975-47ae-aa9f-352d4c8aae9e}
+2026-03-19T11:51:02.1563340Z Azure Region: eastus2
+2026-03-19T11:51:02.1564186Z ##[endgroup]
+2026-03-19T11:51:02.1566247Z ##[group]Operating System
+2026-03-19T11:51:02.1567285Z Ubuntu
+2026-03-19T11:51:02.1567967Z 24.04.3
+2026-03-19T11:51:02.1568683Z LTS
+2026-03-19T11:51:02.1569286Z ##[endgroup]
+2026-03-19T11:51:02.1570175Z ##[group]Runner Image
+2026-03-19T11:51:02.1570965Z Image: ubuntu-24.04
+2026-03-19T11:51:02.1571728Z Version: 20260309.50.1
+2026-03-19T11:51:02.1573988Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260309.50/images/ubuntu/Ubuntu2404-Readme.md
+2026-03-19T11:51:02.1576453Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260309.50
+2026-03-19T11:51:02.1577860Z ##[endgroup]
+2026-03-19T11:51:02.1579498Z ##[group]GITHUB_TOKEN Permissions
+2026-03-19T11:51:02.1603249Z Contents: read
+2026-03-19T11:51:02.1604197Z Issues: write
+2026-03-19T11:51:02.1604951Z Metadata: read
+2026-03-19T11:51:02.1605900Z ##[endgroup]
+2026-03-19T11:51:02.1608832Z Secret source: Actions
+2026-03-19T11:51:02.1609872Z Prepare workflow directory
+2026-03-19T11:51:02.2359895Z Prepare all required actions
+2026-03-19T11:51:02.2415777Z Getting action download info
+2026-03-19T11:51:02.6485795Z Download action repository 'actions/checkout@v4' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+2026-03-19T11:51:02.7887077Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-03-19T11:51:02.9913573Z Complete job name: Backend Lint
+2026-03-19T11:51:03.0622927Z ##[group]Run actions/checkout@v4
+2026-03-19T11:51:03.0623805Z with:
+2026-03-19T11:51:03.0624288Z   repository: example-org/example-app
+2026-03-19T11:51:03.0625086Z   token: ***
+2026-03-19T11:51:03.0625499Z   ssh-strict: true
+2026-03-19T11:51:03.0625930Z   ssh-user: git
+2026-03-19T11:51:03.0626378Z   persist-credentials: true
+2026-03-19T11:51:03.0626860Z   clean: true
+2026-03-19T11:51:03.0627298Z   sparse-checkout-cone-mode: true
+2026-03-19T11:51:03.0627812Z   fetch-depth: 1
+2026-03-19T11:51:03.0628245Z   fetch-tags: false
+2026-03-19T11:51:03.0628675Z   show-progress: true
+2026-03-19T11:51:03.0629133Z   lfs: false
+2026-03-19T11:51:03.0629522Z   submodules: false
+2026-03-19T11:51:03.0629955Z   set-safe-directory: true
+2026-03-19T11:51:03.0630584Z ##[endgroup]
+2026-03-19T11:51:03.2760040Z Syncing repository: example-org/example-app
+2026-03-19T11:51:03.2763143Z ##[group]Getting Git version info
+2026-03-19T11:51:03.2764583Z Working directory is '/home/runner/work/ci-observability-demo/ci-observability-demo'
+2026-03-19T11:51:03.2766399Z [command]/usr/bin/git version
+2026-03-19T11:51:03.2767252Z git version 2.53.0
+2026-03-19T11:51:03.2769744Z ##[endgroup]
+2026-03-19T11:51:03.2776143Z Temporarily overriding HOME='/home/runner/work/_temp/51e733b0-cc0b-4c54-a628-487edd8f2cbb' before making global git config changes
+2026-03-19T11:51:03.2778582Z Adding repository directory to the temporary git global config as a safe directory
+2026-03-19T11:51:03.2780813Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-observability-demo/ci-observability-demo
+2026-03-19T11:51:03.2784170Z Deleting the contents of '/home/runner/work/ci-observability-demo/ci-observability-demo'
+2026-03-19T11:51:03.2786759Z ##[group]Initializing the repository
+2026-03-19T11:51:03.2788102Z [command]/usr/bin/git init /home/runner/work/ci-observability-demo/ci-observability-demo
+2026-03-19T11:51:03.2789761Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-03-19T11:51:03.2791435Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-03-19T11:51:03.2793225Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-03-19T11:51:03.2794836Z hint: call:
+2026-03-19T11:51:03.2795455Z hint:
+2026-03-19T11:51:03.2796227Z hint: 	git config --global init.defaultBranch <name>
+2026-03-19T11:51:03.2797244Z hint:
+2026-03-19T11:51:03.2798268Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-03-19T11:51:03.2799976Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-03-19T11:51:03.2801242Z hint:
+2026-03-19T11:51:03.2801876Z hint: 	git branch -m <name>
+2026-03-19T11:51:03.2802915Z hint:
+2026-03-19T11:51:03.2803964Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-03-19T11:51:03.2805849Z Initialized empty Git repository in /home/runner/work/ci-observability-demo/ci-observability-demo/.git/
+2026-03-19T11:51:03.2808882Z [command]/usr/bin/git remote add origin https://github.com/example-org/example-app
+2026-03-19T11:51:03.2811560Z ##[endgroup]
+2026-03-19T11:51:03.2812967Z ##[group]Disabling automatic garbage collection
+2026-03-19T11:51:03.2814085Z [command]/usr/bin/git config --local gc.auto 0
+2026-03-19T11:51:03.2816338Z ##[endgroup]
+2026-03-19T11:51:03.2817420Z ##[group]Setting up auth
+2026-03-19T11:51:03.2818574Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-03-19T11:51:03.2822611Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-03-19T11:51:03.2900651Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-03-19T11:51:03.2907975Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-03-19T11:51:03.3209904Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-03-19T11:51:03.3239259Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-03-19T11:51:03.3621947Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-03-19T11:51:03.3627289Z ##[endgroup]
+2026-03-19T11:51:03.3628380Z ##[group]Fetching the repository
+2026-03-19T11:51:03.3630965Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8e0faa93d2822e4e6236614ab4634a202789f665:refs/remotes/origin/main
+2026-03-19T11:51:04.1487108Z From https://github.com/example-org/example-app
+2026-03-19T11:51:04.1488751Z  * [new ref]         8e0faa93d2822e4e6236614ab4634a202789f665 -> origin/main
+2026-03-19T11:51:04.1492443Z ##[endgroup]
+2026-03-19T11:51:04.1493902Z ##[group]Determining the checkout info
+2026-03-19T11:51:04.1495505Z ##[endgroup]
+2026-03-19T11:51:04.1496498Z [command]/usr/bin/git sparse-checkout disable
+2026-03-19T11:51:04.1499480Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-03-19T11:51:04.1503686Z ##[group]Checking out the ref
+2026-03-19T11:51:04.1505522Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-03-19T11:51:04.2400131Z Switched to a new branch 'main'
+2026-03-19T11:51:04.2401326Z branch 'main' set up to track 'origin/main'.
+2026-03-19T11:51:04.2405307Z ##[endgroup]
+2026-03-19T11:51:04.2436243Z [command]/usr/bin/git log -1 --format=%H
+2026-03-19T11:51:04.2464344Z 8e0faa93d2822e4e6236614ab4634a202789f665
+2026-03-19T11:51:04.2812315Z ##[group]Run actions/setup-python@v5
+2026-03-19T11:51:04.2813487Z with:
+2026-03-19T11:51:04.2814303Z   python-version: 3.12
+2026-03-19T11:51:04.2815258Z   check-latest: false
+2026-03-19T11:51:04.2816455Z   token: ***
+2026-03-19T11:51:04.2817323Z   update-environment: true
+2026-03-19T11:51:04.2818364Z   allow-prereleases: false
+2026-03-19T11:51:04.2819366Z   freethreaded: false
+2026-03-19T11:51:04.2820279Z ##[endgroup]
+2026-03-19T11:51:04.4754149Z ##[group]Installed versions
+2026-03-19T11:51:04.4919140Z Successfully set up CPython (3.12.13)
+2026-03-19T11:51:04.4924829Z ##[endgroup]
+2026-03-19T11:51:04.5128158Z ##[group]Run pip install ruff
+2026-03-19T11:51:04.5129149Z [36;1mpip install ruff[0m
+2026-03-19T11:51:04.5197933Z shell: /usr/bin/bash -e {0}
+2026-03-19T11:51:04.5198826Z env:
+2026-03-19T11:51:04.5199784Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.13/x64
+2026-03-19T11:51:04.5201263Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.13/x64/lib/pkgconfig
+2026-03-19T11:51:04.5203139Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.13/x64
+2026-03-19T11:51:04.5204486Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.13/x64
+2026-03-19T11:51:04.5205822Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.13/x64
+2026-03-19T11:51:04.5207184Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.13/x64/lib
+2026-03-19T11:51:04.5208316Z ##[endgroup]
+2026-03-19T11:51:05.7870261Z Collecting ruff
+2026-03-19T11:51:05.8518219Z   Downloading ruff-0.15.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (26 kB)
+2026-03-19T11:51:05.8747747Z Downloading ruff-0.15.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.3 MB)
+2026-03-19T11:51:06.1898887Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.3/11.3 MB 39.5 MB/s  0:00:00
+2026-03-19T11:51:06.2119504Z Installing collected packages: ruff
+2026-03-19T11:51:06.3697425Z Successfully installed ruff-0.15.6
+2026-03-19T11:51:06.5564568Z ##[group]Run cd backend && ruff check . && ruff format --check .
+2026-03-19T11:51:06.5565020Z [36;1mcd backend && ruff check . && ruff format --check .[0m
+2026-03-19T11:51:06.5619321Z shell: /usr/bin/bash -e {0}
+2026-03-19T11:51:06.5619575Z env:
+2026-03-19T11:51:06.5619838Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.13/x64
+2026-03-19T11:51:06.5620283Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.13/x64/lib/pkgconfig
+2026-03-19T11:51:06.5620713Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.13/x64
+2026-03-19T11:51:06.5621068Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.13/x64
+2026-03-19T11:51:06.5621445Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.13/x64
+2026-03-19T11:51:06.5693467Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.13/x64/lib
+2026-03-19T11:51:06.5693978Z ##[endgroup]
+2026-03-19T11:51:06.7208252Z All checks passed!
+2026-03-19T11:51:06.8973208Z Would reformat: app/api/auth.py
+2026-03-19T11:51:06.8983454Z Would reformat: tests/core/test_posthog.py
+2026-03-19T11:51:06.8986141Z 2 files would be reformatted, 320 files already formatted
+2026-03-19T11:51:06.8998327Z ##[error]Process completed with exit code 1.
+2026-03-19T11:51:06.9105774Z Post job cleanup.
+2026-03-19T11:51:07.0104687Z [command]/usr/bin/git version
+2026-03-19T11:51:07.0146976Z git version 2.53.0
+2026-03-19T11:51:07.0204401Z Temporarily overriding HOME='/home/runner/work/_temp/118f5d18-bc83-4269-9378-5d3fcbb750fd' before making global git config changes
+2026-03-19T11:51:07.0206151Z Adding repository directory to the temporary git global config as a safe directory
+2026-03-19T11:51:07.0212917Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-observability-demo/ci-observability-demo
+2026-03-19T11:51:07.0255937Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-03-19T11:51:07.0297907Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-03-19T11:51:07.0587357Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-03-19T11:51:07.0617004Z http.https://github.com/.extraheader
+2026-03-19T11:51:07.0630999Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-03-19T11:51:07.0670538Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-03-19T11:51:07.0950866Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-03-19T11:51:07.0992042Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-03-19T11:51:07.1563081Z Cleaning up orphan processes
+2026-03-19T11:51:07.1831285Z ##[warning]Node.js 20 actions are deprecated. The following actions are running on Node.js 20 and may not work as expected: actions/checkout@v4, actions/setup-python@v5. Actions will be forced to run with Node.js 24 by default starting June 2nd, 2026. Please check if updated versions of these actions are available that support Node.js 24. To opt into Node.js 24 now, set the FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true environment variable on the runner or in your workflow file. Once Node.js 24 becomes the default, you can temporarily opt out by setting ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -40 980 770" font-family="system-ui, -apple-system, sans-serif">
+  <!-- Title -->
+  <text x="490" y="-5" text-anchor="middle" font-size="26" font-weight="bold" fill="#212529">CI Culprit Scout — Architecture</text>
+
+  <!-- Trigger Box -->
+  <rect x="330" y="30" width="280" height="50" rx="8" fill="#ff6b6b" stroke="#c92a2a" stroke-width="2"/>
+  <text x="470" y="62" text-anchor="middle" font-size="20" font-weight="600" fill="#fff">CI Pipeline Fails</text>
+
+  <!-- Arrows from trigger -->
+  <line x1="400" y1="80" x2="240" y2="150" stroke="#495057" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="540" y1="80" x2="700" y2="150" stroke="#495057" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- Baseline Box -->
+  <rect x="40" y="155" width="370" height="280" rx="10" fill="#e3fafc" stroke="#1098ad" stroke-width="2"/>
+  <text x="60" y="182" font-size="17" font-weight="700" fill="#1098ad">BASELINE-V1 (GitHub Action)</text>
+  <text x="60" y="210" font-size="13" fill="#495057">Runs automatically on every failure</text>
+  <text x="60" y="228" font-size="13" fill="#495057">No LLM. ~2 seconds. ~$0.</text>
+  <text x="60" y="258" font-size="13" fill="#495057">1. Extract errors from logs</text>
+  <text x="60" y="276" font-size="13" fill="#495057">2. Check 25 infra regex patterns</text>
+  <text x="60" y="294" font-size="13" fill="#495057">3. Classify: INFRA / ENV / unknown</text>
+  <text x="60" y="330" font-size="13" fill="#2b8a3e">✓ Ships logs to PostHog (OTLP)</text>
+  <text x="60" y="348" font-size="13" fill="#2b8a3e">✓ Ships verdict event</text>
+  <text x="60" y="372" font-size="13" fill="#c92a2a">✗ No Error Tracking</text>
+  <text x="60" y="390" font-size="13" fill="#c92a2a">✗ No LLM reasoning</text>
+
+  <!-- Agent Box -->
+  <rect x="530" y="155" width="370" height="280" rx="10" fill="#fff3bf" stroke="#e67700" stroke-width="2"/>
+  <text x="550" y="182" font-size="17" font-weight="700" fill="#e67700">AGENT-V1 (Coding Agent)</text>
+  <text x="550" y="210" font-size="13" fill="#495057">Developer asks "CI is broken"</text>
+  <text x="550" y="228" font-size="13" fill="#495057">LLM reasoning. ~30 sec. ~$0.02.</text>
+  <text x="550" y="258" font-size="13" fill="#495057">1. Extract errors + hash signatures</text>
+  <text x="550" y="276" font-size="13" fill="#495057">2. Query PostHog history (HogQL)</text>
+  <text x="550" y="294" font-size="13" fill="#495057">3. Check diff overlap with errors</text>
+  <text x="550" y="312" font-size="13" fill="#495057">4. LLM reasons about root cause</text>
+  <text x="550" y="330" font-size="13" fill="#495057">5. Agent picks primary error</text>
+  <text x="550" y="358" font-size="13" fill="#2b8a3e">✓ Ships logs + ALL errors + primary pick</text>
+  <text x="550" y="376" font-size="13" fill="#2b8a3e">✓ Ships to Error Tracking ($exception)</text>
+  <text x="550" y="394" font-size="13" fill="#2b8a3e">✓ Ships enriched verdict (20+ props)</text>
+
+  <!-- Arrows down to PostHog -->
+  <line x1="225" y1="435" x2="225" y2="495" stroke="#495057" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="715" y1="435" x2="715" y2="495" stroke="#495057" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- PostHog Platform Box -->
+  <rect x="40" y="500" width="870" height="220" rx="10" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
+  <text x="60" y="528" font-size="19" font-weight="700" fill="#1971c2">PostHog — CI Intelligence Platform</text>
+
+  <!-- Four product boxes -->
+  <rect x="55" y="545" width="195" height="65" rx="6" fill="#fff" stroke="#1971c2" stroke-width="1"/>
+  <text x="70" y="565" font-size="14" font-weight="600" fill="#1971c2">📋 Logs (OTLP)</text>
+  <text x="70" y="583" font-size="12" fill="#495057">Raw CI job logs</text>
+  <text x="70" y="599" font-size="12" fill="#495057">with rich metadata</text>
+
+  <rect x="265" y="545" width="195" height="65" rx="6" fill="#fff" stroke="#1971c2" stroke-width="1"/>
+  <text x="280" y="565" font-size="14" font-weight="600" fill="#1971c2">🐛 Error Tracking</text>
+  <text x="280" y="583" font-size="12" fill="#495057">$exception events</text>
+  <text x="280" y="599" font-size="12" fill="#495057">with fingerprints</text>
+
+  <rect x="475" y="545" width="195" height="65" rx="6" fill="#fff" stroke="#1971c2" stroke-width="1"/>
+  <text x="490" y="565" font-size="14" font-weight="600" fill="#1971c2">📊 Events</text>
+  <text x="490" y="583" font-size="12" fill="#495057">ci-failure-analysis</text>
+  <text x="490" y="599" font-size="12" fill="#495057">20+ properties</text>
+
+  <rect x="685" y="545" width="195" height="65" rx="6" fill="#fff" stroke="#1971c2" stroke-width="1"/>
+  <text x="700" y="565" font-size="14" font-weight="600" fill="#1971c2">🔍 HogQL</text>
+  <text x="700" y="583" font-size="12" fill="#495057">Flaky detection</text>
+  <text x="700" y="599" font-size="12" fill="#495057">Error recurrence</text>
+
+  <!-- CDP Box -->
+  <rect x="55" y="625" width="415" height="55" rx="6" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="1"/>
+  <text x="70" y="648" font-size="12" font-weight="600" fill="#2b8a3e">🔔 CDP Destinations → Auto-Slack on CODE_BREAK</text>
+  <text x="70" y="666" font-size="12" fill="#2b8a3e">     Dashboards → Flakiest workflows, infra cost, accuracy</text>
+
+  <!-- Benchmark Box -->
+  <rect x="485" y="625" width="395" height="55" rx="6" fill="#fff3bf" stroke="#e67700" stroke-width="1"/>
+  <text x="500" y="648" font-size="12" font-weight="600" fill="#e67700">📈 Scored: 87.6% (78/89 cases, 27 repos)</text>
+  <text x="500" y="666" font-size="12" fill="#e67700">     Ground truth corpus: 115 cases, 30 repos</text>
+
+  <!-- Feedback arrow (HogQL back to Agent) -->
+  <path d="M 890 570 Q 950 570 950 350 Q 950 200 900 170" fill="none" stroke="#e67700" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowhead-orange)"/>
+  <text x="938" y="370" font-size="11" fill="#e67700" transform="rotate(-90, 938, 370)">HogQL feeds agent reasoning</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#495057"/>
+    </marker>
+    <marker id="arrowhead-orange" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#e67700"/>
+    </marker>
+  </defs>
+</svg>

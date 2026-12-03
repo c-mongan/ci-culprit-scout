@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CI Triage Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg-primary: #0a0e14;
+    --bg-secondary: #111820;
+    --bg-tertiary: #1a2230;
+    --bg-card: #151d28;
+    --border: #243040;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b9eb0;
+    --text-muted: #5a6d7f;
+
+    --code-break: #ff4757;
+    --code-break-bg: rgba(255, 71, 87, 0.08);
+    --code-break-border: rgba(255, 71, 87, 0.25);
+    --intermittent: #ffa502;
+    --intermittent-bg: rgba(255, 165, 2, 0.08);
+    --intermittent-border: rgba(255, 165, 2, 0.25);
+    --environment: #2ed573;
+    --environment-bg: rgba(46, 213, 115, 0.08);
+    --environment-border: rgba(46, 213, 115, 0.25);
+    --infra: #3b82f6;
+    --infra-bg: rgba(59, 130, 246, 0.08);
+    --infra-border: rgba(59, 130, 246, 0.25);
+
+    --conf-high: #2ed573;
+    --conf-medium: #ffa502;
+    --conf-low: #ff4757;
+
+    --accent: var(--code-break);
+    --accent-bg: var(--code-break-bg);
+    --accent-border: var(--code-break-border);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* ── Header ── */
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-left { flex: 1; }
+
+  .header-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .header-title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .header-meta {
+    font-size: 14px;
+    color: var(--text-secondary);
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .header-meta span { display: flex; align-items: center; gap: 6px; }
+  .header-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--text-muted); }
+
+  /* ── Classification Badge ── */
+  .badge-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .classification-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-bg);
+    color: var(--accent);
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .classification-badge::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+
+  /* ── Confidence Meter ── */
+  .confidence-meter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .confidence-bar {
+    width: 120px;
+    height: 6px;
+    background: var(--bg-tertiary);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .confidence-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .confidence-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--accent);
+    opacity: 0.6;
+  }
+
+  /* ── Summary ── */
+  .summary-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-primary);
+  }
+
+  /* ── Failed Jobs Table ── */
+  .jobs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .jobs-table th {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .jobs-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(36, 48, 64, 0.5);
+    color: var(--text-secondary);
+  }
+
+  .jobs-table .status-fail {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--code-break);
+    font-weight: 700;
+  }
+
+  .jobs-table .status-pass {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--environment);
+  }
+
+  .exit-code {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    background: var(--bg-tertiary);
+    padding: 2px 8px;
+    border-radius: 3px;
+    color: var(--text-secondary);
+  }
+
+  /* ── Error Block ── */
+  .error-block {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--code-break);
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .error-block .filepath {
+    color: var(--text-muted);
+    font-size: 12px;
+    display: block;
+    margin-top: 6px;
+  }
+
+  /* ── Suspect Commit Cards ── */
+  .suspect-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--accent-border);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .suspect-rank {
+    font-family: 'Space Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+    opacity: 0.5;
+    min-width: 28px;
+  }
+
+  .suspect-info { flex: 1; }
+
+  .suspect-sha {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    background: var(--accent-bg);
+    padding: 2px 8px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+
+  .suspect-message {
+    font-size: 14px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .suspect-author {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .suspect-files {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  .suspect-files span {
+    display: inline-block;
+    background: var(--bg-tertiary);
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin: 2px 4px 2px 0;
+  }
+
+  /* ── Fix Suggestion ── */
+  .fix-box {
+    background: var(--environment-bg);
+    border: 1px solid var(--environment-border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--environment);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .fix-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  .fix-command {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    background: var(--bg-primary);
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-top: 8px;
+    color: var(--text-primary);
+    display: block;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+  .footer-timestamp {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .header { flex-direction: column; }
+    .badge-container { align-items: flex-start; flex-direction: row; }
+    .header-meta { flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <div class="header-tag">CI Triage Report</div>
+      <h1 class="header-title"><!-- TITLE: e.g. "Backend Tests failed on test/code-break-exceptions" --></h1>
+      <div class="header-meta">
+        <span><!-- REPO: e.g. "example-org/example-app" --></span>
+        <span class="dot"></span>
+        <span>Run <!-- RUN_ID --></span>
+        <span class="dot"></span>
+        <span><!-- BRANCH --></span>
+        <span class="dot"></span>
+        <span><!-- SHA --></span>
+      </div>
+    </div>
+    <div class="badge-container">
+      <div class="classification-badge"><!-- CLASSIFICATION: CODE BREAK / INFRA / INTERMITTENT / ENVIRONMENT --></div>
+      <div class="confidence-meter">
+        <div class="confidence-bar">
+          <div class="confidence-fill" style="width: 95%; background: var(--conf-high);"></div>
+        </div>
+        <span class="confidence-label" style="color: var(--conf-high);"><!-- CONFIDENCE: 95% --></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="card">
+    <div class="card-title">Summary</div>
+    <p class="summary-text">
+      <!-- SUMMARY: e.g. "Commit 9f49b4b2 by example-dev set self.document_id = None in DocumentNotFoundError and EmbeddingError, causing 3 test assertion failures in tests/core/test_exceptions.py." -->
+    </p>
+  </div>
+
+  <!-- Failed Jobs -->
+  <div class="card">
+    <div class="card-title">CI Jobs</div>
+    <table class="jobs-table">
+      <thead>
+        <tr><th>Job</th><th>Status</th><th>Exit</th><th>Duration</th></tr>
+      </thead>
+      <tbody>
+        <!-- JOBS: Repeat for each job -->
+        <tr>
+          <td>Backend Tests</td>
+          <td class="status-fail">FAIL</td>
+          <td><span class="exit-code">1</span></td>
+          <td>2m 48s</td>
+        </tr>
+        <tr>
+          <td>Backend Lint</td>
+          <td class="status-pass">PASS</td>
+          <td><span class="exit-code">0</span></td>
+          <td>9s</td>
+        </tr>
+        <tr>
+          <td>Frontend Tests</td>
+          <td class="status-pass">PASS</td>
+          <td><span class="exit-code">0</span></td>
+          <td>1m 10s</td>
+        </tr>
+        <tr>
+          <td>E2E Tests</td>
+          <td class="status-pass">PASS</td>
+          <td><span class="exit-code">0</span></td>
+          <td>3m 54s</td>
+        </tr>
+        <!-- /JOBS -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Errors -->
+  <div class="card">
+    <div class="card-title">Errors Extracted</div>
+    <!-- ERRORS: Repeat for each error -->
+    <div class="error-block">AssertionError: assert None == 'doc_123'
+<span class="filepath">tests/core/test_exceptions.py::TestDocumentNotFoundError::test_document_not_found_error_stores_document_id</span></div>
+    <div class="error-block">AssertionError: assert None == 'doc_123'
+<span class="filepath">tests/core/test_exceptions.py::TestEmbeddingError::test_embedding_error_stores_document_id</span></div>
+    <!-- /ERRORS -->
+  </div>
+
+  <!-- Suspects (CODE BREAK only) -->
+  <div class="card">
+    <div class="card-title">Suspect Commits</div>
+    <!-- SUSPECTS: Repeat for each suspect -->
+    <div class="suspect-card">
+      <div class="suspect-rank">#1</div>
+      <div class="suspect-info">
+        <span class="suspect-sha"><!-- SHA_SHORT: e.g. 9f49b4b2 --></span>
+        <div class="suspect-message"><!-- MESSAGE: e.g. "refactor: simplify exception initialization defaults" --></div>
+        <div class="suspect-author"><!-- AUTHOR --> &middot; <!-- DATE --></div>
+        <div class="suspect-files">
+          <!-- FILES: Repeat for each file -->
+          <span><!-- FILENAME: e.g. backend/app/core/exceptions.py --></span>
+          <!-- /FILES -->
+        </div>
+      </div>
+    </div>
+    <!-- /SUSPECTS -->
+  </div>
+
+  <!-- Suggested Fix -->
+  <div class="card">
+    <div class="card-title">Suggested Fix</div>
+    <div class="fix-box">
+      <span class="fix-icon">&#9889;</span>
+      <div>
+        <!-- FIX_DESCRIPTION: e.g. "Restore self.document_id = document_id in DocumentNotFoundError.__init__ and EmbeddingError.__init__" -->
+        <code class="fix-command"><!-- FIX_COMMAND: e.g. "git revert 9f49b4b2" --></code>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span class="footer-brand">CI CULPRIT SCOUT</span>
+    <span class="footer-timestamp"><!-- TIMESTAMP: e.g. 2026-03-21T14:38:09Z --></span>
+  </div>
+
+</div>
+
+<script>
+  // Set classification-specific colors based on data attribute
+  (function() {
+    const classification = document.querySelector('.classification-badge')?.textContent?.trim().toLowerCase();
+    const root = document.documentElement.style;
+    const colorMap = {
+      'code break': { accent: '#ff4757', bg: 'rgba(255,71,87,0.08)', border: 'rgba(255,71,87,0.25)' },
+      'infra':      { accent: '#3b82f6', bg: 'rgba(59,130,246,0.08)', border: 'rgba(59,130,246,0.25)' },
+      'intermittent':{ accent: '#ffa502', bg: 'rgba(255,165,2,0.08)', border: 'rgba(255,165,2,0.25)' },
+      'environment': { accent: '#2ed573', bg: 'rgba(46,213,115,0.08)', border: 'rgba(46,213,115,0.25)' },
+    };
+    const colors = colorMap[classification] || colorMap['code break'];
+    root.setProperty('--accent', colors.accent);
+    root.setProperty('--accent-bg', colors.bg);
+    root.setProperty('--accent-border', colors.border);
+  })();
+</script>
+
+</body>
+</html>

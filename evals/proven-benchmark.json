@@ -1,0 +1,910 @@
+{
+  "description": "Canonical benchmark manifest for the documented 89-case proven subset. This file is the source of truth for benchmark scoring and replaces narrative-only accuracy claims.",
+  "canonical_method": "history_aware_policy",
+  "methods": {
+    "rules_only": {
+      "label": "Rules Only",
+      "description": "Single-run deterministic parsing plus infra signal collection, with no history or retry metadata."
+    },
+    "history_aware_policy": {
+      "label": "History-Aware Policy",
+      "description": "Current production-oriented policy: deterministic parsing plus recent workflow/job history to distinguish intermittent failures from code breaks."
+    },
+    "retry_only_policy": {
+      "label": "Retry-Only Policy",
+      "description": "Deterministic parsing plus same-SHA retry detection using run_attempt metadata."
+    }
+  },
+  "cases": [
+    {
+      "id": "deno-revert-nexttick",
+      "repo": "denoland/deno",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "deno-revert-nodetest-hooks",
+      "repo": "denoland/deno",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "deno-revert-shtnote",
+      "repo": "denoland/deno",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "pydantic-revert-v1-comments",
+      "repo": "pydantic/pydantic",
+      "proven_classification": "INFRA",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "pydantic-revert-doc-ci-fix",
+      "repo": "pydantic/pydantic",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "deno-retry-2de9e7fd",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "deno-retry-acc34cf3",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "deno-retry-81e6a1e4",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "deno-retry-5768e0c4",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "deno-retry-9d3ae5cd",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "deno-retry-1ebef1d7",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "deno-fix-flaky-threadcpu",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "pydantic-fix-ci-release-chain",
+      "repo": "pydantic/pydantic",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "tokio-fix-ci-clippy",
+      "repo": "tokio-rs/tokio",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "nextjs-retry-1ee9d70e",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "nextjs-retry-432b3f96",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "nextjs-retry-450ed6f8",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "ruff-revert-noreturn-shortcut",
+      "repo": "astral-sh/ruff",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "pytorch-revert-inductor-defer",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "pytorch-revert-activation-checkpoint",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "pytorch-revert-gpu-kernel-opaque",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "tailwindcss-revert-node-version",
+      "repo": "tailwindlabs/tailwindcss",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "grafana-fix-flaky-encryption",
+      "repo": "grafana/grafana",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "grafana-fix-flaky-scopes",
+      "repo": "grafana/grafana",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "grafana-fix-flaky-alerting",
+      "repo": "grafana/grafana",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "grafana-disable-flaky-gitsync",
+      "repo": "grafana/grafana",
+      "proven_classification": "ENVIRONMENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "ENVIRONMENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "tauri-revert-time-dep",
+      "repo": "tauri-apps/tauri",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "ansible-revert-sensitive-info",
+      "repo": "ansible/ansible",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "svelte-revert-derived-eval",
+      "repo": "sveltejs/svelte",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "svelte-fix-ci-prettier",
+      "repo": "sveltejs/svelte",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "bun-revert-terminate-process",
+      "repo": "oven-sh/bun",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "bun-revert-bytecode-import",
+      "repo": "oven-sh/bun",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "bun-deflake-serve-body-leak",
+      "repo": "oven-sh/bun",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "bun-deflake-css-test",
+      "repo": "oven-sh/bun",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "typescript-revert-matchall",
+      "repo": "microsoft/TypeScript",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "workers-sdk-revert-workflows",
+      "repo": "cloudflare/workers-sdk",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "oxc-revert-codspeed",
+      "repo": "oxc-project/oxc",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "django-fix-yearend-boundary",
+      "repo": "django/django",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "sentry-fix-flaky-homepage",
+      "repo": "getsentry/sentry",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "supabase-revert-incident-banner",
+      "repo": "supabase/supabase",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "swc-fix-ci-branch",
+      "repo": "swc-project/swc",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "nextjs-revert-node-stream-ci",
+      "repo": "vercel/next.js",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "nextjs-fix-flaky-url-hash",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "nextjs-deflake-stale-time",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "pydantic-fix-flaky-date",
+      "repo": "pydantic/pydantic",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "grafana-skip-flaky-library",
+      "repo": "grafana/grafana",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "grafana-fix-flaky-commandpalette",
+      "repo": "grafana/grafana",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "ruff-revert-bitcode",
+      "repo": "astral-sh/ruff",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "pytorch-revert-cubin-batch",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "pytorch-revert-host-cache",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "tailwindcss-revert-retry-integration",
+      "repo": "tailwindlabs/tailwindcss",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "ruff-revert-noreturn-ty",
+      "repo": "astral-sh/ruff",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "flutter-revert-linux-reuse-sibling",
+      "repo": "flutter/flutter",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "grafana-revert-iam-user-proxy",
+      "repo": "grafana/grafana",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "deno-disable-flaky-wpt",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "deno-deflake-run-watch",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "prisma-remove-flaky-benchmarks",
+      "repo": "prisma/prisma",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "CODE_BREAK",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "react-revert-vardecl-location",
+      "repo": "facebook/react",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "spring-boot-revert-kotlin-upgrade",
+      "repo": "spring-projects/spring-boot",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "spring-boot-revert-es-client",
+      "repo": "spring-projects/spring-boot",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "typescript-revert-jsx-scanning",
+      "repo": "microsoft/TypeScript",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "typescript-retry-code-scanning-1",
+      "repo": "microsoft/TypeScript",
+      "proven_classification": "ENVIRONMENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "typescript-retry-code-scanning-2",
+      "repo": "microsoft/TypeScript",
+      "proven_classification": "ENVIRONMENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "nextjs-revert-partial-fallback",
+      "repo": "vercel/next.js",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "nextjs-revert-review-feedback",
+      "repo": "vercel/next.js",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "nextjs-revert-ppr-removal",
+      "repo": "vercel/next.js",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "nextjs-unflake-rendering-indicator",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "nextjs-unflake-deterministic-build",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "nextjs-unflake-infinite-streaming",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "nextjs-unflake-router-events",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "grafana-disable-flaky-metadata",
+      "repo": "grafana/grafana",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "grafana-remove-flaky-perf",
+      "repo": "grafana/grafana",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "grafana-fix-flaky-test-120711",
+      "repo": "grafana/grafana",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "biome-retry-pr-check",
+      "repo": "biomejs/biome",
+      "proven_classification": "ENVIRONMENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "docker-compose-retry-ci-1",
+      "repo": "docker/compose",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "docker-compose-retry-ci-2",
+      "repo": "docker/compose",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "svelte-retry-ci-1",
+      "repo": "sveltejs/svelte",
+      "proven_classification": "ENVIRONMENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "svelte-retry-ci-2",
+      "repo": "sveltejs/svelte",
+      "proven_classification": "ENVIRONMENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "svelte-retry-ci-3",
+      "repo": "sveltejs/svelte",
+      "proven_classification": "ENVIRONMENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "prisma-retry-ci-1",
+      "repo": "prisma/prisma",
+      "proven_classification": "ENVIRONMENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "prisma-retry-ci-2",
+      "repo": "prisma/prisma",
+      "proven_classification": "ENVIRONMENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "vscode-retry-code-oss-1",
+      "repo": "microsoft/vscode",
+      "proven_classification": "ENVIRONMENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "vscode-retry-code-oss-2",
+      "repo": "microsoft/vscode",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    },
+    {
+      "id": "pytorch-revert-diagonal-lowering",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "pytorch-revert-leaf-function",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "pytorch-revert-decomp-fn",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "pytorch-revert-fsdp2",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "CODE_BREAK",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "bun-deflake-stdio",
+      "repo": "oven-sh/bun",
+      "proven_classification": "INTERMITTENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "CODE_BREAK"
+      }
+    },
+    {
+      "id": "nodejs-retry-ci",
+      "repo": "nodejs/node",
+      "proven_classification": "ENVIRONMENT",
+      "predictions": {
+        "rules_only": "UNKNOWN",
+        "history_aware_policy": "INTERMITTENT",
+        "retry_only_policy": "INTERMITTENT"
+      }
+    }
+  ]
+}

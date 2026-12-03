@@ -1,0 +1,3 @@
+# Session telemetry is ephemeral — never commit
+*.jsonl
+!.gitignore

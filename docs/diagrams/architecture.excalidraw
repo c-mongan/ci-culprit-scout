@@ -1,0 +1,40 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "ci-culprit-scout",
+  "elements": [
+    {"type":"rectangle","x":350,"y":20,"width":260,"height":50,"backgroundColor":"#ff6b6b","strokeColor":"#c92a2a","strokeWidth":2,"id":"trigger-box"},
+    {"type":"text","x":400,"y":33,"text":"CI Pipeline Fails","fontSize":24,"strokeColor":"#ffffff","id":"trigger-text"},
+    {"type":"arrow","x":400,"y":70,"width":-150,"height":80,"strokeColor":"#495057","strokeWidth":2,"id":"arrow-left"},
+    {"type":"arrow","x":560,"y":70,"width":150,"height":80,"strokeColor":"#495057","strokeWidth":2,"id":"arrow-right"},
+    {"type":"rectangle","x":50,"y":160,"width":340,"height":280,"backgroundColor":"#e3fafc","strokeColor":"#1098ad","strokeWidth":2,"id":"baseline-box"},
+    {"type":"text","x":70,"y":170,"text":"BASELINE-V1 (GitHub Action)","fontSize":18,"strokeColor":"#1098ad","id":"baseline-title"},
+    {"type":"text","x":70,"y":200,"text":"Runs automatically on every failure\nNo LLM. ~2 seconds. ~$0.\n\n1. Extract errors from logs\n2. Check 25 infra regex patterns\n3. Classify: INFRA / ENV / unknown\n\n✓ Ships logs to PostHog (OTLP)\n✓ Ships verdict event\n✗ No Error Tracking\n✗ No LLM reasoning","fontSize":14,"strokeColor":"#495057","id":"baseline-body"},
+    {"type":"rectangle","x":560,"y":160,"width":340,"height":280,"backgroundColor":"#fff3bf","strokeColor":"#e67700","strokeWidth":2,"id":"agent-box"},
+    {"type":"text","x":580,"y":170,"text":"AGENT-V1 (Coding Agent)","fontSize":18,"strokeColor":"#e67700","id":"agent-title"},
+    {"type":"text","x":580,"y":200,"text":"Developer asks \"CI is broken\"\nLLM reasoning. ~30 sec. ~$0.02.\n\n1. Extract errors + hash signatures\n2. Query PostHog history (HogQL)\n3. Check diff overlap with errors\n4. LLM reasons about root cause\n5. Agent picks primary error\n\n✓ Ships logs to PostHog (OTLP)\n✓ Ships ALL errors to Error Tracking\n✓ Ships agent's primary error pick\n✓ Ships enriched verdict event","fontSize":14,"strokeColor":"#495057","id":"agent-body"},
+    {"type":"arrow","x":220,"y":440,"width":0,"height":60,"strokeColor":"#495057","strokeWidth":2,"id":"arrow-baseline-down"},
+    {"type":"arrow","x":730,"y":440,"width":0,"height":60,"strokeColor":"#495057","strokeWidth":2,"id":"arrow-agent-down"},
+    {"type":"rectangle","x":50,"y":510,"width":850,"height":200,"backgroundColor":"#d0ebff","strokeColor":"#1971c2","strokeWidth":2,"id":"posthog-box"},
+    {"type":"text","x":70,"y":520,"text":"PostHog — CI Intelligence Platform","fontSize":20,"strokeColor":"#1971c2","id":"posthog-title"},
+    {"type":"rectangle","x":70,"y":555,"width":190,"height":65,"backgroundColor":"#ffffff","strokeColor":"#1971c2","strokeWidth":1,"id":"logs-box"},
+    {"type":"text","x":85,"y":560,"text":"📋 Logs (OTLP)\nRaw CI job logs\nwith rich metadata","fontSize":13,"strokeColor":"#1971c2","id":"logs-text"},
+    {"type":"rectangle","x":280,"y":555,"width":190,"height":65,"backgroundColor":"#ffffff","strokeColor":"#1971c2","strokeWidth":1,"id":"errors-box"},
+    {"type":"text","x":295,"y":560,"text":"🐛 Error Tracking\n$exception events\nwith fingerprints","fontSize":13,"strokeColor":"#1971c2","id":"errors-text"},
+    {"type":"rectangle","x":490,"y":555,"width":190,"height":65,"backgroundColor":"#ffffff","strokeColor":"#1971c2","strokeWidth":1,"id":"events-box"},
+    {"type":"text","x":505,"y":560,"text":"📊 Events\nci-failure-analysis\n20+ properties","fontSize":13,"strokeColor":"#1971c2","id":"events-text"},
+    {"type":"rectangle","x":700,"y":555,"width":180,"height":65,"backgroundColor":"#ffffff","strokeColor":"#1971c2","strokeWidth":1,"id":"hogql-box"},
+    {"type":"text","x":715,"y":560,"text":"🔍 HogQL\nFlaky detection\nError recurrence","fontSize":13,"strokeColor":"#1971c2","id":"hogql-text"},
+    {"type":"rectangle","x":70,"y":635,"width":400,"height":55,"backgroundColor":"#d3f9d8","strokeColor":"#2b8a3e","strokeWidth":1,"id":"cdp-box"},
+    {"type":"text","x":85,"y":642,"text":"🔔 CDP Destinations → Auto-Slack on high-confidence CODE_BREAK\n     Dashboards → Flakiest workflows, infra cost, agent accuracy","fontSize":12,"strokeColor":"#2b8a3e","id":"cdp-text"},
+    {"type":"arrow","x":880,"y":555,"width":60,"height":-305,"strokeColor":"#e67700","strokeWidth":2,"id":"feedback-arrow"},
+    {"type":"text","x":910,"y":350,"text":"HogQL queries\nfeed back into\nagent reasoning","fontSize":12,"strokeColor":"#e67700","id":"feedback-text"},
+    {"type":"text","x":200,"y":-30,"text":"CI Culprit Scout — Architecture","fontSize":28,"strokeColor":"#212529","id":"main-title"},
+    {"type":"rectangle","x":490,"y":635,"width":390,"height":55,"backgroundColor":"#fff3bf","strokeColor":"#e67700","strokeWidth":1,"id":"benchmark-box"},
+    {"type":"text","x":505,"y":642,"text":"📈 Benchmark: 87.6% accuracy (78/89) on 27 OSS repos\n     115 proven ground-truth cases across 30 repos","fontSize":12,"strokeColor":"#e67700","id":"benchmark-text"}
+  ],
+  "appState": {
+    "viewBackgroundColor": "#ffffff",
+    "gridSize": null
+  }
+}

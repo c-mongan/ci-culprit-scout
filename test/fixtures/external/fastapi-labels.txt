@@ -1,0 +1,52 @@
+﻿2026-03-21T07:10:44.8753470Z Current runner version: '2.332.0'
+2026-03-21T07:10:44.8778496Z ##[group]Runner Image Provisioner
+2026-03-21T07:10:44.8779395Z Hosted Compute Agent
+2026-03-21T07:10:44.8779980Z Version: 20260213.493
+2026-03-21T07:10:44.8780583Z Commit: 5c115507f6dd24b8de37d8bbe0bb4509d0cc0fa3
+2026-03-21T07:10:44.8781379Z Build Date: 2026-02-13T00:28:41Z
+2026-03-21T07:10:44.8782124Z Worker ID: {2d279930-c6d1-49a9-8cbf-6eacdc41be0e}
+2026-03-21T07:10:44.8782804Z Azure Region: centralus
+2026-03-21T07:10:44.8783301Z ##[endgroup]
+2026-03-21T07:10:44.8785162Z ##[group]Operating System
+2026-03-21T07:10:44.8785736Z Ubuntu
+2026-03-21T07:10:44.8786229Z 24.04.3
+2026-03-21T07:10:44.8786780Z LTS
+2026-03-21T07:10:44.8787243Z ##[endgroup]
+2026-03-21T07:10:44.8787698Z ##[group]Runner Image
+2026-03-21T07:10:44.8788364Z Image: ubuntu-24.04
+2026-03-21T07:10:44.8788885Z Version: 20260309.50.1
+2026-03-21T07:10:44.8790073Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260309.50/images/ubuntu/Ubuntu2404-Readme.md
+2026-03-21T07:10:44.8791836Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260309.50
+2026-03-21T07:10:44.8792753Z ##[endgroup]
+2026-03-21T07:10:44.8793889Z ##[group]GITHUB_TOKEN Permissions
+2026-03-21T07:10:44.8795974Z Metadata: read
+2026-03-21T07:10:44.8796561Z PullRequests: read
+2026-03-21T07:10:44.8797134Z ##[endgroup]
+2026-03-21T07:10:44.8799095Z Secret source: Actions
+2026-03-21T07:10:44.8800129Z Prepare workflow directory
+2026-03-21T07:10:44.9142381Z Prepare all required actions
+2026-03-21T07:10:44.9247813Z Complete job name: check-labels
+2026-03-21T07:10:44.9811163Z ##[group]Pull down action image 'agilepathway/pull-request-label-checker:latest'
+2026-03-21T07:10:45.0431781Z ##[command]/usr/bin/docker pull agilepathway/pull-request-label-checker:latest
+2026-03-21T07:10:45.6890843Z latest: Pulling from agilepathway/pull-request-label-checker
+2026-03-21T07:10:45.8428837Z 6ebade472a6a: Pulling fs layer
+2026-03-21T07:10:45.8430361Z 6c7f5f8a4fb8: Pulling fs layer
+2026-03-21T07:10:46.0537814Z 6ebade472a6a: Verifying Checksum
+2026-03-21T07:10:46.0539267Z 6ebade472a6a: Download complete
+2026-03-21T07:10:46.0637257Z 6ebade472a6a: Pull complete
+2026-03-21T07:10:46.1107765Z 6c7f5f8a4fb8: Verifying Checksum
+2026-03-21T07:10:46.1109130Z 6c7f5f8a4fb8: Download complete
+2026-03-21T07:10:46.1482889Z 6c7f5f8a4fb8: Pull complete
+2026-03-21T07:10:46.1537994Z Digest: sha256:14f5f3dfda922496d07d53494e2d2b42885165f90677a1c03d600059b7706a61
+2026-03-21T07:10:46.1559474Z Status: Downloaded newer image for agilepathway/pull-request-label-checker:latest
+2026-03-21T07:10:46.1568035Z docker.io/agilepathway/pull-request-label-checker:latest
+2026-03-21T07:10:46.1599919Z ##[endgroup]
+2026-03-21T07:10:46.1922808Z ##[group]Run docker://agilepathway/pull-request-label-checker:latest
+2026-03-21T07:10:46.1924765Z with:
+2026-03-21T07:10:46.1926223Z   one_of: breaking,security,feature,bug,refactor,upgrade,docs,lang-all,internal
+2026-03-21T07:10:46.1928486Z   repo_token: ***
+2026-03-21T07:10:46.1929511Z ##[endgroup]
+2026-03-21T07:10:46.2306065Z ##[command]/usr/bin/docker run --name agilepathwaypullrequestlabelcheckerlatest_96d010 --label 32cf74 --workdir /github/workspace --rm -e "INPUT_ONE_OF" -e "INPUT_REPO_TOKEN" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e "ACTIONS_RESULTS_URL" -e "ACTIONS_ORCHESTRATION_ID" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp":"/github/runner_temp" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/fastapi/fastapi":"/github/workspace" agilepathway/pull-request-label-checker:latest
+2026-03-21T07:10:46.4595433Z Checking GitHub labels ...
+2026-03-21T07:10:46.7207991Z ##[error] Label check failed: required 1 of 'breaking', 'security', 'feature', 'bug', 'refactor', 'upgrade', 'docs', 'lang-all', 'internal', but found 0.
+2026-03-21T07:10:46.8149051Z Cleaning up orphan processes

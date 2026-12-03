@@ -1,0 +1,39 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build
+dist/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+firebase-debug.log
+
+# IDE
+.cursor/
+.vscode/
+
+# Eval fixtures (raw CI logs, can be huge)
+evals/fixtures/
+
+# Claude Code local config (may contain API keys in MCP headers)
+.claude.json
+.claude/settings.local.json
+
+# Session planning docs (ephemeral)
+docs/plans/
+
+# Generated triage reports
+CI_TRIAGE_REPORT.html
+
+# HTML triage dossiers (ephemeral, shared ad-hoc)
+docs/reports/
+gpt.md
+.context/

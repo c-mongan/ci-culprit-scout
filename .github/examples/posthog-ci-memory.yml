@@ -1,0 +1,126 @@
+name: posthog-ci-memory-example
+
+on:
+  workflow_run:
+    # Replace this with the workflow name you want to monitor.
+    workflows:
+      - Example CI
+    types:
+      - completed
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: GitHub Actions run ID to backfill logs and auto-triage from
+        required: true
+        type: string
+
+jobs:
+  ship-logs-and-auto-triage:
+    name: Ship Failed Job Logs And Auto-Triage
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Resolve target run
+        id: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MANUAL_RUN_ID: ${{ inputs.run_id }}
+        run: |
+          set -euo pipefail
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            RUN_ID="$MANUAL_RUN_ID"
+          else
+            RUN_ID="${{ github.event.workflow_run.id }}"
+          fi
+
+          RUN_JSON=$(gh api "repos/${{ github.repository }}/actions/runs/$RUN_ID")
+
+          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
+          echo "head_sha=$(echo "$RUN_JSON" | jq -r '.head_sha')" >> "$GITHUB_OUTPUT"
+          echo "head_branch=$(echo "$RUN_JSON" | jq -r '.head_branch')" >> "$GITHUB_OUTPUT"
+          echo "workflow_name=$(echo "$RUN_JSON" | jq -r '.name')" >> "$GITHUB_OUTPUT"
+          echo "run_attempt=$(echo "$RUN_JSON" | jq -r '.run_attempt')" >> "$GITHUB_OUTPUT"
+
+      - name: Ship failed job logs to PostHog Logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POSTHOG_PROJECT_TOKEN: ${{ secrets.POSTHOG_PROJECT_TOKEN }}
+          TARGET_RUN_ID: ${{ steps.target.outputs.run_id }}
+        run: |
+          set -euo pipefail
+
+          FAILED_JOBS=$(gh api "repos/${{ github.repository }}/actions/runs/$TARGET_RUN_ID/jobs" \
+            --jq '[.jobs[] | select(.conclusion == "failure") | {id, name, started_at, completed_at}]')
+
+          echo "$FAILED_JOBS" | jq -c '.[]' | while read -r JOB; do
+            JOB_ID=$(echo "$JOB" | jq -r '.id')
+            JOB_NAME=$(echo "$JOB" | jq -r '.name')
+            STARTED_AT=$(echo "$JOB" | jq -r '.started_at')
+            COMPLETED_AT=$(echo "$JOB" | jq -r '.completed_at')
+
+            LOG_CONTENT=$(gh api "repos/${{ github.repository }}/actions/jobs/${JOB_ID}/logs" || true)
+            LOG_CONTENT=$(printf '%s' "$LOG_CONTENT" | head -c 512000)
+
+            jq -n \
+              --arg repo "${{ github.repository }}" \
+              --arg runId "$TARGET_RUN_ID" \
+              --arg runAttempt "${{ steps.target.outputs.run_attempt }}" \
+              --arg jobId "$JOB_ID" \
+              --arg jobName "$JOB_NAME" \
+              --arg log "$LOG_CONTENT" \
+              --arg headSha "${{ steps.target.outputs.head_sha }}" \
+              --arg branch "${{ steps.target.outputs.head_branch }}" \
+              --arg workflowName "${{ steps.target.outputs.workflow_name }}" \
+              --arg actor "${{ github.actor }}" \
+              --arg eventName "${{ github.event_name }}" \
+              --arg startedAt "$STARTED_AT" \
+              --arg completedAt "$COMPLETED_AT" \
+              '{
+                repo: $repo,
+                runId: $runId,
+                runAttempt: $runAttempt,
+                jobId: $jobId,
+                jobName: $jobName,
+                log: $log,
+                headSha: $headSha,
+                branch: $branch,
+                workflowName: $workflowName,
+                actor: $actor,
+                eventName: $eventName,
+                startedAt: $startedAt,
+                completedAt: $completedAt
+              }' \
+              | bun run scripts/ci/ship-job-log-to-posthog.ts
+          done
+
+      - name: Emit deterministic auto-v1 triage events
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POSTHOG_PROJECT_TOKEN: ${{ secrets.POSTHOG_PROJECT_TOKEN }}
+          POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
+        run: |
+          jq -n \
+            --arg repo "${{ github.repository }}" \
+            --arg runId "${{ steps.target.outputs.run_id }}" \
+            --arg branch "${{ steps.target.outputs.head_branch }}" \
+            --arg workflowName "${{ steps.target.outputs.workflow_name }}" \
+            --arg headSha "${{ steps.target.outputs.head_sha }}" \
+            '{
+              repo: $repo,
+              runId: $runId,
+              branch: $branch,
+              workflowName: $workflowName,
+              headSha: $headSha,
+              triageVersion: "auto-v1"
+            }' \
+            | bun run scripts/ci/auto-triage-to-posthog.ts

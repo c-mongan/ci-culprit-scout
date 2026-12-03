@@ -1,0 +1,2233 @@
+{
+  "description": "Evidence index for the canonical 89-case benchmark subset. Each benchmark case is linked back to the public runs, commits, or PRs that support its proven classification.",
+  "generated": "2026-03-22",
+  "benchmark_size": 89,
+  "source_files": {
+    "benchmark_manifest": "evals/proven-benchmark.json",
+    "ground_truth": "evals/proven-ground-truth.json"
+  },
+  "cases": [
+    {
+      "id": "deno-revert-nexttick",
+      "repo": "denoland/deno",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": 22676016914,
+      "failed_run_url": "https://github.com/denoland/deno/actions/runs/22676016914",
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/denoland/deno/commit/91e84aeffcf4e3cd00ec90c93cdef1a4810da3c4",
+      "evidence": "Commit 91e84aef was reverted 32 minutes later in 9f02e001. Revert message explicitly says 'This is failing on main'. CI run 22676016914 failed.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/denoland/deno/actions/runs/22676016914"
+        },
+        {
+          "label": "commit",
+          "url": "https://github.com/denoland/deno/commit/91e84aeffcf4e3cd00ec90c93cdef1a4810da3c4"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/denoland/deno/pull/32440"
+        },
+        {
+          "label": "revert PR",
+          "url": "https://github.com/denoland/deno/pull/32462"
+        }
+      ]
+    },
+    {
+      "id": "deno-revert-nodetest-hooks",
+      "repo": "denoland/deno",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": 22435698421,
+      "failed_run_url": "https://github.com/denoland/deno/actions/runs/22435698421",
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/denoland/deno/commit/9612761ee60df178b418ca756c181ff0757483dd",
+      "evidence": "Commit 9612761e was reverted in dca6b1a9. Revert message says 'The tests from this commit are flaky and failing on main'. CI run 22435698421 failed. Note: revert describes tests as 'flaky', making this a CODE_BREAK that introduced intermittent failures.",
+      "notes": "The revert message mentions flakiness, but the root cause is the code change itself introducing unreliable tests",
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/denoland/deno/actions/runs/22435698421"
+        },
+        {
+          "label": "commit",
+          "url": "https://github.com/denoland/deno/commit/9612761ee60df178b418ca756c181ff0757483dd"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/denoland/deno/pull/32320"
+        },
+        {
+          "label": "revert PR",
+          "url": "https://github.com/denoland/deno/pull/32340"
+        }
+      ]
+    },
+    {
+      "id": "deno-revert-shtnote",
+      "repo": "denoland/deno",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": 22016607411,
+      "failed_run_url": "https://github.com/denoland/deno/actions/runs/22016607411",
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/denoland/deno/commit/f08c376cad1898753f400eba47be10b93632b1d7",
+      "evidence": "Commit f08c376c was reverted 2.5 hours later in fd7ab8a4. CI run 22016607411 was cancelled (likely due to known breakage). Reverted via PR #32171.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/denoland/deno/actions/runs/22016607411"
+        },
+        {
+          "label": "commit",
+          "url": "https://github.com/denoland/deno/commit/f08c376cad1898753f400eba47be10b93632b1d7"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/denoland/deno/pull/32102"
+        },
+        {
+          "label": "revert PR",
+          "url": "https://github.com/denoland/deno/pull/32171"
+        }
+      ]
+    },
+    {
+      "id": "pydantic-revert-v1-comments",
+      "repo": "pydantic/pydantic",
+      "proven_classification": "INFRA",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": 22435811777,
+      "failed_run_url": "https://github.com/pydantic/pydantic/actions/runs/22435811777",
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/pydantic/pydantic/commit/4f0ce4c7522824a78b867998bfe333e123fdf463",
+      "evidence": "Commit 4f0ce4c7 was reverted in 4b92ae33 (PR #12889). Revert body says 'It modifies V1 code, which shouldn't be modified.' CI run 22435811777 failed. [CORRECTED 2026-03-22: The commit only changed 2 comment typos (zero functional code). All CI failures were network errors (curl:52 empty reply, http2 stream refused). Adjacent commits at the same time had identical failures. The PR branch run 47min earlier passed. Revert was for policy (don't modify V1), not CI failures.]",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/pydantic/pydantic/actions/runs/22435811777"
+        },
+        {
+          "label": "commit",
+          "url": "https://github.com/pydantic/pydantic/commit/4f0ce4c7522824a78b867998bfe333e123fdf463"
+        },
+        {
+          "label": "revert PR",
+          "url": "https://github.com/pydantic/pydantic/pull/12889"
+        }
+      ]
+    },
+    {
+      "id": "pydantic-revert-doc-ci-fix",
+      "repo": "pydantic/pydantic",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "high",
+      "failed_run_id": 20955972114,
+      "failed_run_url": "https://github.com/pydantic/pydantic/actions/runs/20955972114",
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/pydantic/pydantic/commit/2c0dcfc49d8b4d4f495f769a5491ebd79004a152",
+      "evidence": "Commit 2c0dcfc4 applied a temporary CI fix that was then reverted in 414b7410 (PR #12702). The original commit's Third party tests run (20955972114) failed. The revert happened the same day, indicating the fix either didn't work or caused other issues.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/pydantic/pydantic/actions/runs/20955972114"
+        },
+        {
+          "label": "commit",
+          "url": "https://github.com/pydantic/pydantic/commit/2c0dcfc49d8b4d4f495f769a5491ebd79004a152"
+        }
+      ]
+    },
+    {
+      "id": "deno-retry-2de9e7fd",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "same_sha_retry",
+      "confidence": "definitive",
+      "failed_run_id": 23376740516,
+      "failed_run_url": "https://github.com/denoland/deno/actions/runs/23376740516",
+      "passed_run_id": 23376740516,
+      "passed_run_url": "https://github.com/denoland/deno/actions/runs/23376740516",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/denoland/deno/actions/runs/23376740516",
+      "evidence": "CI run 23376740516 failed on attempt 1, then passed on attempt 2 for the same SHA 2de9e7fd. Same code, different result = not a code break.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/denoland/deno/actions/runs/23376740516"
+        }
+      ]
+    },
+    {
+      "id": "deno-retry-acc34cf3",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "same_sha_retry",
+      "confidence": "definitive",
+      "failed_run_id": 23376606691,
+      "failed_run_url": "https://github.com/denoland/deno/actions/runs/23376606691",
+      "passed_run_id": 23376606691,
+      "passed_run_url": "https://github.com/denoland/deno/actions/runs/23376606691",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/denoland/deno/actions/runs/23376606691",
+      "evidence": "CI run 23376606691 failed on attempt 1, then passed on attempt 2 for the same SHA acc34cf3. Same code, different result = not a code break.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/denoland/deno/actions/runs/23376606691"
+        }
+      ]
+    },
+    {
+      "id": "deno-retry-81e6a1e4",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "same_sha_retry",
+      "confidence": "definitive",
+      "failed_run_id": 23376448044,
+      "failed_run_url": "https://github.com/denoland/deno/actions/runs/23376448044",
+      "passed_run_id": 23376448044,
+      "passed_run_url": "https://github.com/denoland/deno/actions/runs/23376448044",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/denoland/deno/actions/runs/23376448044",
+      "evidence": "CI run 23376448044 failed on attempt 1, then passed on attempt 2 for the same SHA 81e6a1e4. Same code, different result = not a code break.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/denoland/deno/actions/runs/23376448044"
+        }
+      ]
+    },
+    {
+      "id": "deno-retry-5768e0c4",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "same_sha_retry",
+      "confidence": "definitive",
+      "failed_run_id": 23356430290,
+      "failed_run_url": "https://github.com/denoland/deno/actions/runs/23356430290",
+      "passed_run_id": 23356430290,
+      "passed_run_url": "https://github.com/denoland/deno/actions/runs/23356430290",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/denoland/deno/actions/runs/23356430290",
+      "evidence": "CI run 23356430290 failed on attempt 1, then passed on attempt 2 for the same SHA 5768e0c4. Same code, different result = not a code break.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/denoland/deno/actions/runs/23356430290"
+        }
+      ]
+    },
+    {
+      "id": "deno-retry-9d3ae5cd",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "same_sha_retry",
+      "confidence": "definitive",
+      "failed_run_id": 23351844660,
+      "failed_run_url": "https://github.com/denoland/deno/actions/runs/23351844660",
+      "passed_run_id": 23351844660,
+      "passed_run_url": "https://github.com/denoland/deno/actions/runs/23351844660",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/denoland/deno/actions/runs/23351844660",
+      "evidence": "CI run 23351844660 failed on attempt 1, then passed on attempt 2 for the same SHA 9d3ae5cd. Same code, different result = not a code break.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/denoland/deno/actions/runs/23351844660"
+        }
+      ]
+    },
+    {
+      "id": "deno-retry-1ebef1d7",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "same_sha_retry",
+      "confidence": "definitive",
+      "failed_run_id": 23349299210,
+      "failed_run_url": "https://github.com/denoland/deno/actions/runs/23349299210",
+      "passed_run_id": 23349299210,
+      "passed_run_url": "https://github.com/denoland/deno/actions/runs/23349299210",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/denoland/deno/actions/runs/23349299210",
+      "evidence": "CI run 23349299210 failed on attempt 1, then passed on attempt 2 for the same SHA 1ebef1d7. Same code, different result = not a code break.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/denoland/deno/actions/runs/23349299210"
+        }
+      ]
+    },
+    {
+      "id": "deno-fix-flaky-threadcpu",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": 23377007156,
+      "fix_run_url": "https://github.com/denoland/deno/actions/runs/23377007156",
+      "github_url": "https://github.com/denoland/deno/commit/8f17347a5d05ee27be9adef2349c56a88bd0f199",
+      "evidence": "Fix commit 8f17347a explicitly skips a test described as 'flaky' on Windows CI. The fix is to skip the test, not fix the underlying issue, proving the test was intermittently failing.",
+      "notes": "The commit message explicitly says 'flaky'. Fix approach is skip, not code fix.",
+      "links": [
+        {
+          "label": "fix run",
+          "url": "https://github.com/denoland/deno/actions/runs/23377007156"
+        },
+        {
+          "label": "commit",
+          "url": "https://github.com/denoland/deno/commit/8f17347a5d05ee27be9adef2349c56a88bd0f199"
+        }
+      ]
+    },
+    {
+      "id": "pydantic-fix-ci-release-chain",
+      "repo": "pydantic/pydantic",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": 22254487440,
+      "failed_run_url": "https://github.com/pydantic/pydantic/actions/runs/22254487440",
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/pydantic/pydantic/commit/9bd9d488808d801b051757c7dbb9d024e228d8e7",
+      "evidence": "The 'Prepare release 2.13.0b1' commit (9bd9d488) broke the CI release pipeline. It took 4 successive 'Fix CI release job' commits over 2 days to fix it, proving the original commit broke CI.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/pydantic/pydantic/actions/runs/22254487440"
+        },
+        {
+          "label": "commit",
+          "url": "https://github.com/pydantic/pydantic/commit/9bd9d488808d801b051757c7dbb9d024e228d8e7"
+        }
+      ]
+    },
+    {
+      "id": "tokio-fix-ci-clippy",
+      "repo": "tokio-rs/tokio",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "fix_commit",
+      "confidence": "high",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": 22477351631,
+      "fix_run_url": "https://github.com/tokio-rs/tokio/actions/runs/22477351631",
+      "github_url": "https://github.com/tokio-rs/tokio/commit/e35fd6d6b7d9a8ba37ee621835ef91372c2565cb",
+      "evidence": "Fix commit e35fd6d6 explicitly fixes the CI clippy step. The PR body mentions 'When updating the tokio version, the clippy step does not...' suggesting a version bump broke CI configuration. The parent commit (03fe44c1) passed CI, so this was a CI config issue triggered by version changes.",
+      "notes": "CI configuration issue in the clippy step, not an infra/intermittent failure",
+      "links": [
+        {
+          "label": "fix run",
+          "url": "https://github.com/tokio-rs/tokio/actions/runs/22477351631"
+        },
+        {
+          "label": "commit",
+          "url": "https://github.com/tokio-rs/tokio/commit/e35fd6d6b7d9a8ba37ee621835ef91372c2565cb"
+        },
+        {
+          "label": "fix PR",
+          "url": "https://github.com/tokio-rs/tokio/pull/7935"
+        }
+      ]
+    },
+    {
+      "id": "nextjs-retry-1ee9d70e",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "same_sha_retry",
+      "confidence": "definitive",
+      "failed_run_id": 23361121915,
+      "failed_run_url": "https://github.com/vercel/next.js/actions/runs/23361121915",
+      "passed_run_id": 23361121915,
+      "passed_run_url": "https://github.com/vercel/next.js/actions/runs/23361121915",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/vercel/next.js/actions/runs/23361121915",
+      "evidence": "CI run 23361121915 (build-and-test) failed on attempt 1, then passed on attempt 2 for the same SHA 1ee9d70e. Same code, different result = not a code break.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/vercel/next.js/actions/runs/23361121915"
+        }
+      ]
+    },
+    {
+      "id": "nextjs-retry-432b3f96",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "same_sha_retry",
+      "confidence": "definitive",
+      "failed_run_id": 23360884572,
+      "failed_run_url": "https://github.com/vercel/next.js/actions/runs/23360884572",
+      "passed_run_id": 23360884572,
+      "passed_run_url": "https://github.com/vercel/next.js/actions/runs/23360884572",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/vercel/next.js/actions/runs/23360884572",
+      "evidence": "CI run 23360884572 (build-and-test) failed on attempt 1, failed on attempt 2, then passed on attempt 3 for the same SHA 432b3f96. Needed 3 attempts to pass, proving a stubborn intermittent failure.",
+      "notes": "Required 3 attempts to pass - particularly flaky",
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/vercel/next.js/actions/runs/23360884572"
+        }
+      ]
+    },
+    {
+      "id": "nextjs-retry-450ed6f8",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "same_sha_retry",
+      "confidence": "definitive",
+      "failed_run_id": 23360809212,
+      "failed_run_url": "https://github.com/vercel/next.js/actions/runs/23360809212",
+      "passed_run_id": 23360809212,
+      "passed_run_url": "https://github.com/vercel/next.js/actions/runs/23360809212",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/vercel/next.js/actions/runs/23360809212",
+      "evidence": "CI run 23360809212 (build-and-test) failed on attempt 1, then passed on attempt 2 for the same SHA 450ed6f8. Same code, different result = not a code break.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/vercel/next.js/actions/runs/23360809212"
+        }
+      ]
+    },
+    {
+      "id": "ruff-revert-noreturn-shortcut",
+      "repo": "astral-sh/ruff",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": 23082931756,
+      "failed_run_url": "https://github.com/astral-sh/ruff/actions/runs/23082931756",
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/astral-sh/ruff/commit/85a8516e0b065e2bd1a859c9529877bd5b48953e",
+      "evidence": "Commit 85a8516e was reverted in 3bfdb120 (PR #23955). The original CI run showed a failure on the CI workflow. Removing the NoReturn optimization caused issues that required reverting.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/astral-sh/ruff/actions/runs/23082931756"
+        },
+        {
+          "label": "commit",
+          "url": "https://github.com/astral-sh/ruff/commit/85a8516e0b065e2bd1a859c9529877bd5b48953e"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/astral-sh/ruff/pull/23378"
+        },
+        {
+          "label": "revert PR",
+          "url": "https://github.com/astral-sh/ruff/pull/23955"
+        }
+      ]
+    },
+    {
+      "id": "pytorch-revert-inductor-defer",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": 23374780519,
+      "failed_run_url": "https://github.com/pytorch/pytorch/actions/runs/23374780519",
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/pytorch/pytorch/commit/f0c3582ef2d1b1b7e5ce8a76c5b67e23b7757b37",
+      "evidence": "Commit f0c3582e was auto-reverted by pytorch's autorevert bot in 666b2a03. Revert message says 'Reverted automatically by pytorch's autorevert'. The trunk CI run failed. PyTorch auto-revert is triggered by CI failure detection.",
+      "notes": "PyTorch's autorevert bot provides definitive proof - it only reverts when CI fails",
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/pytorch/pytorch/actions/runs/23374780519"
+        },
+        {
+          "label": "commit",
+          "url": "https://github.com/pytorch/pytorch/commit/f0c3582ef2d1b1b7e5ce8a76c5b67e23b7757b37"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/pytorch/pytorch/pull/177783"
+        }
+      ]
+    },
+    {
+      "id": "pytorch-revert-activation-checkpoint",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": 23358608334,
+      "failed_run_url": "https://github.com/pytorch/pytorch/actions/runs/23358608334",
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/pytorch/pytorch/commit/eada6ed0daaadab0b166fe28b78318d3145ac876",
+      "evidence": "Commit eada6ed0 was auto-reverted by pytorch's autorevert bot in b5069332. Multiple CI workflows (inductor, vllm-test, pull) failed on the original commit.",
+      "notes": "Auto-reverted by pytorch-auto-revert bot",
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/pytorch/pytorch/actions/runs/23358608334"
+        },
+        {
+          "label": "commit",
+          "url": "https://github.com/pytorch/pytorch/commit/eada6ed0daaadab0b166fe28b78318d3145ac876"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/pytorch/pytorch/pull/177396"
+        }
+      ]
+    },
+    {
+      "id": "pytorch-revert-gpu-kernel-opaque",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/pytorch/pytorch/commit/25908a74dff8da86557f8f3128df2f451b27f597",
+      "evidence": "Commit 25908a74 was reverted in 0feb9040. Revert message says 'Breaks build' with a link to the PR comment confirming the build breakage.",
+      "notes": "Revert message explicitly says 'Breaks build'",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/pytorch/pytorch/commit/25908a74dff8da86557f8f3128df2f451b27f597"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/pytorch/pytorch/pull/177796"
+        }
+      ]
+    },
+    {
+      "id": "tailwindcss-revert-node-version",
+      "repo": "tailwindlabs/tailwindcss",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "high",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/tailwindlabs/tailwindcss/commit/1f9ac73daf07112a8efe43e140861fffe4468a99",
+      "evidence": "Commit 1f9ac73d changed the Node version for release workflows because '@inquirer/core relies on a modern Node version'. Reverted same day in 4719dd98, suggesting the Node version change broke the release workflow.",
+      "notes": "Part of a batch of CI-related commits all reverted on the same day",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/tailwindlabs/tailwindcss/commit/1f9ac73daf07112a8efe43e140861fffe4468a99"
+        }
+      ]
+    },
+    {
+      "id": "grafana-fix-flaky-encryption",
+      "repo": "grafana/grafana",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/grafana/grafana/commit/082463316858956118652f54cd116b3dbf755f1d",
+      "evidence": "Fix commit 08246331 explicitly fixes a test described as 'flaky' in the commit message. Proves the encryption test was intermittently failing.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/grafana/grafana/commit/082463316858956118652f54cd116b3dbf755f1d"
+        }
+      ]
+    },
+    {
+      "id": "grafana-fix-flaky-scopes",
+      "repo": "grafana/grafana",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/grafana/grafana/commit/88e22c79e215b977e1ffbba1ad625019f054d62b",
+      "evidence": "Fix commit 88e22c79 explicitly fixes a flaky E2E test by 'waiting for viewport'. Classic timing-dependent flake where the test didn't wait for the viewport to be ready.",
+      "notes": "Root cause: E2E test not waiting for viewport readiness",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/grafana/grafana/commit/88e22c79e215b977e1ffbba1ad625019f054d62b"
+        }
+      ]
+    },
+    {
+      "id": "grafana-fix-flaky-alerting",
+      "repo": "grafana/grafana",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/grafana/grafana/commit/0af1aa71e472e254d2f550f52c4a856b321079f7",
+      "evidence": "Fix commit 0af1aa71 explicitly fixes a flaky test. PR body explains 'A 500ms useDebounce in NotificationPoliciesFilter fires after mount with unchanged values, calling resetExpandState() and clobbering user-initiated expand/collapse state.' Proves a race condition between debounce timer and user state.",
+      "notes": "Root cause documented: 500ms debounce timer race condition",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/grafana/grafana/commit/0af1aa71e472e254d2f550f52c4a856b321079f7"
+        }
+      ]
+    },
+    {
+      "id": "grafana-disable-flaky-gitsync",
+      "repo": "grafana/grafana",
+      "proven_classification": "ENVIRONMENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": 23363573636,
+      "failed_run_url": "https://github.com/grafana/grafana/actions/runs/23363573636",
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/grafana/grafana/commit/9693e6b2781cc445969be28268873adffefea6b3",
+      "evidence": "Fix commit 9693e6b2 explicitly disables a test described as 'flaky'. CI run shows failure in dashboard-search-e2e. The test was disabled rather than fixed, proving persistent intermittent failures.",
+      "notes": "Reclassified from INTERMITTENT to ENVIRONMENT. Root cause is cache key misconfiguration in workflow YAML (references package-lock.json but repo uses yarn.lock). Not flaky — consistently broken after new deps added.",
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/grafana/grafana/actions/runs/23363573636"
+        },
+        {
+          "label": "commit",
+          "url": "https://github.com/grafana/grafana/commit/9693e6b2781cc445969be28268873adffefea6b3"
+        }
+      ]
+    },
+    {
+      "id": "tauri-revert-time-dep",
+      "repo": "tauri-apps/tauri",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "high",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/tauri-apps/tauri/commit/86c8c870c8bfa7259952af94ad70548e3d85653b",
+      "evidence": "Commit 86c8c870 updated the `time` crate as a security fix via Renovate bot but was reverted in 2d0b80eb. Dependency update broke something, requiring revert.",
+      "notes": "Automated dependency update that caused issues. CI on the original passed, suggesting runtime or compatibility issues.",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/tauri-apps/tauri/commit/86c8c870c8bfa7259952af94ad70548e3d85653b"
+        }
+      ]
+    },
+    {
+      "id": "ansible-revert-sensitive-info",
+      "repo": "ansible/ansible",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "high",
+      "failed_run_id": null,
+      "failed_run_url": "https://dev.azure.com/ansible/fc938e26-c865-4d62-b731-a77bbe8bf5c4/_build/results?buildId=142342",
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/ansible/ansible/commit/19e9f3dae23e77bb59d934871d6d1e76b75bb0a2",
+      "evidence": "Commit 19e9f3da was reverted 2 days later in fd76cc28 (PR #84959). Ansible CI check-run 'CI' shows failure. CI is hosted on Azure DevOps, not GitHub Actions.",
+      "notes": "Ansible uses Azure DevOps for CI, not GitHub Actions. Check-run shows failure.",
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://dev.azure.com/ansible/fc938e26-c865-4d62-b731-a77bbe8bf5c4/_build/results?buildId=142342"
+        },
+        {
+          "label": "commit",
+          "url": "https://github.com/ansible/ansible/commit/19e9f3dae23e77bb59d934871d6d1e76b75bb0a2"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/ansible/ansible/pull/84699"
+        },
+        {
+          "label": "revert PR",
+          "url": "https://github.com/ansible/ansible/pull/84959"
+        }
+      ]
+    },
+    {
+      "id": "svelte-revert-derived-eval",
+      "repo": "sveltejs/svelte",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/sveltejs/svelte/commit/e3f06f9fc7ea0703bc89f94fd82ae4b7855e7a0a",
+      "evidence": "Commit e3f06f9f was reverted in 7dc864d9 (PR #17869). Revert message says 'Reverts sveltejs/svelte#17852, because it isn't a real fix'. The original approach was wrong and caused issues, confirmed by linking to PR #17868.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/sveltejs/svelte/commit/e3f06f9fc7ea0703bc89f94fd82ae4b7855e7a0a"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/sveltejs/svelte/pull/17852"
+        },
+        {
+          "label": "revert PR",
+          "url": "https://github.com/sveltejs/svelte/pull/17869"
+        }
+      ]
+    },
+    {
+      "id": "svelte-fix-ci-prettier",
+      "repo": "sveltejs/svelte",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "fix_commit",
+      "confidence": "high",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/sveltejs/svelte/commit/fa4f1c45f435193c00380bd836aa068eafa203b8",
+      "evidence": "Fix commit fa4f1c45 message is 'Just fixing CI' with an eye-roll emoji, indicating CI was broken by formatting issues. A formatting-only commit that fixes CI proves a previous commit broke the CI formatting check.",
+      "notes": "CI was broken by formatting issues from a previous commit",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/sveltejs/svelte/commit/fa4f1c45f435193c00380bd836aa068eafa203b8"
+        }
+      ]
+    },
+    {
+      "id": "bun-revert-terminate-process",
+      "repo": "oven-sh/bun",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "high",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/oven-sh/bun/commit/b2e657ec5183a5377c82c1ce1214a236383e8550",
+      "evidence": "Commit b2e657ec replaced ExitProcess() with TerminateProcess() to prevent NAPI segfaults, but was reverted in f1a040d3. The fix itself caused other issues requiring revert.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/oven-sh/bun/commit/b2e657ec5183a5377c82c1ce1214a236383e8550"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/oven-sh/bun/pull/27829"
+        }
+      ]
+    },
+    {
+      "id": "bun-revert-bytecode-import",
+      "repo": "oven-sh/bun",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "high",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/oven-sh/bun/commit/87deb0e98e1cebb09a7531cd38d237aadd86284a",
+      "evidence": "Commit 87deb0e9 fixed the CJS lowering pass for --bytecode but was reverted in 226d26f1. The fix for the bytecode bundler issue itself introduced regressions.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/oven-sh/bun/commit/87deb0e98e1cebb09a7531cd38d237aadd86284a"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/oven-sh/bun/pull/27175"
+        }
+      ]
+    },
+    {
+      "id": "bun-deflake-serve-body-leak",
+      "repo": "oven-sh/bun",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/oven-sh/bun/commit/9e93bfa1b69a2f9b8c05acb15e02c5506dd4cbc8",
+      "evidence": "Fix commit 9e93bfa1 explicitly deflakes the serve-body-leak test. PR body explains the test sends 140k requests with 512KB payloads and under ASAN causes timeouts and crashes due to 2-3x memory overhead. Classic environment-dependent intermittent.",
+      "notes": "Test passes under normal builds but fails under ASAN due to memory overhead. Later reverted (2ac158c8) because the skip approach was wrong, but the underlying flakiness is proven.",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/oven-sh/bun/commit/9e93bfa1b69a2f9b8c05acb15e02c5506dd4cbc8"
+        }
+      ]
+    },
+    {
+      "id": "bun-deflake-css-test",
+      "repo": "oven-sh/bun",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/oven-sh/bun/commit/89c9124fa36c3e6f9726d94ea0e5e68854238310",
+      "evidence": "Fix commit 89c9124f explicitly deflakes css.test.ts. PR body explains 'The css.test.ts test was flaking on Windows because the Node.js client subprocess would sometimes exit before the HMR socket connection message was printed.' Classic race condition flake.",
+      "notes": "Root cause documented: Node.js subprocess race condition on Windows",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/oven-sh/bun/commit/89c9124fa36c3e6f9726d94ea0e5e68854238310"
+        }
+      ]
+    },
+    {
+      "id": "typescript-revert-matchall",
+      "repo": "microsoft/TypeScript",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/microsoft/TypeScript/commit/c84cb947786735fcce3bf86c3c33acea71afc14c",
+      "evidence": "The original PR (#62873) attempted to fix String.prototype.matchAll type, but was reverted in PR #62885. Revert body says 'It did not fix the linked issue, but instead actually fixed #47310, which is marked as working-as-intended for the same reason as why we ban other params for strictness' sake.' The type fix was wrong.",
+      "notes": "Revert body provides clear reasoning: the fix changed intentional behavior",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/microsoft/TypeScript/commit/c84cb947786735fcce3bf86c3c33acea71afc14c"
+        },
+        {
+          "label": "revert PR",
+          "url": "https://github.com/microsoft/TypeScript/pull/62885"
+        }
+      ]
+    },
+    {
+      "id": "workers-sdk-revert-workflows",
+      "repo": "cloudflare/workers-sdk",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": "https://github.com/cloudflare/workers-sdk/actions/runs/23015495128",
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/cloudflare/workers-sdk/commit/8d4ef788efb10376ec1f91d6c846e65bb478e5d8",
+      "evidence": "Commit 8d4ef788 was reverted in 22b51cd1 (PR #12872). Revert body says 'We are now seeing constant CI errors in the Tests (Windows) CI job' and links to a failing CI run. The revert was done to restore CI stability.",
+      "notes": "Revert body explicitly references 'constant CI errors' and links to failing run",
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/cloudflare/workers-sdk/actions/runs/23015495128"
+        },
+        {
+          "label": "commit",
+          "url": "https://github.com/cloudflare/workers-sdk/commit/8d4ef788efb10376ec1f91d6c846e65bb478e5d8"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/cloudflare/workers-sdk/pull/12814"
+        },
+        {
+          "label": "revert PR",
+          "url": "https://github.com/cloudflare/workers-sdk/pull/12872"
+        }
+      ]
+    },
+    {
+      "id": "oxc-revert-codspeed",
+      "repo": "oxc-project/oxc",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "high",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/oxc-project/oxc/commit/09a11acd7d2f409d65304b15025446b166b79c54",
+      "evidence": "Commit 09a11acd removed the cargo-codspeed binary install step, but this was reverted in b74bcb5b. Removing the install step broke the CI benchmarking pipeline. Original CI passed (CodSpeed Analysis succeeded), but the change caused issues in subsequent runs.",
+      "notes": "CI configuration change that broke benchmarking pipeline",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/oxc-project/oxc/commit/09a11acd7d2f409d65304b15025446b166b79c54"
+        }
+      ]
+    },
+    {
+      "id": "django-fix-yearend-boundary",
+      "repo": "django/django",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "high",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/django/django/commit/37284896f08e120505c8c01918b9d6bba03c2204",
+      "evidence": "Two commits fixing the same year-end boundary condition test failure. The tests only fail around year boundaries (timing-dependent), making this a classic intermittent/environment-dependent failure. Follow-up fix needed because the first fix was insufficient.",
+      "notes": "Year-end boundary conditions are a textbook intermittent: tests pass most of the year, fail around Dec 31/Jan 1",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/django/django/commit/37284896f08e120505c8c01918b9d6bba03c2204"
+        }
+      ]
+    },
+    {
+      "id": "sentry-fix-flaky-homepage",
+      "repo": "getsentry/sentry",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/getsentry/sentry/commit/825b67307c5afbfc5a9a2e8bfb0c5628728ae021",
+      "evidence": "Fix commit 825b6730 explicitly fixes a flaky test assertion for homepage_query bucket counts. Proves the test was intermittently failing due to non-deterministic bucket counts.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/getsentry/sentry/commit/825b67307c5afbfc5a9a2e8bfb0c5628728ae021"
+        }
+      ]
+    },
+    {
+      "id": "supabase-revert-incident-banner",
+      "repo": "supabase/supabase",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "high",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/supabase/supabase/commit/d47fd243",
+      "evidence": "Commit d47fd243 disabled the incident-banner query but was reverted in 05339049 (PR #43933). The fix for the incident banner caused issues requiring revert.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/supabase/supabase/commit/d47fd243"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/supabase/supabase/pull/43783"
+        },
+        {
+          "label": "revert PR",
+          "url": "https://github.com/supabase/supabase/pull/43933"
+        }
+      ]
+    },
+    {
+      "id": "swc-fix-ci-branch",
+      "repo": "swc-project/swc",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "fix_commit",
+      "confidence": "high",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/swc-project/swc/commit/4eab592b56525906a6b4cc626a80ee5b4e3735b6",
+      "evidence": "Fix commit 4eab592b is explicitly titled 'fix CI for branch'. PR body says 'This PR starts with an empty commit to trigger CI, then follows up with CI fixes as needed.' Proves CI was broken and required dedicated fix commits.",
+      "notes": "CI was broken enough to require a dedicated PR with an empty commit to trigger CI + follow-up fixes",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/swc-project/swc/commit/4eab592b56525906a6b4cc626a80ee5b4e3735b6"
+        }
+      ]
+    },
+    {
+      "id": "nextjs-revert-node-stream-ci",
+      "repo": "vercel/next.js",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/vercel/next.js/commit/058d950b15be9f6631703c53fd4f782ca5f859a9",
+      "evidence": "Commit 058d950b added a node-stream test CI workflow and was reverted the same day in afbce6a6. The CI check 'thank you, next' showed failure on the original commit. The workflow addition itself caused CI issues.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/vercel/next.js/commit/058d950b15be9f6631703c53fd4f782ca5f859a9"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/vercel/next.js/pull/89861"
+        }
+      ]
+    },
+    {
+      "id": "nextjs-fix-flaky-url-hash",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/vercel/next.js/commit/4693685be18ace1818d9c1ade1dae77902013a6f",
+      "evidence": "Fix commit 4693685b explicitly fixes tests described as 'flaky' in the commit message. Links to Datadog flakiness metrics proving the tests were intermittently failing.",
+      "notes": "Commit links to Datadog CI flakiness metrics as quantitative proof",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/vercel/next.js/commit/4693685be18ace1818d9c1ade1dae77902013a6f"
+        }
+      ]
+    },
+    {
+      "id": "nextjs-deflake-stale-time",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/vercel/next.js/commit/a060fbf9f7ba603bb32ab9cf9da48bfa9d3739d2",
+      "evidence": "Fix commit a060fbf9 explicitly deflakes a test. PR body explains the test was 'flaky because browser.back() restored accordion state from BFCache, causing previously-opened LinkAccordion links to be immediately visible. This triggered uncontrolled re-prefetches.' Classic race condition flake.",
+      "notes": "Root cause documented: BFCache state restoration causing race condition",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/vercel/next.js/commit/a060fbf9f7ba603bb32ab9cf9da48bfa9d3739d2"
+        }
+      ]
+    },
+    {
+      "id": "pydantic-fix-flaky-date",
+      "repo": "pydantic/pydantic",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/pydantic/pydantic/commit/3e3016046cec17e1be740f7c88d7e1fca86e6d5c",
+      "evidence": "Fix commit 3e301604 explicitly fixes a test described as 'flaky' in the commit message. This proves the test was intermittently failing.",
+      "notes": "Commit message explicitly says 'flaky'",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/pydantic/pydantic/commit/3e3016046cec17e1be740f7c88d7e1fca86e6d5c"
+        }
+      ]
+    },
+    {
+      "id": "grafana-skip-flaky-library",
+      "repo": "grafana/grafana",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/grafana/grafana/commit/fa116a1fb8feaa118a86a410e4a1a633431a0b07",
+      "evidence": "Fix commit fa116a1f explicitly skips a test described as 'flaky'. The fix approach is skip (not code fix), proving the test was intermittently failing and the root cause was not worth fixing immediately.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/grafana/grafana/commit/fa116a1fb8feaa118a86a410e4a1a633431a0b07"
+        }
+      ]
+    },
+    {
+      "id": "grafana-fix-flaky-commandpalette",
+      "repo": "grafana/grafana",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/grafana/grafana/commit/f90f42df218154de7d5b7319f05649229ff17c44",
+      "evidence": "Fix commit f90f42df explicitly fixes a flaky test for the CommandPalette empty state. Proves the test was intermittently failing.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/grafana/grafana/commit/f90f42df218154de7d5b7319f05649229ff17c44"
+        }
+      ]
+    },
+    {
+      "id": "ruff-revert-bitcode",
+      "repo": "astral-sh/ruff",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/astral-sh/ruff/commit/90f8843e5f8a78e1302605e3309c54eb77389535",
+      "evidence": "Commit 90f8843e was reverted in 04d8a669 (PR #23935). Revert body says 'bitcode depends on unsound code' linking to github.com/SoftbearStudios/bitcode/issues/50. The dependency had a soundness issue that made it unsuitable.",
+      "notes": "Reverted due to upstream dependency having unsound code, not CI failure per se, but the code change introduced a problematic dependency",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/astral-sh/ruff/commit/90f8843e5f8a78e1302605e3309c54eb77389535"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/astral-sh/ruff/pull/23544"
+        },
+        {
+          "label": "revert PR",
+          "url": "https://github.com/astral-sh/ruff/pull/23935"
+        }
+      ]
+    },
+    {
+      "id": "pytorch-revert-cubin-batch",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/pytorch/pytorch/commit/64d0e4bf002700cfc855bfd3c84d510f43d8a78d",
+      "evidence": "Commit 64d0e4bf was auto-reverted by pytorch's autorevert bot in b82dc697. Revert message explicitly says 'Reverted automatically by pytorch's autorevert'.",
+      "notes": "Auto-reverted by pytorch-auto-revert bot",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/pytorch/pytorch/commit/64d0e4bf002700cfc855bfd3c84d510f43d8a78d"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/pytorch/pytorch/pull/177864"
+        }
+      ]
+    },
+    {
+      "id": "pytorch-revert-host-cache",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/pytorch/pytorch/commit/44326ea0f9a826189bbc271df60a17898a1a8c4e",
+      "evidence": "Commit 44326ea0 was reverted in 3b54014d. Revert message says 'sorry this breaks internal test due to error: undefined symbol: at::getHostAllocator(c10::DeviceType)'. Clear linker error proving CODE_BREAK.",
+      "notes": "Revert message contains the exact error: undefined symbol. Linker error.",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/pytorch/pytorch/commit/44326ea0f9a826189bbc271df60a17898a1a8c4e"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/pytorch/pytorch/pull/171270"
+        }
+      ]
+    },
+    {
+      "id": "tailwindcss-revert-retry-integration",
+      "repo": "tailwindlabs/tailwindcss",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "high",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/tailwindlabs/tailwindcss/commit/ffcb96a52365bb81462c86cac6f006619b05a3f6",
+      "evidence": "Commit ffcb96a5 added 3x retry for flaky integration tests. Original message says 'This is not ideal, but it prevents some manual work when CI is a bit too flaky'. Reverted same day in 4b507b0a along with other CI workarounds, suggesting a batch CI fix approach was tried and abandoned.",
+      "notes": "Part of a batch of 5 CI-related commits all reverted on the same day. The original commit acknowledged CI was 'flaky' but the workaround approach was wrong.",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/tailwindlabs/tailwindcss/commit/ffcb96a52365bb81462c86cac6f006619b05a3f6"
+        }
+      ]
+    },
+    {
+      "id": "ruff-revert-noreturn-ty",
+      "repo": "astral-sh/ruff",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": 23082931756,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/astral-sh/ruff/commit/3bfdb1208392",
+      "evidence": "Commit was reverted in 3bfdb1208392. CI run 23082931756 failed on the parent commit.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/astral-sh/ruff/commit/3bfdb1208392"
+        }
+      ]
+    },
+    {
+      "id": "flutter-revert-linux-reuse-sibling",
+      "repo": "flutter/flutter",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/flutter/flutter/commit/685f469903a9",
+      "evidence": "Commit 183653 was reverted in 685f469903a9 (PR #183871). Linux sibling reuse feature broke CI.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/flutter/flutter/commit/685f469903a9"
+        }
+      ]
+    },
+    {
+      "id": "grafana-revert-iam-user-proxy",
+      "repo": "grafana/grafana",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/grafana/grafana/commit/cb1b348d1aa6",
+      "evidence": "Commit was reverted in cb1b348d1aa6. Revert PR #120411 explicitly removes the user proxy feature.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/grafana/grafana/commit/cb1b348d1aa6"
+        }
+      ]
+    },
+    {
+      "id": "deno-disable-flaky-wpt",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/denoland/deno/commit/87827364fefc",
+      "evidence": "Commit message explicitly disables a flaky WPT (Web Platform Test) test.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/denoland/deno/commit/87827364fefc"
+        }
+      ]
+    },
+    {
+      "id": "deno-deflake-run-watch",
+      "repo": "denoland/deno",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/denoland/deno/commit/7545be7ce297",
+      "evidence": "Commit message says 'deflake' — explicitly fixing an intermittent test.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/denoland/deno/commit/7545be7ce297"
+        }
+      ]
+    },
+    {
+      "id": "prisma-remove-flaky-benchmarks",
+      "repo": "prisma/prisma",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/prisma/prisma/commit/d4fe13da0122",
+      "evidence": "Commit message says 'remove flaky benchmarks' — removing unreliable benchmark tests.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/prisma/prisma/commit/d4fe13da0122"
+        }
+      ]
+    },
+    {
+      "id": "react-revert-vardecl-location",
+      "repo": "facebook/react",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": 20145098898,
+      "failed_run_url": "https://github.com/facebook/react/actions/runs/20145098898",
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/facebook/react/commit/d3eb566291ee5507b3912fe3c0cd6886167fe398",
+      "evidence": "Commit d3eb5662 was reverted in 80cb7a99. Revert PR body is simply 'This broke main.' CI run 20145098898 '(Compiler) TypeScript' failed on the original commit.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/facebook/react/actions/runs/20145098898"
+        },
+        {
+          "label": "commit",
+          "url": "https://github.com/facebook/react/commit/d3eb566291ee5507b3912fe3c0cd6886167fe398"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/facebook/react/pull/35129"
+        },
+        {
+          "label": "revert PR",
+          "url": "https://github.com/facebook/react/pull/35346"
+        }
+      ]
+    },
+    {
+      "id": "spring-boot-revert-kotlin-upgrade",
+      "repo": "spring-projects/spring-boot",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/spring-projects/spring-boot/commit/85c8432baf0609394ba3246e719254470609e612",
+      "evidence": "Commit 85c8432b was reverted in 23e671f1. Revert message explicitly says 'The upgrade breaks various tests in spring-boot-gradle-plugin that use the Kotlin DSL.' Clear test breakage from a dependency upgrade.",
+      "notes": "Revert message contains exact description of what broke: Kotlin DSL tests in gradle plugin",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/spring-projects/spring-boot/commit/85c8432baf0609394ba3246e719254470609e612"
+        }
+      ]
+    },
+    {
+      "id": "spring-boot-revert-es-client",
+      "repo": "spring-projects/spring-boot",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "high",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/spring-projects/spring-boot/commit/5d54a0a145c1fa411598619e42c9f6dc47bd7d6b",
+      "evidence": "Commit 5d54a0a1 upgraded Elasticsearch Client and was reverted in 040e19ee. Dependency upgrade caused issues requiring revert. See gh-49603.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/spring-projects/spring-boot/commit/5d54a0a145c1fa411598619e42c9f6dc47bd7d6b"
+        }
+      ]
+    },
+    {
+      "id": "typescript-revert-jsx-scanning",
+      "repo": "microsoft/TypeScript",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/microsoft/TypeScript/commit/02672d281c26e561708127da1d8d1a6cae45fee2",
+      "evidence": "Commit 02672d28 was reverted in 5f183ad7 (PR #62423). Revert body says 'I'm not sure if it's worth the crashing it seems to be causing downstream' and links to typescript-eslint and eslint-stylistic issues. The change caused crashes in downstream tooling.",
+      "notes": "Caused downstream crashes in typescript-eslint and eslint-stylistic",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/microsoft/TypeScript/commit/02672d281c26e561708127da1d8d1a6cae45fee2"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/microsoft/TypeScript/pull/61928"
+        },
+        {
+          "label": "revert PR",
+          "url": "https://github.com/microsoft/TypeScript/pull/62423"
+        }
+      ]
+    },
+    {
+      "id": "typescript-retry-code-scanning-1",
+      "repo": "microsoft/TypeScript",
+      "proven_classification": "ENVIRONMENT",
+      "proof_type": "approval_gate",
+      "confidence": "definitive",
+      "failed_run_id": 23339535772,
+      "failed_run_url": "https://github.com/microsoft/TypeScript/actions/runs/23339535772",
+      "passed_run_id": 23339535772,
+      "passed_run_url": "https://github.com/microsoft/TypeScript/actions/runs/23339535772",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/microsoft/TypeScript/actions/runs/23339535772",
+      "evidence": "CI run 23339535772 (Code Scanning - Action) had action_required on attempt 1, then passed on attempt 2 for the same SHA f33a70b6. Same code, different result = not a code break. [CORRECTED 2026-03-22: Attempt 1 had action_required with 0 jobs — this was a GitHub approval gate for fork/external PRs, not an intermittent test failure.]",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/microsoft/TypeScript/actions/runs/23339535772"
+        }
+      ]
+    },
+    {
+      "id": "typescript-retry-code-scanning-2",
+      "repo": "microsoft/TypeScript",
+      "proven_classification": "ENVIRONMENT",
+      "proof_type": "approval_gate",
+      "confidence": "definitive",
+      "failed_run_id": 23034597781,
+      "failed_run_url": "https://github.com/microsoft/TypeScript/actions/runs/23034597781",
+      "passed_run_id": 23034597781,
+      "passed_run_url": "https://github.com/microsoft/TypeScript/actions/runs/23034597781",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/microsoft/TypeScript/actions/runs/23034597781",
+      "evidence": "CI run 23034597781 (Code Scanning - Action) had action_required on attempt 1, then passed on attempt 2 for the same SHA cbe4e604. Same code, different result = not a code break. [CORRECTED 2026-03-22: Attempt 1 had action_required with 0 jobs — this was a GitHub approval gate for fork/external PRs, not an intermittent test failure.]",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/microsoft/TypeScript/actions/runs/23034597781"
+        }
+      ]
+    },
+    {
+      "id": "nextjs-revert-partial-fallback",
+      "repo": "vercel/next.js",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "high",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/vercel/next.js/commit/e341790630d98cad731cc05c7e1f803e88097975",
+      "evidence": "Commit e3417906 was reverted in 5ef117cd (PR #91172). Revert body says 'Reverts vercel/next.js#91163'. The original change broke deploy mode behavior.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/vercel/next.js/commit/e341790630d98cad731cc05c7e1f803e88097975"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/vercel/next.js/pull/91163"
+        },
+        {
+          "label": "revert PR",
+          "url": "https://github.com/vercel/next.js/pull/91172"
+        }
+      ]
+    },
+    {
+      "id": "nextjs-revert-review-feedback",
+      "repo": "vercel/next.js",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/vercel/next.js/commit/c83f475c1c76c2a23dd5cadd4f92809c979d688a",
+      "evidence": "Commit c83f475c was reverted in a2551c49 (PR #91159). Revert body says 'This is causing issues in unit tests so reverting to avoid regression'. Explicit reference to test failures.",
+      "notes": "Revert body explicitly says 'causing issues in unit tests'",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/vercel/next.js/commit/c83f475c1c76c2a23dd5cadd4f92809c979d688a"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/vercel/next.js/pull/90813"
+        },
+        {
+          "label": "revert PR",
+          "url": "https://github.com/vercel/next.js/pull/91159"
+        }
+      ]
+    },
+    {
+      "id": "nextjs-revert-ppr-removal",
+      "repo": "vercel/next.js",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/vercel/next.js/commit/c2bba0ea269b42c3f5e47655a9daf41a3d4773e2",
+      "evidence": "Legacy PPR removal was reverted in c2bba0ea (PR #90948). Revert body says 'This caused regressions. Apparently it was not a clean removal.' Explicit reference to regressions.",
+      "notes": "Revert body explicitly says 'This caused regressions'",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/vercel/next.js/commit/c2bba0ea269b42c3f5e47655a9daf41a3d4773e2"
+        },
+        {
+          "label": "revert PR",
+          "url": "https://github.com/vercel/next.js/pull/90948"
+        }
+      ]
+    },
+    {
+      "id": "nextjs-unflake-rendering-indicator",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/vercel/next.js/commit/9f181bd11af5f532c529a6f168fe40505f0a4d75",
+      "evidence": "Fix commit 9f181bd1 explicitly unflakes the rendering indicator test. Links to Datadog flakiness metrics as quantitative proof of intermittent failures.",
+      "notes": "Links to Datadog CI flakiness metrics as proof",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/vercel/next.js/commit/9f181bd11af5f532c529a6f168fe40505f0a4d75"
+        },
+        {
+          "label": "fix PR",
+          "url": "https://github.com/vercel/next.js/pull/91650"
+        }
+      ]
+    },
+    {
+      "id": "nextjs-unflake-deterministic-build",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/vercel/next.js/commit/1e40c7c98727f0c5a30a73721a71b192afd6335e",
+      "evidence": "Fix commit 1e40c7c9 explicitly unflakes the deterministic build test. Links to Datadog test duration metrics showing the test was timing out intermittently.",
+      "notes": "Links to Datadog CI metrics as proof",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/vercel/next.js/commit/1e40c7c98727f0c5a30a73721a71b192afd6335e"
+        },
+        {
+          "label": "fix PR",
+          "url": "https://github.com/vercel/next.js/pull/91646"
+        }
+      ]
+    },
+    {
+      "id": "nextjs-unflake-infinite-streaming",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/vercel/next.js/commit/88e21cf818786d0f716011bc19e0d0a6306ba569",
+      "evidence": "Fix commit 88e21cf8 explicitly unflakes the infinite streaming fetch test. Links to Datadog flakiness metrics as quantitative proof.",
+      "notes": "Links to Datadog CI flakiness metrics as proof",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/vercel/next.js/commit/88e21cf818786d0f716011bc19e0d0a6306ba569"
+        },
+        {
+          "label": "fix PR",
+          "url": "https://github.com/vercel/next.js/pull/91645"
+        }
+      ]
+    },
+    {
+      "id": "nextjs-unflake-router-events",
+      "repo": "vercel/next.js",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/vercel/next.js/commit/649d30263535f97cc35907dc25a0d133b37d0ca7",
+      "evidence": "Fix commit 649d3026 explicitly unflakes the router events deploy test. Links to Datadog flakiness metrics as quantitative proof.",
+      "notes": "Links to Datadog CI flakiness metrics as proof",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/vercel/next.js/commit/649d30263535f97cc35907dc25a0d133b37d0ca7"
+        },
+        {
+          "label": "fix PR",
+          "url": "https://github.com/vercel/next.js/pull/91589"
+        }
+      ]
+    },
+    {
+      "id": "grafana-disable-flaky-metadata",
+      "repo": "grafana/grafana",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/grafana/grafana/commit/c3f55798a08b69ac0623bb5e6b055a65ba8556b8",
+      "evidence": "Fix commit c3f55798 explicitly disables a test described as 'flaky' in the commit message. The test was disabled rather than fixed, proving persistent intermittent failures.",
+      "notes": null,
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/grafana/grafana/commit/c3f55798a08b69ac0623bb5e6b055a65ba8556b8"
+        },
+        {
+          "label": "fix PR",
+          "url": "https://github.com/grafana/grafana/pull/120851"
+        }
+      ]
+    },
+    {
+      "id": "grafana-remove-flaky-perf",
+      "repo": "grafana/grafana",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/grafana/grafana/commit/6ba35cbef276ffb303cb232bbe105c2b97dfb230",
+      "evidence": "Fix commit 6ba35cbe removes tests described as 'flaky timing-based performance tests'. Removing timing-dependent tests proves they were intermittently failing due to environment-dependent timing.",
+      "notes": "Timing-based performance tests are inherently environment-dependent",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/grafana/grafana/commit/6ba35cbef276ffb303cb232bbe105c2b97dfb230"
+        },
+        {
+          "label": "fix PR",
+          "url": "https://github.com/grafana/grafana/pull/120720"
+        }
+      ]
+    },
+    {
+      "id": "grafana-fix-flaky-test-120711",
+      "repo": "grafana/grafana",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": 23303701072,
+      "failed_run_url": "https://github.com/grafana/grafana/actions/runs/23303701072",
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/grafana/grafana/commit/f395ff97fccef7de49f874a976486361e12b3418",
+      "evidence": "Fix commit f395ff97 explicitly fixes a test described as 'flaky'. CI run 23303701072 (run-dashboard-search-e2e) failed, confirming the flaky test was causing CI failures.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/grafana/grafana/actions/runs/23303701072"
+        },
+        {
+          "label": "commit",
+          "url": "https://github.com/grafana/grafana/commit/f395ff97fccef7de49f874a976486361e12b3418"
+        },
+        {
+          "label": "fix PR",
+          "url": "https://github.com/grafana/grafana/pull/120711"
+        }
+      ]
+    },
+    {
+      "id": "biome-retry-pr-check",
+      "repo": "biomejs/biome",
+      "proven_classification": "ENVIRONMENT",
+      "proof_type": "approval_gate",
+      "confidence": "definitive",
+      "failed_run_id": 23388114355,
+      "failed_run_url": "https://github.com/biomejs/biome/actions/runs/23388114355",
+      "passed_run_id": 23388114355,
+      "passed_run_url": "https://github.com/biomejs/biome/actions/runs/23388114355",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/biomejs/biome/actions/runs/23388114355",
+      "evidence": "CI run 23388114355 (Pull request) had action_required on attempt 1, then passed on attempt 2 for the same SHA 0bcd5fee. Same code, different result = not a code break. [CORRECTED 2026-03-22: Attempt 1 had action_required with 0 jobs — this was a GitHub approval gate for fork/external PRs, not an intermittent test failure.]",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/biomejs/biome/actions/runs/23388114355"
+        }
+      ]
+    },
+    {
+      "id": "docker-compose-retry-ci-1",
+      "repo": "docker/compose",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "same_sha_retry",
+      "confidence": "definitive",
+      "failed_run_id": 22681887275,
+      "failed_run_url": "https://github.com/docker/compose/actions/runs/22681887275",
+      "passed_run_id": 22681887275,
+      "passed_run_url": "https://github.com/docker/compose/actions/runs/22681887275",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/docker/compose/actions/runs/22681887275",
+      "evidence": "CI run 22681887275 (ci) failed on attempt 1, then passed on attempt 2 for the same SHA eb012efd. Same code, different result = not a code break.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/docker/compose/actions/runs/22681887275"
+        }
+      ]
+    },
+    {
+      "id": "docker-compose-retry-ci-2",
+      "repo": "docker/compose",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "same_sha_retry",
+      "confidence": "definitive",
+      "failed_run_id": 23344527954,
+      "failed_run_url": "https://github.com/docker/compose/actions/runs/23344527954",
+      "passed_run_id": 23344527954,
+      "passed_run_url": "https://github.com/docker/compose/actions/runs/23344527954",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/docker/compose/actions/runs/23344527954",
+      "evidence": "CI run 23344527954 (ci) had action_required on attempt 1, then passed on attempt 2 for the same SHA d10613fc. Same code, different result = not a code break.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/docker/compose/actions/runs/23344527954"
+        }
+      ]
+    },
+    {
+      "id": "svelte-retry-ci-1",
+      "repo": "sveltejs/svelte",
+      "proven_classification": "ENVIRONMENT",
+      "proof_type": "approval_gate",
+      "confidence": "definitive",
+      "failed_run_id": 23364314629,
+      "failed_run_url": "https://github.com/sveltejs/svelte/actions/runs/23364314629",
+      "passed_run_id": 23364314629,
+      "passed_run_url": "https://github.com/sveltejs/svelte/actions/runs/23364314629",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/sveltejs/svelte/actions/runs/23364314629",
+      "evidence": "CI run 23364314629 (CI) had action_required on attempt 1, then passed on attempt 2 for the same SHA a2a53230. Same code, different result = not a code break. [CORRECTED 2026-03-22: Attempt 1 had action_required with 0 jobs — this was a GitHub approval gate for fork/external PRs, not an intermittent test failure.]",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/sveltejs/svelte/actions/runs/23364314629"
+        }
+      ]
+    },
+    {
+      "id": "svelte-retry-ci-2",
+      "repo": "sveltejs/svelte",
+      "proven_classification": "ENVIRONMENT",
+      "proof_type": "approval_gate",
+      "confidence": "definitive",
+      "failed_run_id": 23306469813,
+      "failed_run_url": "https://github.com/sveltejs/svelte/actions/runs/23306469813",
+      "passed_run_id": 23306469813,
+      "passed_run_url": "https://github.com/sveltejs/svelte/actions/runs/23306469813",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/sveltejs/svelte/actions/runs/23306469813",
+      "evidence": "CI run 23306469813 (CI) had action_required on attempt 1, then passed on attempt 2 for the same SHA 7adfcac8. Same code, different result = not a code break. [CORRECTED 2026-03-22: Attempt 1 had action_required with 0 jobs — this was a GitHub approval gate for fork/external PRs, not an intermittent test failure.]",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/sveltejs/svelte/actions/runs/23306469813"
+        }
+      ]
+    },
+    {
+      "id": "svelte-retry-ci-3",
+      "repo": "sveltejs/svelte",
+      "proven_classification": "ENVIRONMENT",
+      "proof_type": "approval_gate",
+      "confidence": "definitive",
+      "failed_run_id": 23303294501,
+      "failed_run_url": "https://github.com/sveltejs/svelte/actions/runs/23303294501",
+      "passed_run_id": 23303294501,
+      "passed_run_url": "https://github.com/sveltejs/svelte/actions/runs/23303294501",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/sveltejs/svelte/actions/runs/23303294501",
+      "evidence": "CI run 23303294501 (CI) had action_required on attempt 1, then passed on attempt 2 for the same SHA 4676f13a. Same code, different result = not a code break. [CORRECTED 2026-03-22: Attempt 1 had action_required with 0 jobs — this was a GitHub approval gate for fork/external PRs, not an intermittent test failure.]",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/sveltejs/svelte/actions/runs/23303294501"
+        }
+      ]
+    },
+    {
+      "id": "prisma-retry-ci-1",
+      "repo": "prisma/prisma",
+      "proven_classification": "ENVIRONMENT",
+      "proof_type": "approval_gate",
+      "confidence": "definitive",
+      "failed_run_id": 23195954271,
+      "failed_run_url": "https://github.com/prisma/prisma/actions/runs/23195954271",
+      "passed_run_id": 23195954271,
+      "passed_run_url": "https://github.com/prisma/prisma/actions/runs/23195954271",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/prisma/prisma/actions/runs/23195954271",
+      "evidence": "CI run 23195954271 (CI) had action_required on attempt 1, then passed on attempt 2 for the same SHA fd024297. Same code, different result = not a code break. [CORRECTED 2026-03-22: Attempt 1 had action_required with 0 jobs — this was a GitHub approval gate for fork/external PRs, not an intermittent test failure.]",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/prisma/prisma/actions/runs/23195954271"
+        }
+      ]
+    },
+    {
+      "id": "prisma-retry-ci-2",
+      "repo": "prisma/prisma",
+      "proven_classification": "ENVIRONMENT",
+      "proof_type": "approval_gate",
+      "confidence": "definitive",
+      "failed_run_id": 23147325108,
+      "failed_run_url": "https://github.com/prisma/prisma/actions/runs/23147325108",
+      "passed_run_id": 23147325108,
+      "passed_run_url": "https://github.com/prisma/prisma/actions/runs/23147325108",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/prisma/prisma/actions/runs/23147325108",
+      "evidence": "CI run 23147325108 (CI) had action_required on attempt 1, then passed on attempt 2 for the same SHA 943144c8. Same code, different result = not a code break. [CORRECTED 2026-03-22: Attempt 1 had action_required with 0 jobs — this was a GitHub approval gate for fork/external PRs, not an intermittent test failure.]",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/prisma/prisma/actions/runs/23147325108"
+        }
+      ]
+    },
+    {
+      "id": "vscode-retry-code-oss-1",
+      "repo": "microsoft/vscode",
+      "proven_classification": "ENVIRONMENT",
+      "proof_type": "approval_gate",
+      "confidence": "definitive",
+      "failed_run_id": 23390349600,
+      "failed_run_url": "https://github.com/microsoft/vscode/actions/runs/23390349600",
+      "passed_run_id": 23390349600,
+      "passed_run_url": "https://github.com/microsoft/vscode/actions/runs/23390349600",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/microsoft/vscode/actions/runs/23390349600",
+      "evidence": "CI run 23390349600 (Code OSS) had action_required on attempt 1, then passed on attempt 2 for the same SHA 9b462d88. Same code, different result = not a code break. [CORRECTED 2026-03-22: Attempt 1 had action_required with 0 jobs — this was a GitHub approval gate for fork/external PRs, not an intermittent test failure.]",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/microsoft/vscode/actions/runs/23390349600"
+        }
+      ]
+    },
+    {
+      "id": "vscode-retry-code-oss-2",
+      "repo": "microsoft/vscode",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "same_sha_retry",
+      "confidence": "definitive",
+      "failed_run_id": 23386792023,
+      "failed_run_url": "https://github.com/microsoft/vscode/actions/runs/23386792023",
+      "passed_run_id": 23386792023,
+      "passed_run_url": "https://github.com/microsoft/vscode/actions/runs/23386792023",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/microsoft/vscode/actions/runs/23386792023",
+      "evidence": "CI run 23386792023 (Code OSS) failed on attempt 1, then passed on attempt 2 for the same SHA ceccafe0. Same code, different result = not a code break.",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/microsoft/vscode/actions/runs/23386792023"
+        }
+      ]
+    },
+    {
+      "id": "pytorch-revert-diagonal-lowering",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/pytorch/pytorch/commit/a151f8e8ec3669c3da832b07c9ebf56654461290",
+      "evidence": "Commit a151f8e8 was auto-reverted by pytorch's autorevert bot in 06858a1f. PyTorch auto-revert is triggered by CI failure detection.",
+      "notes": "Auto-reverted by pytorch-auto-revert bot",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/pytorch/pytorch/commit/a151f8e8ec3669c3da832b07c9ebf56654461290"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/pytorch/pytorch/pull/176930"
+        }
+      ]
+    },
+    {
+      "id": "pytorch-revert-leaf-function",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/pytorch/pytorch/commit/2a665abfe3adb481aec93d27781242dd2d85c4ff",
+      "evidence": "Commit 2a665abf was auto-reverted by pytorch's autorevert bot in 47c6d33b. PyTorch auto-revert is triggered by CI failure detection.",
+      "notes": "Auto-reverted by pytorch-auto-revert bot",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/pytorch/pytorch/commit/2a665abfe3adb481aec93d27781242dd2d85c4ff"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/pytorch/pytorch/pull/176641"
+        }
+      ]
+    },
+    {
+      "id": "pytorch-revert-decomp-fn",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/pytorch/pytorch/commit/10462d07e2d10375396479a8dcce24047e7e6ae6",
+      "evidence": "Commit 10462d07 was auto-reverted by pytorch's autorevert bot in 547d34cc. PyTorch auto-revert is triggered by CI failure detection.",
+      "notes": "Auto-reverted by pytorch-auto-revert bot",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/pytorch/pytorch/commit/10462d07e2d10375396479a8dcce24047e7e6ae6"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/pytorch/pytorch/pull/176811"
+        }
+      ]
+    },
+    {
+      "id": "pytorch-revert-fsdp2",
+      "repo": "pytorch/pytorch",
+      "proven_classification": "CODE_BREAK",
+      "proof_type": "revert",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/pytorch/pytorch/commit/ea18bd3ea3ea0e81468e501ae4acc643a2426cba",
+      "evidence": "Commit ea18bd3e was auto-reverted by pytorch's autorevert bot in c28212c1. PyTorch auto-revert is triggered by CI failure detection.",
+      "notes": "Auto-reverted by pytorch-auto-revert bot",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/pytorch/pytorch/commit/ea18bd3ea3ea0e81468e501ae4acc643a2426cba"
+        },
+        {
+          "label": "original PR",
+          "url": "https://github.com/pytorch/pytorch/pull/177948"
+        }
+      ]
+    },
+    {
+      "id": "bun-deflake-stdio",
+      "repo": "oven-sh/bun",
+      "proven_classification": "INTERMITTENT",
+      "proof_type": "fix_commit",
+      "confidence": "definitive",
+      "failed_run_id": null,
+      "failed_run_url": null,
+      "passed_run_id": null,
+      "passed_run_url": null,
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/oven-sh/bun/commit/11bc2d986c3ebc93ce8d66f14c4e4e9c0f122a73",
+      "evidence": "Fix commit 11bc2d98 explicitly deflakes the stdio passthrough test. The commit message says the test was timing out on slow CI machines, a classic environment-dependent intermittent failure.",
+      "notes": "Root cause: test timeout on slow CI machines",
+      "links": [
+        {
+          "label": "commit",
+          "url": "https://github.com/oven-sh/bun/commit/11bc2d986c3ebc93ce8d66f14c4e4e9c0f122a73"
+        },
+        {
+          "label": "fix PR",
+          "url": "https://github.com/oven-sh/bun/pull/27868"
+        }
+      ]
+    },
+    {
+      "id": "nodejs-retry-ci",
+      "repo": "nodejs/node",
+      "proven_classification": "ENVIRONMENT",
+      "proof_type": "approval_gate",
+      "confidence": "definitive",
+      "failed_run_id": 23386864739,
+      "failed_run_url": "https://github.com/nodejs/node/actions/runs/23386864739",
+      "passed_run_id": 23386864739,
+      "passed_run_url": "https://github.com/nodejs/node/actions/runs/23386864739",
+      "fix_run_id": null,
+      "fix_run_url": null,
+      "github_url": "https://github.com/nodejs/node/actions/runs/23386864739",
+      "evidence": "CI run 23386864739 (First commit message adheres to guidelines) had action_required on attempt 1, then passed on attempt 2 for the same SHA 8fd82f2c. Same code, different result = not a code break. [CORRECTED 2026-03-22: Attempt 1 had action_required with 0 jobs — this was a GitHub approval gate for fork/external PRs, not an intermittent test failure.]",
+      "notes": null,
+      "links": [
+        {
+          "label": "failed run",
+          "url": "https://github.com/nodejs/node/actions/runs/23386864739"
+        }
+      ]
+    }
+  ]
+}

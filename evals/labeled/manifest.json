@@ -1,0 +1,277 @@
+{
+  "version": 2,
+  "created": "2026-03-21",
+  "description": "Ground truth labels for CI failure eval. Determined by manual review of logs, error messages, and context.",
+  "labels": [
+    {
+      "id": "pydantic-third-party-dify",
+      "fixture": "evals/fixtures/pydantic/23342042776/jobs/67897771389.log",
+      "repo": "pydantic/pydantic",
+      "job_name": "Test Dify (main branch) on Python 3.12",
+      "workflow": "Third party tests",
+      "expected": {
+        "classification": "code-break",
+        "confidence": "medium",
+        "key_error": "AssertionError.*assert False|AttributeError.*NoneType.*has no attribute.*get",
+        "culprit_sha": null,
+        "notes": "Third-party code (Dify) broke under pydantic main. 4 test failures in Dify test suite — not pydantic's code but the downstream breaks are caused by pydantic changes. Classification is code-break because pydantic's latest changes broke downstream compatibility, but confidence is medium because the culprit is in pydantic/pydantic main, not a PR commit."
+      },
+      "source": "manual review — test failures in downstream Dify code caused by pydantic validation behavior changes"
+    },
+    {
+      "id": "pydantic-third-party-fastapi-install",
+      "fixture": "evals/fixtures/pydantic/23342042776/jobs/67897771429.log",
+      "repo": "pydantic/pydantic",
+      "job_name": "Test FastAPI (main branch) on Python 3.9",
+      "workflow": "Third party tests",
+      "expected": {
+        "classification": "environment",
+        "confidence": "high",
+        "key_error": "incompatible with the project's Python requirement.*>=3.10",
+        "culprit_sha": null,
+        "notes": "FastAPI requires Python >=3.10 but CI matrix includes Python 3.9. This is a CI config/environment mismatch."
+      },
+      "source": "manual review — Python version incompatibility with downstream project"
+    },
+    {
+      "id": "pydantic-third-party-sqlmodel-install",
+      "fixture": "evals/fixtures/pydantic/23342042776/jobs/67897771432.log",
+      "repo": "pydantic/pydantic",
+      "job_name": "Test SQLModel (main branch) on Python 3.9",
+      "workflow": "Third party tests",
+      "expected": {
+        "classification": "environment",
+        "confidence": "high",
+        "key_error": "incompatible with the project's Python requirement.*>=3.10",
+        "culprit_sha": null,
+        "notes": "Same as FastAPI — Python 3.9 vs >=3.10 requirement."
+      },
+      "source": "manual review — Python version incompatibility"
+    },
+    {
+      "id": "pydantic-third-party-semantic-kernel",
+      "fixture": "evals/fixtures/pydantic/23342042776/jobs/67897771454.log",
+      "repo": "pydantic/pydantic",
+      "job_name": "Test Semantic Kernel (main branch) on Python 3.11",
+      "workflow": "Third party tests",
+      "expected": {
+        "classification": "environment",
+        "confidence": "high",
+        "key_error": "ModuleNotFoundError: No module named 'dapr'",
+        "culprit_sha": null,
+        "notes": "Missing dependency 'dapr' in Semantic Kernel test environment. 8 errors during collection, all ModuleNotFoundError for 'dapr'."
+      },
+      "source": "manual review — missing test dependency in third-party project"
+    },
+    {
+      "id": "pydantic-deps-check-hypothesis",
+      "fixture": "evals/fixtures/pydantic/23371817109/jobs/67997039540.log",
+      "repo": "pydantic/pydantic",
+      "job_name": "Test py3.10 on deps matrix",
+      "workflow": "Dependencies Check",
+      "expected": {
+        "classification": "environment",
+        "confidence": "high",
+        "key_error": "ModuleNotFoundError: No module named 'hypothesis'",
+        "culprit_sha": null,
+        "notes": "Missing test dependency 'hypothesis'. The deps check workflow installs specific dep versions but doesn't include hypothesis, causing test collection to fail."
+      },
+      "source": "manual review — missing test dependency in CI configuration"
+    },
+    {
+      "id": "fastapi-labels-1",
+      "fixture": "evals/fixtures/fastapi/23382225470/jobs/68023391463.log",
+      "repo": "tiangolo/fastapi",
+      "job_name": "check-labels",
+      "workflow": "check-labels",
+      "expected": {
+        "classification": "environment",
+        "confidence": "high",
+        "key_error": "Label check failed.*required 1 of.*but found 0",
+        "culprit_sha": null,
+        "notes": "PR missing required label. This is a process check, not a code or infra failure."
+      },
+      "source": "manual review — PR label requirement not met"
+    },
+    {
+      "id": "fastapi-artifact-403",
+      "fixture": "evals/fixtures/fastapi/23382225778/jobs/68023472442.log",
+      "repo": "tiangolo/fastapi",
+      "job_name": "Cleanup artifacts",
+      "workflow": "Cleanup artifacts",
+      "expected": {
+        "classification": "environment",
+        "confidence": "high",
+        "key_error": "Resource not accessible by integration.*HTTP 403",
+        "culprit_sha": null,
+        "notes": "GitHub token for the workflow doesn't have permission to delete artifacts. This is a CI permissions/config issue, not transient infra."
+      },
+      "source": "manual review — GitHub Actions token permission misconfiguration"
+    },
+    {
+      "id": "fastapi-labels-2",
+      "fixture": "evals/fixtures/fastapi/23382328426/jobs/68023651404.log",
+      "repo": "tiangolo/fastapi",
+      "job_name": "check-labels",
+      "workflow": "check-labels",
+      "expected": {
+        "classification": "environment",
+        "confidence": "high",
+        "key_error": "Label check failed.*required 1 of.*but found 0",
+        "culprit_sha": null,
+        "notes": "Same as fastapi-labels-1 — different PR, same missing label issue."
+      },
+      "source": "manual review — PR label requirement not met"
+    },
+    {
+      "id": "ruff-yield-return-type-tests",
+      "fixture": "evals/fixtures/ruff/23381838975/jobs/68022462955.log",
+      "repo": "astral-sh/ruff",
+      "job_name": "cargo test (linux, release)",
+      "workflow": "CI",
+      "expected": {
+        "classification": "code-break",
+        "confidence": "high",
+        "key_error": "unexpected error.*invalid-return-type|snapshot assertion.*failed",
+        "culprit_sha": null,
+        "notes": "PR branch 'shaygan-yield-return-type' introduces changes to yield/return type checking. Tests fail with unexpected invalid-return-type errors and snapshot mismatches — the code change produces new diagnostics that the test expectations don't account for."
+      },
+      "source": "manual review — PR code changes cause test expectation failures"
+    },
+    {
+      "id": "ruff-prek-formatting",
+      "fixture": "evals/fixtures/ruff/23382982496/jobs/68025325833.log",
+      "repo": "astral-sh/ruff",
+      "job_name": "prek",
+      "workflow": "CI",
+      "expected": {
+        "classification": "environment",
+        "confidence": "high",
+        "key_error": "Files were modified by following hooks.*Failed",
+        "culprit_sha": null,
+        "notes": "Pre-commit hook (prek) found files that need reformatting. The code works but doesn't pass the formatter check — style violation, not a code bug."
+      },
+      "source": "manual review — pre-commit formatter violation"
+    },
+    {
+      "id": "ruff-dogfood-ty",
+      "fixture": "evals/fixtures/ruff/23382982496/jobs/68025344452.log",
+      "repo": "astral-sh/ruff",
+      "job_name": "cargo test (linux)",
+      "workflow": "CI",
+      "expected": {
+        "classification": "code-break",
+        "confidence": "high",
+        "key_error": "unresolved-attribute.*Attribute.*group.*is not defined on.*None",
+        "culprit_sha": null,
+        "notes": "The 'Dogfood ty on the scripts directory' step fails because the PR's type checker changes cause a new type error to be flagged in the scripts directory. The PR branch is 'micha/type-ignore-namespaced' which changes type-ignore handling."
+      },
+      "source": "manual review — PR type checker changes cause dogfood check to fail"
+    },
+    {
+      "id": "ruff-benchmark-crash",
+      "fixture": "evals/fixtures/ruff/23382982496/jobs/68025427481.log",
+      "repo": "astral-sh/ruff",
+      "job_name": "benchmarks instrumented ty (attrs|hydra|datetype)",
+      "workflow": "CI",
+      "expected": {
+        "classification": "code-break",
+        "confidence": "medium",
+        "key_error": "failed to execute the benchmark process.*exit code: 101",
+        "culprit_sha": null,
+        "notes": "Benchmark process exits with 101 (Rust panic). Same PR branch as the dogfood failure — the type checker changes likely cause the benchmark harness to panic."
+      },
+      "source": "manual review — benchmark crash likely caused by PR type checker changes"
+    },
+    {
+      "id": "ruff-benchmark-crash-2",
+      "fixture": "evals/fixtures/ruff/23383343374/jobs/68026302277.log",
+      "repo": "astral-sh/ruff",
+      "job_name": "benchmarks instrumented ty (attrs|hydra|datetype)",
+      "workflow": "CI",
+      "expected": {
+        "classification": "code-break",
+        "confidence": "medium",
+        "key_error": "failed to execute the benchmark process.*exit code: 101",
+        "culprit_sha": null,
+        "notes": "Same benchmark crash on a later SHA of the same PR branch."
+      },
+      "source": "manual review — same root cause as ruff-benchmark-crash"
+    },
+    {
+      "id": "django-test-malformed-header",
+      "fixture_dir": "evals/fixtures/django/23385158205",
+      "repo": "django/django",
+      "job_name": "Windows, SQLite, Python 3.14",
+      "workflow": "Tests",
+      "expected": {
+        "classification": "code-break",
+        "confidence": "high",
+        "key_error": "LookupError: unknown encoding: BOGUS|test_malformed_multipart_header",
+        "culprit_sha": null,
+        "notes": "PR branch 'fix/rfc-2231-lookup-crash'. A test for malformed multipart headers with BOGUS encoding crashes with LookupError. The PR is trying to fix this crash — the test catches the expected behavior but the fix is incomplete or the test expectations need updating. This is on Windows + Python 3.14 specifically."
+      },
+      "source": "manual review — PR code change introduces/exposes test failure on Windows"
+    },
+    {
+      "id": "vite-semantic-pr-title",
+      "fixture_dir": "evals/fixtures/vite/23383839084",
+      "repo": "vitejs/vite",
+      "job_name": "Semantic Pull Request",
+      "workflow": "semantic-pull-request",
+      "expected": {
+        "classification": "environment",
+        "confidence": "high",
+        "key_error": "subject.*didn't match the configured pattern.*uppercase",
+        "culprit_sha": null,
+        "notes": "PR title 'docs: Clarify production build caching' has uppercase C in subject. Semantic PR check requires lowercase first character. Process/config check, not code."
+      },
+      "source": "manual review — PR title convention violation"
+    },
+    {
+      "id": "prometheus-windows-timeout",
+      "fixture_dir": "evals/fixtures/prometheus/23359430382",
+      "repo": "prometheus/prometheus",
+      "job_name": "Go tests on Windows",
+      "workflow": "Go tests",
+      "expected": {
+        "classification": "intermittent",
+        "confidence": "medium",
+        "key_error": "timed out.*some events are skipped|FAIL.*tsdb.*600",
+        "culprit_sha": null,
+        "notes": "Windows Go tests hit a 600s timeout in tsdb package. Kubernetes tests time out waiting for events. This is a Windows-specific flaky test pattern — timing-dependent and platform-specific. The PR is 'fix/17925-sample-union-type' which is unrelated to tsdb/kubernetes test infrastructure."
+      },
+      "source": "manual review — Windows-specific test timeouts, likely flaky"
+    },
+    {
+      "id": "biome-clippy-disallowed-method",
+      "fixture_dir": "evals/fixtures/biome/23386462715",
+      "repo": "biomejs/biome",
+      "job_name": "Lint project",
+      "workflow": "CI",
+      "expected": {
+        "classification": "code-break",
+        "confidence": "high",
+        "key_error": "use of a disallowed method.*str::to_ascii_lowercase|could not compile.*biome_html_analyze",
+        "culprit_sha": null,
+        "notes": "PR branch 'port-no-redundant-roles-html-v2' introduces code that uses str::to_ascii_lowercase which is in the project's clippy disallowed_methods list. Classic code-break — the PR code doesn't meet project lint requirements."
+      },
+      "source": "manual review — PR code uses disallowed Rust method"
+    },
+    {
+      "id": "compose-artifact-403",
+      "fixture_dir": "evals/fixtures/compose/23387008668",
+      "repo": "docker/compose",
+      "job_name": "Cleanup artifacts",
+      "workflow": "Cleanup artifacts",
+      "expected": {
+        "classification": "environment",
+        "confidence": "high",
+        "key_error": "Resource not accessible by integration.*HTTP 403",
+        "culprit_sha": null,
+        "notes": "Same pattern as fastapi-artifact-403. GitHub token from fork PR doesn't have permission to delete artifacts. CI permissions issue."
+      },
+      "source": "manual review — GitHub Actions token permission misconfiguration for fork PRs"
+    }
+  ]
+}

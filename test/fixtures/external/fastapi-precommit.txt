@@ -1,0 +1,2158 @@
+﻿2026-03-21T02:36:22.5202645Z Current runner version: '2.332.0'
+2026-03-21T02:36:22.5229213Z ##[group]Runner Image Provisioner
+2026-03-21T02:36:22.5230057Z Hosted Compute Agent
+2026-03-21T02:36:22.5230587Z Version: 20260213.493
+2026-03-21T02:36:22.5231310Z Commit: 5c115507f6dd24b8de37d8bbe0bb4509d0cc0fa3
+2026-03-21T02:36:22.5231997Z Build Date: 2026-02-13T00:28:41Z
+2026-03-21T02:36:22.5232815Z Worker ID: {7d576b92-0052-4767-80e1-f0da57c823b8}
+2026-03-21T02:36:22.5233549Z Azure Region: eastus
+2026-03-21T02:36:22.5234063Z ##[endgroup]
+2026-03-21T02:36:22.5235960Z ##[group]Operating System
+2026-03-21T02:36:22.5236541Z Ubuntu
+2026-03-21T02:36:22.5237111Z 24.04.3
+2026-03-21T02:36:22.5237531Z LTS
+2026-03-21T02:36:22.5237979Z ##[endgroup]
+2026-03-21T02:36:22.5238509Z ##[group]Runner Image
+2026-03-21T02:36:22.5239073Z Image: ubuntu-24.04
+2026-03-21T02:36:22.5239607Z Version: 20260309.50.1
+2026-03-21T02:36:22.5240877Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260309.50/images/ubuntu/Ubuntu2404-Readme.md
+2026-03-21T02:36:22.5242279Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260309.50
+2026-03-21T02:36:22.5243447Z ##[endgroup]
+2026-03-21T02:36:22.5244552Z ##[group]GITHUB_TOKEN Permissions
+2026-03-21T02:36:22.5246866Z Contents: read
+2026-03-21T02:36:22.5247390Z Metadata: read
+2026-03-21T02:36:22.5247895Z Packages: read
+2026-03-21T02:36:22.5248394Z ##[endgroup]
+2026-03-21T02:36:22.5250680Z Secret source: None
+2026-03-21T02:36:22.5251782Z Prepare workflow directory
+2026-03-21T02:36:22.5783767Z Prepare all required actions
+2026-03-21T02:36:22.5820914Z Getting action download info
+2026-03-21T02:36:22.9202016Z Download action repository 'actions/checkout@v5' (SHA:93cb6efe18208431cddfb8368fd83d5badbf9bfd)
+2026-03-21T02:36:23.0839857Z Download action repository 'actions/setup-python@v6' (SHA:a309ff8b426b58ec0e2a45f0f869d46889d02405)
+2026-03-21T02:36:23.1643742Z Download action repository 'astral-sh/setup-uv@v7' (SHA:37802adc94f370d6bfd71619e3f0bf239e1f3b78)
+2026-03-21T02:36:23.4083292Z Download action repository 'pre-commit-ci/lite-action@v1.1.0' (SHA:5d6cc0eb514c891a40562a58a8e71576c5c7fb43)
+2026-03-21T02:36:23.7312127Z Complete job name: pre-commit
+2026-03-21T02:36:23.8008808Z ##[group]Run echo "$GITHUB_CONTEXT"
+2026-03-21T02:36:23.8009459Z [36;1mecho "$GITHUB_CONTEXT"[0m
+2026-03-21T02:36:23.8063055Z shell: /usr/bin/bash -e {0}
+2026-03-21T02:36:23.8063906Z env:
+2026-03-21T02:36:23.8064316Z   HAS_SECRETS: false
+2026-03-21T02:36:23.8230593Z   GITHUB_CONTEXT: {
+  "token": "***",
+  "job": "pre-commit",
+  "ref": "refs/pull/15185/merge",
+  "sha": "28bf715e20da0c53be96c7d51a59ec68e824f721",
+  "repository": "fastapi/fastapi",
+  "repository_owner": "fastapi",
+  "repository_owner_id": "156354296",
+  "repositoryUrl": "git://github.com/fastapi/fastapi.git",
+  "run_id": "23370227741",
+  "run_number": "1945",
+  "retention_days": "90",
+  "run_attempt": "1",
+  "artifact_cache_size_limit": "10",
+  "repository_visibility": "public",
+  "actor_id": "161134818",
+  "actor": "NA-V10",
+  "workflow": "pre-commit",
+  "head_ref": "test-query-invalid-type",
+  "base_ref": "master",
+  "event_name": "pull_request",
+  "server_url": "https://github.com",
+  "api_url": "https://api.github.com",
+  "graphql_url": "https://api.github.com/graphql",
+  "ref_name": "15185/merge",
+  "ref_protected": false,
+  "ref_type": "branch",
+  "secret_source": "None",
+  "event": {
+    "action": "opened",
+    "number": 15185,
+    "organization": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/156354296?v=4",
+      "description": "FastAPI and friends open source projects. Created and managed by @tiangolo.",
+      "events_url": "https://api.github.com/orgs/fastapi/events",
+      "hooks_url": "https://api.github.com/orgs/fastapi/hooks",
+      "id": 156354296,
+      "issues_url": "https://api.github.com/orgs/fastapi/issues",
+      "login": "fastapi",
+      "members_url": "https://api.github.com/orgs/fastapi/members{/member}",
+      "node_id": "O_kgDOCVHG-A",
+      "public_members_url": "https://api.github.com/orgs/fastapi/public_members{/member}",
+      "repos_url": "https://api.github.com/orgs/fastapi/repos",
+      "url": "https://api.github.com/orgs/fastapi"
+    },
+    "pull_request": {
+      "_links": {
+        "comments": {
+          "href": "https://api.github.com/repos/fastapi/fastapi/issues/15185/comments"
+        },
+        "commits": {
+          "href": "https://api.github.com/repos/fastapi/fastapi/pulls/15185/commits"
+        },
+        "html": {
+          "href": "https://github.com/fastapi/fastapi/pull/15185"
+        },
+        "issue": {
+          "href": "https://api.github.com/repos/fastapi/fastapi/issues/15185"
+        },
+        "review_comment": {
+          "href": "https://api.github.com/repos/fastapi/fastapi/pulls/comments{/number}"
+        },
+        "review_comments": {
+          "href": "https://api.github.com/repos/fastapi/fastapi/pulls/15185/comments"
+        },
+        "self": {
+          "href": "https://api.github.com/repos/fastapi/fastapi/pulls/15185"
+        },
+        "statuses": {
+          "href": "https://api.github.com/repos/fastapi/fastapi/statuses/b4da7abd72b56a19685d9a5672369d5ec32b1a8a"
+        }
+      },
+      "active_lock_reason": null,
+      "additions": 32,
+      "assignee": null,
+      "assignees": [],
+      "author_association": "NONE",
+      "auto_merge": null,
+      "base": {
+        "label": "fastapi:master",
+        "ref": "master",
+        "repo": {
+          "allow_auto_merge": true,
+          "allow_forking": true,
+          "allow_merge_commit": false,
+          "allow_rebase_merge": false,
+          "allow_squash_merge": true,
+          "allow_update_branch": true,
+          "archive_url": "https://api.github.com/repos/fastapi/fastapi/{archive_format}{/ref}",
+          "archived": false,
+          "assignees_url": "https://api.github.com/repos/fastapi/fastapi/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/fastapi/fastapi/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/fastapi/fastapi/branches{/branch}",
+          "clone_url": "https://github.com/fastapi/fastapi.git",
+          "collaborators_url": "https://api.github.com/repos/fastapi/fastapi/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/fastapi/fastapi/comments{/number}",
+          "commits_url": "https://api.github.com/repos/fastapi/fastapi/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/fastapi/fastapi/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/fastapi/fastapi/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/fastapi/fastapi/contributors",
+          "created_at": "2018-12-08T08:21:47Z",
+          "default_branch": "master",
+          "delete_branch_on_merge": true,
+          "deployments_url": "https://api.github.com/repos/fastapi/fastapi/deployments",
+          "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+          "disabled": false,
+          "downloads_url": "https://api.github.com/repos/fastapi/fastapi/downloads",
+          "events_url": "https://api.github.com/repos/fastapi/fastapi/events",
+          "fork": false,
+          "forks": 8890,
+          "forks_count": 8890,
+          "forks_url": "https://api.github.com/repos/fastapi/fastapi/forks",
+          "full_name": "fastapi/fastapi",
+          "git_commits_url": "https://api.github.com/repos/fastapi/fastapi/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/fastapi/fastapi/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/fastapi/fastapi/git/tags{/sha}",
+          "git_url": "git://github.com/fastapi/fastapi.git",
+          "has_discussions": true,
+          "has_downloads": true,
+          "has_issues": true,
+          "has_pages": false,
+          "has_projects": true,
+          "has_pull_requests": true,
+          "has_wiki": false,
+          "homepage": "https://fastapi.tiangolo.com/",
+          "hooks_url": "https://api.github.com/repos/fastapi/fastapi/hooks",
+          "html_url": "https://github.com/fastapi/fastapi",
+          "id": 160919119,
+          "is_template": false,
+          "issue_comment_url": "https://api.github.com/repos/fastapi/fastapi/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/fastapi/fastapi/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/fastapi/fastapi/issues{/number}",
+          "keys_url": "https://api.github.com/repos/fastapi/fastapi/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/fastapi/fastapi/labels{/name}",
+          "language": "Python",
+          "languages_url": "https://api.github.com/repos/fastapi/fastapi/languages",
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "node_id": "MDc6TGljZW5zZTEz",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit"
+          },
+          "merge_commit_message": "PR_TITLE",
+          "merge_commit_title": "MERGE_MESSAGE",
+          "merges_url": "https://api.github.com/repos/fastapi/fastapi/merges",
+          "milestones_url": "https://api.github.com/repos/fastapi/fastapi/milestones{/number}",
+          "mirror_url": null,
+          "name": "fastapi",
+          "node_id": "MDEwOlJlcG9zaXRvcnkxNjA5MTkxMTk=",
+          "notifications_url": "https://api.github.com/repos/fastapi/fastapi/notifications{?since,all,participating}",
+          "open_issues": 165,
+          "open_issues_count": 165,
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/156354296?v=4",
+            "events_url": "https://api.github.com/users/fastapi/events{/privacy}",
+            "followers_url": "https://api.github.com/users/fastapi/followers",
+            "following_url": "https://api.github.com/users/fastapi/following{/other_user}",
+            "gists_url": "https://api.github.com/users/fastapi/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/fastapi",
+            "id": 156354296,
+            "login": "fastapi",
+            "node_id": "O_kgDOCVHG-A",
+            "organizations_url": "https://api.github.com/users/fastapi/orgs",
+            "received_events_url": "https://api.github.com/users/fastapi/received_events",
+            "repos_url": "https://api.github.com/users/fastapi/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/fastapi/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/fastapi/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/fastapi",
+            "user_view_type": "public"
+          },
+          "private": false,
+          "pull_request_creation_policy": "all",
+          "pulls_url": "https://api.github.com/repos/fastapi/fastapi/pulls{/number}",
+          "pushed_at": "2026-03-20T17:07:26Z",
+          "releases_url": "https://api.github.com/repos/fastapi/fastapi/releases{/id}",
+          "size": 40025,
+          "squash_merge_commit_message": "BLANK",
+          "squash_merge_commit_title": "PR_TITLE",
+          "ssh_url": "git@github.com:fastapi/fastapi.git",
+          "stargazers_count": 96404,
+          "stargazers_url": "https://api.github.com/repos/fastapi/fastapi/stargazers",
+          "statuses_url": "https://api.github.com/repos/fastapi/fastapi/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/fastapi/fastapi/subscribers",
+          "subscription_url": "https://api.github.com/repos/fastapi/fastapi/subscription",
+          "svn_url": "https://github.com/fastapi/fastapi",
+          "tags_url": "https://api.github.com/repos/fastapi/fastapi/tags",
+          "teams_url": "https://api.github.com/repos/fastapi/fastapi/teams",
+          "topics": [
+            "api",
+            "async",
+            "asyncio",
+            "fastapi",
+            "framework",
+            "json",
+            "json-schema",
+            "openapi",
+            "openapi3",
+            "pydantic",
+            "python",
+            "python-types",
+            "python3",
+            "redoc",
+            "rest",
+            "starlette",
+            "swagger",
+            "swagger-ui",
+            "uvicorn",
+            "web"
+          ],
+          "trees_url": "https://api.github.com/repos/fastapi/fastapi/git/trees{/sha}",
+          "updated_at": "2026-03-21T00:39:59Z",
+          "url": "https://api.github.com/repos/fastapi/fastapi",
+          "use_squash_pr_title_as_default": true,
+          "visibility": "public",
+          "watchers": 96404,
+          "watchers_count": 96404,
+          "web_commit_signoff_required": false
+        },
+        "sha": "64feaec80244578bbdabe51e866bcfad1df8b708",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/156354296?v=4",
+          "events_url": "https://api.github.com/users/fastapi/events{/privacy}",
+          "followers_url": "https://api.github.com/users/fastapi/followers",
+          "following_url": "https://api.github.com/users/fastapi/following{/other_user}",
+          "gists_url": "https://api.github.com/users/fastapi/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/fastapi",
+          "id": 156354296,
+          "login": "fastapi",
+          "node_id": "O_kgDOCVHG-A",
+          "organizations_url": "https://api.github.com/users/fastapi/orgs",
+          "received_events_url": "https://api.github.com/users/fastapi/received_events",
+          "repos_url": "https://api.github.com/users/fastapi/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/fastapi/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/fastapi/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/fastapi",
+          "user_view_type": "public"
+        }
+      },
+      "body": "### Description\r\nAdded tests for Query parameter validation with type and constraints.\r\n\r\n### Changes\r\n- Added test for invalid type input\r\n- Added test for constraint violations (gt)\r\n- Added test for missing required parameter\r\n\r\n### Why\r\nThese cases ensure proper validation behavior for Query parameters and improve test coverage.\r\n\r\n### Testing\r\nAll tests pass locally.",
+      "changed_files": 4,
+      "closed_at": null,
+      "comments": 0,
+      "comments_url": "https://api.github.com/repos/fastapi/fastapi/issues/15185/comments",
+      "commits": 5,
+      "commits_url": "https://api.github.com/repos/fastapi/fastapi/pulls/15185/commits",
+      "created_at": "2026-03-21T02:36:13Z",
+      "deletions": 10,
+      "diff_url": "https://github.com/fastapi/fastapi/pull/15185.diff",
+      "draft": false,
+      "head": {
+        "label": "NA-V10:test-query-invalid-type",
+        "ref": "test-query-invalid-type",
+        "repo": {
+          "allow_auto_merge": false,
+          "allow_forking": true,
+          "allow_merge_commit": true,
+          "allow_rebase_merge": true,
+          "allow_squash_merge": true,
+          "allow_update_branch": false,
+          "archive_url": "https://api.github.com/repos/NA-V10/fastapi/{archive_format}{/ref}",
+          "archived": false,
+          "assignees_url": "https://api.github.com/repos/NA-V10/fastapi/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/NA-V10/fastapi/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/NA-V10/fastapi/branches{/branch}",
+          "clone_url": "https://github.com/NA-V10/fastapi.git",
+          "collaborators_url": "https://api.github.com/repos/NA-V10/fastapi/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/NA-V10/fastapi/comments{/number}",
+          "commits_url": "https://api.github.com/repos/NA-V10/fastapi/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/NA-V10/fastapi/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/NA-V10/fastapi/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/NA-V10/fastapi/contributors",
+          "created_at": "2026-03-20T18:09:37Z",
+          "default_branch": "master",
+          "delete_branch_on_merge": false,
+          "deployments_url": "https://api.github.com/repos/NA-V10/fastapi/deployments",
+          "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+          "disabled": false,
+          "downloads_url": "https://api.github.com/repos/NA-V10/fastapi/downloads",
+          "events_url": "https://api.github.com/repos/NA-V10/fastapi/events",
+          "fork": true,
+          "forks": 0,
+          "forks_count": 0,
+          "forks_url": "https://api.github.com/repos/NA-V10/fastapi/forks",
+          "full_name": "NA-V10/fastapi",
+          "git_commits_url": "https://api.github.com/repos/NA-V10/fastapi/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/NA-V10/fastapi/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/NA-V10/fastapi/git/tags{/sha}",
+          "git_url": "git://github.com/NA-V10/fastapi.git",
+          "has_discussions": false,
+          "has_downloads": true,
+          "has_issues": false,
+          "has_pages": false,
+          "has_projects": true,
+          "has_pull_requests": true,
+          "has_wiki": false,
+          "homepage": "https://fastapi.tiangolo.com/",
+          "hooks_url": "https://api.github.com/repos/NA-V10/fastapi/hooks",
+          "html_url": "https://github.com/NA-V10/fastapi",
+          "id": 1187433946,
+          "is_template": false,
+          "issue_comment_url": "https://api.github.com/repos/NA-V10/fastapi/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/NA-V10/fastapi/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/NA-V10/fastapi/issues{/number}",
+          "keys_url": "https://api.github.com/repos/NA-V10/fastapi/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/NA-V10/fastapi/labels{/name}",
+          "language": null,
+          "languages_url": "https://api.github.com/repos/NA-V10/fastapi/languages",
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "node_id": "MDc6TGljZW5zZTEz",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit"
+          },
+          "merge_commit_message": "PR_TITLE",
+          "merge_commit_title": "MERGE_MESSAGE",
+          "merges_url": "https://api.github.com/repos/NA-V10/fastapi/merges",
+          "milestones_url": "https://api.github.com/repos/NA-V10/fastapi/milestones{/number}",
+          "mirror_url": null,
+          "name": "fastapi",
+          "node_id": "R_kgDORsbN2g",
+          "notifications_url": "https://api.github.com/repos/NA-V10/fastapi/notifications{?since,all,participating}",
+          "open_issues": 0,
+          "open_issues_count": 0,
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/161134818?v=4",
+            "events_url": "https://api.github.com/users/NA-V10/events{/privacy}",
+            "followers_url": "https://api.github.com/users/NA-V10/followers",
+            "following_url": "https://api.github.com/users/NA-V10/following{/other_user}",
+            "gists_url": "https://api.github.com/users/NA-V10/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/NA-V10",
+            "id": 161134818,
+            "login": "NA-V10",
+            "node_id": "U_kgDOCZq44g",
+            "organizations_url": "https://api.github.com/users/NA-V10/orgs",
+            "received_events_url": "https://api.github.com/users/NA-V10/received_events",
+            "repos_url": "https://api.github.com/users/NA-V10/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/NA-V10/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/NA-V10/subscriptions",
+            "type": "User",
+            "url": "https://api.github.com/users/NA-V10",
+            "user_view_type": "public"
+          },
+          "private": false,
+          "pull_request_creation_policy": "all",
+          "pulls_url": "https://api.github.com/repos/NA-V10/fastapi/pulls{/number}",
+          "pushed_at": "2026-03-21T02:34:47Z",
+          "releases_url": "https://api.github.com/repos/NA-V10/fastapi/releases{/id}",
+          "size": 38773,
+          "squash_merge_commit_message": "COMMIT_MESSAGES",
+          "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+          "ssh_url": "git@github.com:NA-V10/fastapi.git",
+          "stargazers_count": 0,
+          "stargazers_url": "https://api.github.com/repos/NA-V10/fastapi/stargazers",
+          "statuses_url": "https://api.github.com/repos/NA-V10/fastapi/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/NA-V10/fastapi/subscribers",
+          "subscription_url": "https://api.github.com/repos/NA-V10/fastapi/subscription",
+          "svn_url": "https://github.com/NA-V10/fastapi",
+          "tags_url": "https://api.github.com/repos/NA-V10/fastapi/tags",
+          "teams_url": "https://api.github.com/repos/NA-V10/fastapi/teams",
+          "topics": [],
+          "trees_url": "https://api.github.com/repos/NA-V10/fastapi/git/trees{/sha}",
+          "updated_at": "2026-03-20T18:09:37Z",
+          "url": "https://api.github.com/repos/NA-V10/fastapi",
+          "use_squash_pr_title_as_default": false,
+          "visibility": "public",
+          "watchers": 0,
+          "watchers_count": 0,
+          "web_commit_signoff_required": false
+        },
+        "sha": "b4da7abd72b56a19685d9a5672369d5ec32b1a8a",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/161134818?v=4",
+          "events_url": "https://api.github.com/users/NA-V10/events{/privacy}",
+          "followers_url": "https://api.github.com/users/NA-V10/followers",
+          "following_url": "https://api.github.com/users/NA-V10/following{/other_user}",
+          "gists_url": "https://api.github.com/users/NA-V10/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/NA-V10",
+          "id": 161134818,
+          "login": "NA-V10",
+          "node_id": "U_kgDOCZq44g",
+          "organizations_url": "https://api.github.com/users/NA-V10/orgs",
+          "received_events_url": "https://api.github.com/users/NA-V10/received_events",
+          "repos_url": "https://api.github.com/users/NA-V10/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/NA-V10/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/NA-V10/subscriptions",
+          "type": "User",
+          "url": "https://api.github.com/users/NA-V10",
+          "user_view_type": "public"
+        }
+      },
+      "html_url": "https://github.com/fastapi/fastapi/pull/15185",
+      "id": 3427620087,
+      "issue_url": "https://api.github.com/repos/fastapi/fastapi/issues/15185",
+      "labels": [],
+      "locked": false,
+      "maintainer_can_modify": true,
+      "merge_commit_sha": null,
+      "mergeable": null,
+      "mergeable_state": "unknown",
+      "merged": false,
+      "merged_at": null,
+      "merged_by": null,
+      "milestone": null,
+      "node_id": "PR_kwDOCZduT87MTVT3",
+      "number": 15185,
+      "patch_url": "https://github.com/fastapi/fastapi/pull/15185.patch",
+      "rebaseable": null,
+      "requested_reviewers": [],
+      "requested_teams": [],
+      "review_comment_url": "https://api.github.com/repos/fastapi/fastapi/pulls/comments{/number}",
+      "review_comments": 0,
+      "review_comments_url": "https://api.github.com/repos/fastapi/fastapi/pulls/15185/comments",
+      "state": "open",
+      "statuses_url": "https://api.github.com/repos/fastapi/fastapi/statuses/b4da7abd72b56a19685d9a5672369d5ec32b1a8a",
+      "title": "Added test query invalid type",
+      "updated_at": "2026-03-21T02:36:13Z",
+      "url": "https://api.github.com/repos/fastapi/fastapi/pulls/15185",
+      "user": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/161134818?v=4",
+        "events_url": "https://api.github.com/users/NA-V10/events{/privacy}",
+        "followers_url": "https://api.github.com/users/NA-V10/followers",
+        "following_url": "https://api.github.com/users/NA-V10/following{/other_user}",
+        "gists_url": "https://api.github.com/users/NA-V10/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/NA-V10",
+        "id": 161134818,
+        "login": "NA-V10",
+        "node_id": "U_kgDOCZq44g",
+        "organizations_url": "https://api.github.com/users/NA-V10/orgs",
+        "received_events_url": "https://api.github.com/users/NA-V10/received_events",
+        "repos_url": "https://api.github.com/users/NA-V10/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/NA-V10/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/NA-V10/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/NA-V10",
+        "user_view_type": "public"
+      }
+    },
+    "repository": {
+      "allow_forking": true,
+      "archive_url": "https://api.github.com/repos/fastapi/fastapi/{archive_format}{/ref}",
+      "archived": false,
+      "assignees_url": "https://api.github.com/repos/fastapi/fastapi/assignees{/user}",
+      "blobs_url": "https://api.github.com/repos/fastapi/fastapi/git/blobs{/sha}",
+      "branches_url": "https://api.github.com/repos/fastapi/fastapi/branches{/branch}",
+      "clone_url": "https://github.com/fastapi/fastapi.git",
+      "collaborators_url": "https://api.github.com/repos/fastapi/fastapi/collaborators{/collaborator}",
+      "comments_url": "https://api.github.com/repos/fastapi/fastapi/comments{/number}",
+      "commits_url": "https://api.github.com/repos/fastapi/fastapi/commits{/sha}",
+      "compare_url": "https://api.github.com/repos/fastapi/fastapi/compare/{base}...{head}",
+      "contents_url": "https://api.github.com/repos/fastapi/fastapi/contents/{+path}",
+      "contributors_url": "https://api.github.com/repos/fastapi/fastapi/contributors",
+      "created_at": "2018-12-08T08:21:47Z",
+      "custom_properties": {},
+      "default_branch": "master",
+      "deployments_url": "https://api.github.com/repos/fastapi/fastapi/deployments",
+      "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+      "disabled": false,
+      "downloads_url": "https://api.github.com/repos/fastapi/fastapi/downloads",
+      "events_url": "https://api.github.com/repos/fastapi/fastapi/events",
+      "fork": false,
+      "forks": 8890,
+      "forks_count": 8890,
+      "forks_url": "https://api.github.com/repos/fastapi/fastapi/forks",
+      "full_name": "fastapi/fastapi",
+      "git_commits_url": "https://api.github.com/repos/fastapi/fastapi/git/commits{/sha}",
+      "git_refs_url": "https://api.github.com/repos/fastapi/fastapi/git/refs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/fastapi/fastapi/git/tags{/sha}",
+      "git_url": "git://github.com/fastapi/fastapi.git",
+      "has_discussions": true,
+      "has_downloads": true,
+      "has_issues": true,
+      "has_pages": false,
+      "has_projects": true,
+      "has_pull_requests": true,
+      "has_wiki": false,
+      "homepage": "https://fastapi.tiangolo.com/",
+      "hooks_url": "https://api.github.com/repos/fastapi/fastapi/hooks",
+      "html_url": "https://github.com/fastapi/fastapi",
+      "id": 160919119,
+      "is_template": false,
+      "issue_comment_url": "https://api.github.com/repos/fastapi/fastapi/issues/comments{/number}",
+      "issue_events_url": "https://api.github.com/repos/fastapi/fastapi/issues/events{/number}",
+      "issues_url": "https://api.github.com/repos/fastapi/fastapi/issues{/number}",
+      "keys_url": "https://api.github.com/repos/fastapi/fastapi/keys{/key_id}",
+      "labels_url": "https://api.github.com/repos/fastapi/fastapi/labels{/name}",
+      "language": "Python",
+      "languages_url": "https://api.github.com/repos/fastapi/fastapi/languages",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "node_id": "MDc6TGljZW5zZTEz",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "merges_url": "https://api.github.com/repos/fastapi/fastapi/merges",
+      "milestones_url": "https://api.github.com/repos/fastapi/fastapi/milestones{/number}",
+      "mirror_url": null,
+      "name": "fastapi",
+      "node_id": "MDEwOlJlcG9zaXRvcnkxNjA5MTkxMTk=",
+      "notifications_url": "https://api.github.com/repos/fastapi/fastapi/notifications{?since,all,participating}",
+      "open_issues": 165,
+      "open_issues_count": 165,
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/156354296?v=4",
+        "events_url": "https://api.github.com/users/fastapi/events{/privacy}",
+        "followers_url": "https://api.github.com/users/fastapi/followers",
+        "following_url": "https://api.github.com/users/fastapi/following{/other_user}",
+        "gists_url": "https://api.github.com/users/fastapi/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/fastapi",
+        "id": 156354296,
+        "login": "fastapi",
+        "node_id": "O_kgDOCVHG-A",
+        "organizations_url": "https://api.github.com/users/fastapi/orgs",
+        "received_events_url": "https://api.github.com/users/fastapi/received_events",
+        "repos_url": "https://api.github.com/users/fastapi/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/fastapi/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/fastapi/subscriptions",
+        "type": "Organization",
+        "url": "https://api.github.com/users/fastapi",
+        "user_view_type": "public"
+      },
+      "private": false,
+      "pull_request_creation_policy": "all",
+      "pulls_url": "https://api.github.com/repos/fastapi/fastapi/pulls{/number}",
+      "pushed_at": "2026-03-20T17:07:26Z",
+      "releases_url": "https://api.github.com/repos/fastapi/fastapi/releases{/id}",
+      "size": 40025,
+      "ssh_url": "git@github.com:fastapi/fastapi.git",
+      "stargazers_count": 96404,
+      "stargazers_url": "https://api.github.com/repos/fastapi/fastapi/stargazers",
+      "statuses_url": "https://api.github.com/repos/fastapi/fastapi/statuses/{sha}",
+      "subscribers_url": "https://api.github.com/repos/fastapi/fastapi/subscribers",
+      "subscription_url": "https://api.github.com/repos/fastapi/fastapi/subscription",
+      "svn_url": "https://github.com/fastapi/fastapi",
+      "tags_url": "https://api.github.com/repos/fastapi/fastapi/tags",
+      "teams_url": "https://api.github.com/repos/fastapi/fastapi/teams",
+      "topics": [
+        "api",
+        "async",
+        "asyncio",
+        "fastapi",
+        "framework",
+        "json",
+        "json-schema",
+        "openapi",
+        "openapi3",
+        "pydantic",
+        "python",
+        "python-types",
+        "python3",
+        "redoc",
+        "rest",
+        "starlette",
+        "swagger",
+        "swagger-ui",
+        "uvicorn",
+        "web"
+      ],
+      "trees_url": "https://api.github.com/repos/fastapi/fastapi/git/trees{/sha}",
+      "updated_at": "2026-03-21T00:39:59Z",
+      "url": "https://api.github.com/repos/fastapi/fastapi",
+      "visibility": "public",
+      "watchers": 96404,
+      "watchers_count": 96404,
+      "web_commit_signoff_required": false
+    },
+    "sender": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/161134818?v=4",
+      "events_url": "https://api.github.com/users/NA-V10/events{/privacy}",
+      "followers_url": "https://api.github.com/users/NA-V10/followers",
+      "following_url": "https://api.github.com/users/NA-V10/following{/other_user}",
+      "gists_url": "https://api.github.com/users/NA-V10/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/NA-V10",
+      "id": 161134818,
+      "login": "NA-V10",
+      "node_id": "U_kgDOCZq44g",
+      "organizations_url": "https://api.github.com/users/NA-V10/orgs",
+      "received_events_url": "https://api.github.com/users/NA-V10/received_events",
+      "repos_url": "https://api.github.com/users/NA-V10/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/NA-V10/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/NA-V10/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/NA-V10",
+      "user_view_type": "public"
+    }
+  },
+  "workflow_ref": "fastapi/fastapi/.github/workflows/pre-commit.yml@refs/pull/15185/merge",
+  "workflow_sha": "28bf715e20da0c53be96c7d51a59ec68e824f721",
+  "repository_id": "160919119",
+  "triggering_actor": "NA-V10",
+  "workspace": "/home/runner/work/fastapi/fastapi",
+  "action": "__run"
+}
+2026-03-21T02:36:23.8383822Z ##[endgroup]
+2026-03-21T02:36:23.8536173Z {
+2026-03-21T02:36:23.8537132Z   "token": "***",
+2026-03-21T02:36:23.8537580Z   "job": "pre-commit",
+2026-03-21T02:36:23.8538053Z   "ref": "refs/pull/15185/merge",
+2026-03-21T02:36:23.8538617Z   "sha": "28bf715e20da0c53be96c7d51a59ec68e824f721",
+2026-03-21T02:36:23.8539220Z   "repository": "fastapi/fastapi",
+2026-03-21T02:36:23.8539773Z   "repository_owner": "fastapi",
+2026-03-21T02:36:23.8540299Z   "repository_owner_id": "156354296",
+2026-03-21T02:36:23.8540933Z   "repositoryUrl": "git://github.com/fastapi/fastapi.git",
+2026-03-21T02:36:23.8541631Z   "run_id": "23370227741",
+2026-03-21T02:36:23.8542088Z   "run_number": "1945",
+2026-03-21T02:36:23.8542541Z   "retention_days": "90",
+2026-03-21T02:36:23.8543297Z   "run_attempt": "1",
+2026-03-21T02:36:23.8543763Z   "artifact_cache_size_limit": "10",
+2026-03-21T02:36:23.8544309Z   "repository_visibility": "public",
+2026-03-21T02:36:23.8544815Z   "actor_id": "161134818",
+2026-03-21T02:36:23.8545268Z   "actor": "NA-V10",
+2026-03-21T02:36:23.8545708Z   "workflow": "pre-commit",
+2026-03-21T02:36:23.8546239Z   "head_ref": "test-query-invalid-type",
+2026-03-21T02:36:23.8546781Z   "base_ref": "master",
+2026-03-21T02:36:23.8547233Z   "event_name": "pull_request",
+2026-03-21T02:36:23.8547735Z   "server_url": "https://github.com",
+2026-03-21T02:36:23.8548281Z   "api_url": "https://api.github.com",
+2026-03-21T02:36:23.8548886Z   "graphql_url": "https://api.github.com/graphql",
+2026-03-21T02:36:23.8549470Z   "ref_name": "15185/merge",
+2026-03-21T02:36:23.8549947Z   "ref_protected": false,
+2026-03-21T02:36:23.8550428Z   "ref_type": "branch",
+2026-03-21T02:36:23.8550874Z   "secret_source": "None",
+2026-03-21T02:36:23.8551510Z   "event": {
+2026-03-21T02:36:23.8551921Z     "action": "opened",
+2026-03-21T02:36:23.8552363Z     "number": 15185,
+2026-03-21T02:36:23.8552965Z     "organization": {
+2026-03-21T02:36:23.8553608Z       "avatar_url": "https://avatars.githubusercontent.com/u/156354296?v=4",
+2026-03-21T02:36:23.8554650Z       "description": "FastAPI and friends open source projects. Created and managed by @tiangolo.",
+2026-03-21T02:36:23.8555633Z       "events_url": "https://api.github.com/orgs/fastapi/events",
+2026-03-21T02:36:23.8556381Z       "hooks_url": "https://api.github.com/orgs/fastapi/hooks",
+2026-03-21T02:36:23.8557001Z       "id": 156354296,
+2026-03-21T02:36:23.8557543Z       "issues_url": "https://api.github.com/orgs/fastapi/issues",
+2026-03-21T02:36:23.8558203Z       "login": "fastapi",
+2026-03-21T02:36:23.8558826Z       "members_url": "https://api.github.com/orgs/fastapi/members{/member}",
+2026-03-21T02:36:23.8559552Z       "node_id": "O_kgDOCVHG-A",
+2026-03-21T02:36:23.8560296Z       "public_members_url": "https://api.github.com/orgs/fastapi/public_members{/member}",
+2026-03-21T02:36:23.8561193Z       "repos_url": "https://api.github.com/orgs/fastapi/repos",
+2026-03-21T02:36:23.8561878Z       "url": "https://api.github.com/orgs/fastapi"
+2026-03-21T02:36:23.8562427Z     },
+2026-03-21T02:36:23.8563023Z     "pull_request": {
+2026-03-21T02:36:23.8563464Z       "_links": {
+2026-03-21T02:36:23.8563861Z         "comments": {
+2026-03-21T02:36:23.8564495Z           "href": "https://api.github.com/repos/fastapi/fastapi/issues/15185/comments"
+2026-03-21T02:36:23.8565214Z         },
+2026-03-21T02:36:23.8565583Z         "commits": {
+2026-03-21T02:36:23.8566184Z           "href": "https://api.github.com/repos/fastapi/fastapi/pulls/15185/commits"
+2026-03-21T02:36:23.8566910Z         },
+2026-03-21T02:36:23.8567269Z         "html": {
+2026-03-21T02:36:23.8567949Z           "href": "https://github.com/fastapi/fastapi/pull/15185"
+2026-03-21T02:36:23.8568552Z         },
+2026-03-21T02:36:23.8568921Z         "issue": {
+2026-03-21T02:36:23.8569494Z           "href": "https://api.github.com/repos/fastapi/fastapi/issues/15185"
+2026-03-21T02:36:23.8570177Z         },
+2026-03-21T02:36:23.8570563Z         "review_comment": {
+2026-03-21T02:36:23.8571244Z           "href": "https://api.github.com/repos/fastapi/fastapi/pulls/comments{/number}"
+2026-03-21T02:36:23.8571998Z         },
+2026-03-21T02:36:23.8572371Z         "review_comments": {
+2026-03-21T02:36:23.8573297Z           "href": "https://api.github.com/repos/fastapi/fastapi/pulls/15185/comments"
+2026-03-21T02:36:23.8574012Z         },
+2026-03-21T02:36:23.8574382Z         "self": {
+2026-03-21T02:36:23.8574947Z           "href": "https://api.github.com/repos/fastapi/fastapi/pulls/15185"
+2026-03-21T02:36:23.8575627Z         },
+2026-03-21T02:36:23.8576015Z         "statuses": {
+2026-03-21T02:36:23.8576841Z           "href": "https://api.github.com/repos/fastapi/fastapi/statuses/b4da7abd72b56a19685d9a5672369d5ec32b1a8a"
+2026-03-21T02:36:23.8577761Z         }
+2026-03-21T02:36:23.8578116Z       },
+2026-03-21T02:36:23.8578507Z       "active_lock_reason": null,
+2026-03-21T02:36:23.8578994Z       "additions": 32,
+2026-03-21T02:36:23.8579430Z       "assignee": null,
+2026-03-21T02:36:23.8579854Z       "assignees": [],
+2026-03-21T02:36:23.8580298Z       "author_association": "NONE",
+2026-03-21T02:36:23.8580806Z       "auto_merge": null,
+2026-03-21T02:36:23.8581236Z       "base": {
+2026-03-21T02:36:23.8581638Z         "label": "fastapi:master",
+2026-03-21T02:36:23.8582119Z         "ref": "master",
+2026-03-21T02:36:23.8582542Z         "repo": {
+2026-03-21T02:36:23.8583176Z           "allow_auto_merge": true,
+2026-03-21T02:36:23.8583687Z           "allow_forking": true,
+2026-03-21T02:36:23.8584178Z           "allow_merge_commit": false,
+2026-03-21T02:36:23.8584699Z           "allow_rebase_merge": false,
+2026-03-21T02:36:23.8585224Z           "allow_squash_merge": true,
+2026-03-21T02:36:23.8585746Z           "allow_update_branch": true,
+2026-03-21T02:36:23.8586675Z           "archive_url": "https://api.github.com/repos/fastapi/fastapi/{archive_format}{/ref}",
+2026-03-21T02:36:23.8587486Z           "archived": false,
+2026-03-21T02:36:23.8588208Z           "assignees_url": "https://api.github.com/repos/fastapi/fastapi/assignees{/user}",
+2026-03-21T02:36:23.8589183Z           "blobs_url": "https://api.github.com/repos/fastapi/fastapi/git/blobs{/sha}",
+2026-03-21T02:36:23.8590151Z           "branches_url": "https://api.github.com/repos/fastapi/fastapi/branches{/branch}",
+2026-03-21T02:36:23.8591030Z           "clone_url": "https://github.com/fastapi/fastapi.git",
+2026-03-21T02:36:23.8592002Z           "collaborators_url": "https://api.github.com/repos/fastapi/fastapi/collaborators{/collaborator}",
+2026-03-21T02:36:23.8593329Z           "comments_url": "https://api.github.com/repos/fastapi/fastapi/comments{/number}",
+2026-03-21T02:36:23.8594349Z           "commits_url": "https://api.github.com/repos/fastapi/fastapi/commits{/sha}",
+2026-03-21T02:36:23.8595365Z           "compare_url": "https://api.github.com/repos/fastapi/fastapi/compare/{base}...{head}",
+2026-03-21T02:36:23.8596407Z           "contents_url": "https://api.github.com/repos/fastapi/fastapi/contents/{+path}",
+2026-03-21T02:36:23.8597418Z           "contributors_url": "https://api.github.com/repos/fastapi/fastapi/contributors",
+2026-03-21T02:36:23.8598223Z           "created_at": "2018-12-08T08:21:47Z",
+2026-03-21T02:36:23.8598763Z           "default_branch": "master",
+2026-03-21T02:36:23.8599289Z           "delete_branch_on_merge": true,
+2026-03-21T02:36:23.8600051Z           "deployments_url": "https://api.github.com/repos/fastapi/fastapi/deployments",
+2026-03-21T02:36:23.8601222Z           "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+2026-03-21T02:36:23.8602156Z           "disabled": false,
+2026-03-21T02:36:23.8603046Z           "downloads_url": "https://api.github.com/repos/fastapi/fastapi/downloads",
+2026-03-21T02:36:23.8604198Z           "events_url": "https://api.github.com/repos/fastapi/fastapi/events",
+2026-03-21T02:36:23.8604885Z           "fork": false,
+2026-03-21T02:36:23.8605325Z           "forks": 8890,
+2026-03-21T02:36:23.8605757Z           "forks_count": 8890,
+2026-03-21T02:36:23.8606382Z           "forks_url": "https://api.github.com/repos/fastapi/fastapi/forks",
+2026-03-21T02:36:23.8607084Z           "full_name": "fastapi/fastapi",
+2026-03-21T02:36:23.8607864Z           "git_commits_url": "https://api.github.com/repos/fastapi/fastapi/git/commits{/sha}",
+2026-03-21T02:36:23.8608874Z           "git_refs_url": "https://api.github.com/repos/fastapi/fastapi/git/refs{/sha}",
+2026-03-21T02:36:23.8609827Z           "git_tags_url": "https://api.github.com/repos/fastapi/fastapi/git/tags{/sha}",
+2026-03-21T02:36:23.8610674Z           "git_url": "git://github.com/fastapi/fastapi.git",
+2026-03-21T02:36:23.8611280Z           "has_discussions": true,
+2026-03-21T02:36:23.8611787Z           "has_downloads": true,
+2026-03-21T02:36:23.8612275Z           "has_issues": true,
+2026-03-21T02:36:23.8612933Z           "has_pages": false,
+2026-03-21T02:36:23.8613423Z           "has_projects": true,
+2026-03-21T02:36:23.8613906Z           "has_pull_requests": true,
+2026-03-21T02:36:23.8614411Z           "has_wiki": false,
+2026-03-21T02:36:23.8614935Z           "homepage": "https://fastapi.tiangolo.com/",
+2026-03-21T02:36:23.8615674Z           "hooks_url": "https://api.github.com/repos/fastapi/fastapi/hooks",
+2026-03-21T02:36:23.8616453Z           "html_url": "https://github.com/fastapi/fastapi",
+2026-03-21T02:36:23.8617066Z           "id": 160919119,
+2026-03-21T02:36:23.8617521Z           "is_template": false,
+2026-03-21T02:36:23.8618318Z           "issue_comment_url": "https://api.github.com/repos/fastapi/fastapi/issues/comments{/number}",
+2026-03-21T02:36:23.8619482Z           "issue_events_url": "https://api.github.com/repos/fastapi/fastapi/issues/events{/number}",
+2026-03-21T02:36:23.8620538Z           "issues_url": "https://api.github.com/repos/fastapi/fastapi/issues{/number}",
+2026-03-21T02:36:23.8621619Z           "keys_url": "https://api.github.com/repos/fastapi/fastapi/keys{/key_id}",
+2026-03-21T02:36:23.8622563Z           "labels_url": "https://api.github.com/repos/fastapi/fastapi/labels{/name}",
+2026-03-21T02:36:23.8623547Z           "language": "Python",
+2026-03-21T02:36:23.8624248Z           "languages_url": "https://api.github.com/repos/fastapi/fastapi/languages",
+2026-03-21T02:36:23.8624977Z           "license": {
+2026-03-21T02:36:23.8625405Z             "key": "mit",
+2026-03-21T02:36:23.8625853Z             "name": "MIT License",
+2026-03-21T02:36:23.8626358Z             "node_id": "MDc6TGljZW5zZTEz",
+2026-03-21T02:36:23.8626873Z             "spdx_id": "MIT",
+2026-03-21T02:36:23.8627398Z             "url": "https://api.github.com/licenses/mit"
+2026-03-21T02:36:23.8627951Z           },
+2026-03-21T02:36:23.8628368Z           "merge_commit_message": "PR_TITLE",
+2026-03-21T02:36:23.8628946Z           "merge_commit_title": "MERGE_MESSAGE",
+2026-03-21T02:36:23.8653433Z           "merges_url": "https://api.github.com/repos/fastapi/fastapi/merges",
+2026-03-21T02:36:23.8654476Z           "milestones_url": "https://api.github.com/repos/fastapi/fastapi/milestones{/number}",
+2026-03-21T02:36:23.8655306Z           "mirror_url": null,
+2026-03-21T02:36:23.8655779Z           "name": "fastapi",
+2026-03-21T02:36:23.8656331Z           "node_id": "MDEwOlJlcG9zaXRvcnkxNjA5MTkxMTk=",
+2026-03-21T02:36:23.8657381Z           "notifications_url": "https://api.github.com/repos/fastapi/fastapi/notifications{?since,all,participating}",
+2026-03-21T02:36:23.8658393Z           "open_issues": 165,
+2026-03-21T02:36:23.8658880Z           "open_issues_count": 165,
+2026-03-21T02:36:23.8659364Z           "owner": {
+2026-03-21T02:36:23.8659980Z             "avatar_url": "https://avatars.githubusercontent.com/u/156354296?v=4",
+2026-03-21T02:36:23.8660880Z             "events_url": "https://api.github.com/users/fastapi/events{/privacy}",
+2026-03-21T02:36:23.8661973Z             "followers_url": "https://api.github.com/users/fastapi/followers",
+2026-03-21T02:36:23.8663128Z             "following_url": "https://api.github.com/users/fastapi/following{/other_user}",
+2026-03-21T02:36:23.8664075Z             "gists_url": "https://api.github.com/users/fastapi/gists{/gist_id}",
+2026-03-21T02:36:23.8664772Z             "gravatar_id": "",
+2026-03-21T02:36:23.8665291Z             "html_url": "https://github.com/fastapi",
+2026-03-21T02:36:23.8665856Z             "id": 156354296,
+2026-03-21T02:36:23.8666322Z             "login": "fastapi",
+2026-03-21T02:36:23.8666821Z             "node_id": "O_kgDOCVHG-A",
+2026-03-21T02:36:23.8667514Z             "organizations_url": "https://api.github.com/users/fastapi/orgs",
+2026-03-21T02:36:23.8668441Z             "received_events_url": "https://api.github.com/users/fastapi/received_events",
+2026-03-21T02:36:23.8669319Z             "repos_url": "https://api.github.com/users/fastapi/repos",
+2026-03-21T02:36:23.8669973Z             "site_admin": false,
+2026-03-21T02:36:23.8670667Z             "starred_url": "https://api.github.com/users/fastapi/starred{/owner}{/repo}",
+2026-03-21T02:36:23.8671626Z             "subscriptions_url": "https://api.github.com/users/fastapi/subscriptions",
+2026-03-21T02:36:23.8672373Z             "type": "Organization",
+2026-03-21T02:36:23.8673187Z             "url": "https://api.github.com/users/fastapi",
+2026-03-21T02:36:23.8673792Z             "user_view_type": "public"
+2026-03-21T02:36:23.8674290Z           },
+2026-03-21T02:36:23.8674678Z           "private": false,
+2026-03-21T02:36:23.8675177Z           "pull_request_creation_policy": "all",
+2026-03-21T02:36:23.8675953Z           "pulls_url": "https://api.github.com/repos/fastapi/fastapi/pulls{/number}",
+2026-03-21T02:36:23.8676728Z           "pushed_at": "2026-03-20T17:07:26Z",
+2026-03-21T02:36:23.8677483Z           "releases_url": "https://api.github.com/repos/fastapi/fastapi/releases{/id}",
+2026-03-21T02:36:23.8678237Z           "size": 40025,
+2026-03-21T02:36:23.8678709Z           "squash_merge_commit_message": "BLANK",
+2026-03-21T02:36:23.8679453Z           "squash_merge_commit_title": "PR_TITLE",
+2026-03-21T02:36:23.8680096Z           "ssh_url": "git@github.com:fastapi/fastapi.git",
+2026-03-21T02:36:23.8680684Z           "stargazers_count": 96404,
+2026-03-21T02:36:23.8681408Z           "stargazers_url": "https://api.github.com/repos/fastapi/fastapi/stargazers",
+2026-03-21T02:36:23.8682361Z           "statuses_url": "https://api.github.com/repos/fastapi/fastapi/statuses/{sha}",
+2026-03-21T02:36:23.8683605Z           "subscribers_url": "https://api.github.com/repos/fastapi/fastapi/subscribers",
+2026-03-21T02:36:23.8684609Z           "subscription_url": "https://api.github.com/repos/fastapi/fastapi/subscription",
+2026-03-21T02:36:23.8685452Z           "svn_url": "https://github.com/fastapi/fastapi",
+2026-03-21T02:36:23.8686191Z           "tags_url": "https://api.github.com/repos/fastapi/fastapi/tags",
+2026-03-21T02:36:23.8687015Z           "teams_url": "https://api.github.com/repos/fastapi/fastapi/teams",
+2026-03-21T02:36:23.8687697Z           "topics": [
+2026-03-21T02:36:23.8688110Z             "api",
+2026-03-21T02:36:23.8688505Z             "async",
+2026-03-21T02:36:23.8688905Z             "asyncio",
+2026-03-21T02:36:23.8689321Z             "fastapi",
+2026-03-21T02:36:23.8689738Z             "framework",
+2026-03-21T02:36:23.8690163Z             "json",
+2026-03-21T02:36:23.8690570Z             "json-schema",
+2026-03-21T02:36:23.8691009Z             "openapi",
+2026-03-21T02:36:23.8691429Z             "openapi3",
+2026-03-21T02:36:23.8691849Z             "pydantic",
+2026-03-21T02:36:23.8692274Z             "python",
+2026-03-21T02:36:23.8692905Z             "python-types",
+2026-03-21T02:36:23.8693380Z             "python3",
+2026-03-21T02:36:23.8693784Z             "redoc",
+2026-03-21T02:36:23.8694180Z             "rest",
+2026-03-21T02:36:23.8694577Z             "starlette",
+2026-03-21T02:36:23.8695167Z             "swagger",
+2026-03-21T02:36:23.8695581Z             "swagger-ui",
+2026-03-21T02:36:23.8696039Z             "uvicorn",
+2026-03-21T02:36:23.8696457Z             "web"
+2026-03-21T02:36:23.8696846Z           ],
+2026-03-21T02:36:23.8697458Z           "trees_url": "https://api.github.com/repos/fastapi/fastapi/git/trees{/sha}",
+2026-03-21T02:36:23.8698227Z           "updated_at": "2026-03-21T00:39:59Z",
+2026-03-21T02:36:23.8698875Z           "url": "https://api.github.com/repos/fastapi/fastapi",
+2026-03-21T02:36:23.8699521Z           "use_squash_pr_title_as_default": true,
+2026-03-21T02:36:23.8700083Z           "visibility": "public",
+2026-03-21T02:36:23.8700583Z           "watchers": 96404,
+2026-03-21T02:36:23.8701049Z           "watchers_count": 96404,
+2026-03-21T02:36:23.8701556Z           "web_commit_signoff_required": false
+2026-03-21T02:36:23.8702078Z         },
+2026-03-21T02:36:23.8702523Z         "sha": "64feaec80244578bbdabe51e866bcfad1df8b708",
+2026-03-21T02:36:23.8703330Z         "user": {
+2026-03-21T02:36:23.8703927Z           "avatar_url": "https://avatars.githubusercontent.com/u/156354296?v=4",
+2026-03-21T02:36:23.8704820Z           "events_url": "https://api.github.com/users/fastapi/events{/privacy}",
+2026-03-21T02:36:23.8705685Z           "followers_url": "https://api.github.com/users/fastapi/followers",
+2026-03-21T02:36:23.8706620Z           "following_url": "https://api.github.com/users/fastapi/following{/other_user}",
+2026-03-21T02:36:23.8707560Z           "gists_url": "https://api.github.com/users/fastapi/gists{/gist_id}",
+2026-03-21T02:36:23.8708253Z           "gravatar_id": "",
+2026-03-21T02:36:23.8708773Z           "html_url": "https://github.com/fastapi",
+2026-03-21T02:36:23.8709332Z           "id": 156354296,
+2026-03-21T02:36:23.8709788Z           "login": "fastapi",
+2026-03-21T02:36:23.8710266Z           "node_id": "O_kgDOCVHG-A",
+2026-03-21T02:36:23.8710952Z           "organizations_url": "https://api.github.com/users/fastapi/orgs",
+2026-03-21T02:36:23.8711878Z           "received_events_url": "https://api.github.com/users/fastapi/received_events",
+2026-03-21T02:36:23.8713065Z           "repos_url": "https://api.github.com/users/fastapi/repos",
+2026-03-21T02:36:23.8713755Z           "site_admin": false,
+2026-03-21T02:36:23.8714436Z           "starred_url": "https://api.github.com/users/fastapi/starred{/owner}{/repo}",
+2026-03-21T02:36:23.8715406Z           "subscriptions_url": "https://api.github.com/users/fastapi/subscriptions",
+2026-03-21T02:36:23.8716159Z           "type": "Organization",
+2026-03-21T02:36:23.8716718Z           "url": "https://api.github.com/users/fastapi",
+2026-03-21T02:36:23.8717303Z           "user_view_type": "public"
+2026-03-21T02:36:23.8717792Z         }
+2026-03-21T02:36:23.8718156Z       },
+2026-03-21T02:36:23.8720609Z       "body": "### Description\r\nAdded tests for Query parameter validation with type and constraints.\r\n\r\n### Changes\r\n- Added test for invalid type input\r\n- Added test for constraint violations (gt)\r\n- Added test for missing required parameter\r\n\r\n### Why\r\nThese cases ensure proper validation behavior for Query parameters and improve test coverage.\r\n\r\n### Testing\r\nAll tests pass locally.",
+2026-03-21T02:36:23.8723382Z       "changed_files": 4,
+2026-03-21T02:36:23.8723827Z       "closed_at": null,
+2026-03-21T02:36:23.8724268Z       "comments": 0,
+2026-03-21T02:36:23.8724962Z       "comments_url": "https://api.github.com/repos/fastapi/fastapi/issues/15185/comments",
+2026-03-21T02:36:23.8725752Z       "commits": 5,
+2026-03-21T02:36:23.8726405Z       "commits_url": "https://api.github.com/repos/fastapi/fastapi/pulls/15185/commits",
+2026-03-21T02:36:23.8727179Z       "created_at": "2026-03-21T02:36:13Z",
+2026-03-21T02:36:23.8727700Z       "deletions": 10,
+2026-03-21T02:36:23.8728265Z       "diff_url": "https://github.com/fastapi/fastapi/pull/15185.diff",
+2026-03-21T02:36:23.8728926Z       "draft": false,
+2026-03-21T02:36:23.8729330Z       "head": {
+2026-03-21T02:36:23.8729778Z         "label": "NA-V10:test-query-invalid-type",
+2026-03-21T02:36:23.8730518Z         "ref": "test-query-invalid-type",
+2026-03-21T02:36:23.8731032Z         "repo": {
+2026-03-21T02:36:23.8731457Z           "allow_auto_merge": false,
+2026-03-21T02:36:23.8731967Z           "allow_forking": true,
+2026-03-21T02:36:23.8732455Z           "allow_merge_commit": true,
+2026-03-21T02:36:23.8733215Z           "allow_rebase_merge": true,
+2026-03-21T02:36:23.8733735Z           "allow_squash_merge": true,
+2026-03-21T02:36:23.8734250Z           "allow_update_branch": false,
+2026-03-21T02:36:23.8735030Z           "archive_url": "https://api.github.com/repos/NA-V10/fastapi/{archive_format}{/ref}",
+2026-03-21T02:36:23.8735823Z           "archived": false,
+2026-03-21T02:36:23.8736523Z           "assignees_url": "https://api.github.com/repos/NA-V10/fastapi/assignees{/user}",
+2026-03-21T02:36:23.8737484Z           "blobs_url": "https://api.github.com/repos/NA-V10/fastapi/git/blobs{/sha}",
+2026-03-21T02:36:23.8738451Z           "branches_url": "https://api.github.com/repos/NA-V10/fastapi/branches{/branch}",
+2026-03-21T02:36:23.8739307Z           "clone_url": "https://github.com/NA-V10/fastapi.git",
+2026-03-21T02:36:23.8740267Z           "collaborators_url": "https://api.github.com/repos/NA-V10/fastapi/collaborators{/collaborator}",
+2026-03-21T02:36:23.8741367Z           "comments_url": "https://api.github.com/repos/NA-V10/fastapi/comments{/number}",
+2026-03-21T02:36:23.8742335Z           "commits_url": "https://api.github.com/repos/NA-V10/fastapi/commits{/sha}",
+2026-03-21T02:36:23.8743584Z           "compare_url": "https://api.github.com/repos/NA-V10/fastapi/compare/{base}...{head}",
+2026-03-21T02:36:23.8744600Z           "contents_url": "https://api.github.com/repos/NA-V10/fastapi/contents/{+path}",
+2026-03-21T02:36:23.8745585Z           "contributors_url": "https://api.github.com/repos/NA-V10/fastapi/contributors",
+2026-03-21T02:36:23.8746378Z           "created_at": "2026-03-20T18:09:37Z",
+2026-03-21T02:36:23.8746926Z           "default_branch": "master",
+2026-03-21T02:36:23.8747459Z           "delete_branch_on_merge": false,
+2026-03-21T02:36:23.8748363Z           "deployments_url": "https://api.github.com/repos/NA-V10/fastapi/deployments",
+2026-03-21T02:36:23.8749551Z           "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+2026-03-21T02:36:23.8750482Z           "disabled": false,
+2026-03-21T02:36:23.8751153Z           "downloads_url": "https://api.github.com/repos/NA-V10/fastapi/downloads",
+2026-03-21T02:36:23.8752057Z           "events_url": "https://api.github.com/repos/NA-V10/fastapi/events",
+2026-03-21T02:36:23.8752952Z           "fork": true,
+2026-03-21T02:36:23.8753407Z           "forks": 0,
+2026-03-21T02:36:23.8753837Z           "forks_count": 0,
+2026-03-21T02:36:23.8754446Z           "forks_url": "https://api.github.com/repos/NA-V10/fastapi/forks",
+2026-03-21T02:36:23.8755142Z           "full_name": "NA-V10/fastapi",
+2026-03-21T02:36:23.8755911Z           "git_commits_url": "https://api.github.com/repos/NA-V10/fastapi/git/commits{/sha}",
+2026-03-21T02:36:23.8756913Z           "git_refs_url": "https://api.github.com/repos/NA-V10/fastapi/git/refs{/sha}",
+2026-03-21T02:36:23.8757861Z           "git_tags_url": "https://api.github.com/repos/NA-V10/fastapi/git/tags{/sha}",
+2026-03-21T02:36:23.8758707Z           "git_url": "git://github.com/NA-V10/fastapi.git",
+2026-03-21T02:36:23.8759305Z           "has_discussions": false,
+2026-03-21T02:36:23.8759809Z           "has_downloads": true,
+2026-03-21T02:36:23.8760294Z           "has_issues": false,
+2026-03-21T02:36:23.8760759Z           "has_pages": false,
+2026-03-21T02:36:23.8761231Z           "has_projects": true,
+2026-03-21T02:36:23.8761702Z           "has_pull_requests": true,
+2026-03-21T02:36:23.8762201Z           "has_wiki": false,
+2026-03-21T02:36:23.8762822Z           "homepage": "https://fastapi.tiangolo.com/",
+2026-03-21T02:36:23.8763575Z           "hooks_url": "https://api.github.com/repos/NA-V10/fastapi/hooks",
+2026-03-21T02:36:23.8764339Z           "html_url": "https://github.com/NA-V10/fastapi",
+2026-03-21T02:36:23.8765067Z           "id": 1187433946,
+2026-03-21T02:36:23.8765524Z           "is_template": false,
+2026-03-21T02:36:23.8766330Z           "issue_comment_url": "https://api.github.com/repos/NA-V10/fastapi/issues/comments{/number}",
+2026-03-21T02:36:23.8767467Z           "issue_events_url": "https://api.github.com/repos/NA-V10/fastapi/issues/events{/number}",
+2026-03-21T02:36:23.8768486Z           "issues_url": "https://api.github.com/repos/NA-V10/fastapi/issues{/number}",
+2026-03-21T02:36:23.8769414Z           "keys_url": "https://api.github.com/repos/NA-V10/fastapi/keys{/key_id}",
+2026-03-21T02:36:23.8770317Z           "labels_url": "https://api.github.com/repos/NA-V10/fastapi/labels{/name}",
+2026-03-21T02:36:23.8771040Z           "language": null,
+2026-03-21T02:36:23.8771690Z           "languages_url": "https://api.github.com/repos/NA-V10/fastapi/languages",
+2026-03-21T02:36:23.8772401Z           "license": {
+2026-03-21T02:36:23.8772932Z             "key": "mit",
+2026-03-21T02:36:23.8773379Z             "name": "MIT License",
+2026-03-21T02:36:23.8773891Z             "node_id": "MDc6TGljZW5zZTEz",
+2026-03-21T02:36:23.8774415Z             "spdx_id": "MIT",
+2026-03-21T02:36:23.8774939Z             "url": "https://api.github.com/licenses/mit"
+2026-03-21T02:36:23.8775493Z           },
+2026-03-21T02:36:23.8775898Z           "merge_commit_message": "PR_TITLE",
+2026-03-21T02:36:23.8776471Z           "merge_commit_title": "MERGE_MESSAGE",
+2026-03-21T02:36:23.8777168Z           "merges_url": "https://api.github.com/repos/NA-V10/fastapi/merges",
+2026-03-21T02:36:23.8778118Z           "milestones_url": "https://api.github.com/repos/NA-V10/fastapi/milestones{/number}",
+2026-03-21T02:36:23.8778907Z           "mirror_url": null,
+2026-03-21T02:36:23.8779377Z           "name": "fastapi",
+2026-03-21T02:36:23.8779838Z           "node_id": "R_kgDORsbN2g",
+2026-03-21T02:36:23.8780755Z           "notifications_url": "https://api.github.com/repos/NA-V10/fastapi/notifications{?since,all,participating}",
+2026-03-21T02:36:23.8781701Z           "open_issues": 0,
+2026-03-21T02:36:23.8782165Z           "open_issues_count": 0,
+2026-03-21T02:36:23.8782883Z           "owner": {
+2026-03-21T02:36:23.8783527Z             "avatar_url": "https://avatars.githubusercontent.com/u/161134818?v=4",
+2026-03-21T02:36:23.8784433Z             "events_url": "https://api.github.com/users/NA-V10/events{/privacy}",
+2026-03-21T02:36:23.8785299Z             "followers_url": "https://api.github.com/users/NA-V10/followers",
+2026-03-21T02:36:23.8786223Z             "following_url": "https://api.github.com/users/NA-V10/following{/other_user}",
+2026-03-21T02:36:23.8787138Z             "gists_url": "https://api.github.com/users/NA-V10/gists{/gist_id}",
+2026-03-21T02:36:23.8787823Z             "gravatar_id": "",
+2026-03-21T02:36:23.8788353Z             "html_url": "https://github.com/NA-V10",
+2026-03-21T02:36:23.8788908Z             "id": 161134818,
+2026-03-21T02:36:23.8789367Z             "login": "NA-V10",
+2026-03-21T02:36:23.8789847Z             "node_id": "U_kgDOCZq44g",
+2026-03-21T02:36:23.8790537Z             "organizations_url": "https://api.github.com/users/NA-V10/orgs",
+2026-03-21T02:36:23.8791473Z             "received_events_url": "https://api.github.com/users/NA-V10/received_events",
+2026-03-21T02:36:23.8792339Z             "repos_url": "https://api.github.com/users/NA-V10/repos",
+2026-03-21T02:36:23.8793090Z             "site_admin": false,
+2026-03-21T02:36:23.8793783Z             "starred_url": "https://api.github.com/users/NA-V10/starred{/owner}{/repo}",
+2026-03-21T02:36:23.8794744Z             "subscriptions_url": "https://api.github.com/users/NA-V10/subscriptions",
+2026-03-21T02:36:23.8795478Z             "type": "User",
+2026-03-21T02:36:23.8795998Z             "url": "https://api.github.com/users/NA-V10",
+2026-03-21T02:36:23.8796601Z             "user_view_type": "public"
+2026-03-21T02:36:23.8797096Z           },
+2026-03-21T02:36:23.8797482Z           "private": false,
+2026-03-21T02:36:23.8797967Z           "pull_request_creation_policy": "all",
+2026-03-21T02:36:23.8798871Z           "pulls_url": "https://api.github.com/repos/NA-V10/fastapi/pulls{/number}",
+2026-03-21T02:36:23.8799623Z           "pushed_at": "2026-03-21T02:34:47Z",
+2026-03-21T02:36:23.8800368Z           "releases_url": "https://api.github.com/repos/NA-V10/fastapi/releases{/id}",
+2026-03-21T02:36:23.8801097Z           "size": 38773,
+2026-03-21T02:36:23.8801599Z           "squash_merge_commit_message": "COMMIT_MESSAGES",
+2026-03-21T02:36:23.8802264Z           "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+2026-03-21T02:36:23.8803023Z           "ssh_url": "git@github.com:NA-V10/fastapi.git",
+2026-03-21T02:36:23.8803612Z           "stargazers_count": 0,
+2026-03-21T02:36:23.8804313Z           "stargazers_url": "https://api.github.com/repos/NA-V10/fastapi/stargazers",
+2026-03-21T02:36:23.8805288Z           "statuses_url": "https://api.github.com/repos/NA-V10/fastapi/statuses/{sha}",
+2026-03-21T02:36:23.8806264Z           "subscribers_url": "https://api.github.com/repos/NA-V10/fastapi/subscribers",
+2026-03-21T02:36:23.8807274Z           "subscription_url": "https://api.github.com/repos/NA-V10/fastapi/subscription",
+2026-03-21T02:36:23.8808116Z           "svn_url": "https://github.com/NA-V10/fastapi",
+2026-03-21T02:36:23.8808828Z           "tags_url": "https://api.github.com/repos/NA-V10/fastapi/tags",
+2026-03-21T02:36:23.8809639Z           "teams_url": "https://api.github.com/repos/NA-V10/fastapi/teams",
+2026-03-21T02:36:23.8810308Z           "topics": [],
+2026-03-21T02:36:23.8810932Z           "trees_url": "https://api.github.com/repos/NA-V10/fastapi/git/trees{/sha}",
+2026-03-21T02:36:23.8811676Z           "updated_at": "2026-03-20T18:09:37Z",
+2026-03-21T02:36:23.8812289Z           "url": "https://api.github.com/repos/NA-V10/fastapi",
+2026-03-21T02:36:23.8813026Z           "use_squash_pr_title_as_default": false,
+2026-03-21T02:36:23.8813589Z           "visibility": "public",
+2026-03-21T02:36:23.8814075Z           "watchers": 0,
+2026-03-21T02:36:23.8814520Z           "watchers_count": 0,
+2026-03-21T02:36:23.8815023Z           "web_commit_signoff_required": false
+2026-03-21T02:36:23.8815547Z         },
+2026-03-21T02:36:23.8816113Z         "sha": "b4da7abd72b56a19685d9a5672369d5ec32b1a8a",
+2026-03-21T02:36:23.8816697Z         "user": {
+2026-03-21T02:36:23.8817325Z           "avatar_url": "https://avatars.githubusercontent.com/u/161134818?v=4",
+2026-03-21T02:36:23.8818218Z           "events_url": "https://api.github.com/users/NA-V10/events{/privacy}",
+2026-03-21T02:36:23.8819079Z           "followers_url": "https://api.github.com/users/NA-V10/followers",
+2026-03-21T02:36:23.8819990Z           "following_url": "https://api.github.com/users/NA-V10/following{/other_user}",
+2026-03-21T02:36:23.8820896Z           "gists_url": "https://api.github.com/users/NA-V10/gists{/gist_id}",
+2026-03-21T02:36:23.8821581Z           "gravatar_id": "",
+2026-03-21T02:36:23.8822105Z           "html_url": "https://github.com/NA-V10",
+2026-03-21T02:36:23.8822993Z           "id": 161134818,
+2026-03-21T02:36:23.8823721Z           "login": "NA-V10",
+2026-03-21T02:36:23.8824200Z           "node_id": "U_kgDOCZq44g",
+2026-03-21T02:36:23.8824877Z           "organizations_url": "https://api.github.com/users/NA-V10/orgs",
+2026-03-21T02:36:23.8825786Z           "received_events_url": "https://api.github.com/users/NA-V10/received_events",
+2026-03-21T02:36:23.8826659Z           "repos_url": "https://api.github.com/users/NA-V10/repos",
+2026-03-21T02:36:23.8827279Z           "site_admin": false,
+2026-03-21T02:36:23.8827950Z           "starred_url": "https://api.github.com/users/NA-V10/starred{/owner}{/repo}",
+2026-03-21T02:36:23.8828895Z           "subscriptions_url": "https://api.github.com/users/NA-V10/subscriptions",
+2026-03-21T02:36:23.8829629Z           "type": "User",
+2026-03-21T02:36:23.8830130Z           "url": "https://api.github.com/users/NA-V10",
+2026-03-21T02:36:23.8830716Z           "user_view_type": "public"
+2026-03-21T02:36:23.8831209Z         }
+2026-03-21T02:36:23.8831567Z       },
+2026-03-21T02:36:23.8832270Z       "html_url": "https://github.com/fastapi/fastapi/pull/15185",
+2026-03-21T02:36:23.8833197Z       "id": 3427620087,
+2026-03-21T02:36:23.8833840Z       "issue_url": "https://api.github.com/repos/fastapi/fastapi/issues/15185",
+2026-03-21T02:36:23.8834546Z       "labels": [],
+2026-03-21T02:36:23.8834944Z       "locked": false,
+2026-03-21T02:36:23.8835377Z       "maintainer_can_modify": true,
+2026-03-21T02:36:23.8835892Z       "merge_commit_sha": null,
+2026-03-21T02:36:23.8836358Z       "mergeable": null,
+2026-03-21T02:36:23.8836801Z       "mergeable_state": "unknown",
+2026-03-21T02:36:23.8837284Z       "merged": false,
+2026-03-21T02:36:23.8837698Z       "merged_at": null,
+2026-03-21T02:36:23.8838134Z       "merged_by": null,
+2026-03-21T02:36:23.8838565Z       "milestone": null,
+2026-03-21T02:36:23.8839025Z       "node_id": "PR_kwDOCZduT87MTVT3",
+2026-03-21T02:36:23.8839528Z       "number": 15185,
+2026-03-21T02:36:23.8840107Z       "patch_url": "https://github.com/fastapi/fastapi/pull/15185.patch",
+2026-03-21T02:36:23.8840797Z       "rebaseable": null,
+2026-03-21T02:36:23.8841246Z       "requested_reviewers": [],
+2026-03-21T02:36:23.8841734Z       "requested_teams": [],
+2026-03-21T02:36:23.8842506Z       "review_comment_url": "https://api.github.com/repos/fastapi/fastapi/pulls/comments{/number}",
+2026-03-21T02:36:23.8843466Z       "review_comments": 0,
+2026-03-21T02:36:23.8844215Z       "review_comments_url": "https://api.github.com/repos/fastapi/fastapi/pulls/15185/comments",
+2026-03-21T02:36:23.8845053Z       "state": "open",
+2026-03-21T02:36:23.8845929Z       "statuses_url": "https://api.github.com/repos/fastapi/fastapi/statuses/b4da7abd72b56a19685d9a5672369d5ec32b1a8a",
+2026-03-21T02:36:23.8846943Z       "title": "Added test query invalid type",
+2026-03-21T02:36:23.8847508Z       "updated_at": "2026-03-21T02:36:13Z",
+2026-03-21T02:36:23.8848172Z       "url": "https://api.github.com/repos/fastapi/fastapi/pulls/15185",
+2026-03-21T02:36:23.8848831Z       "user": {
+2026-03-21T02:36:23.8849416Z         "avatar_url": "https://avatars.githubusercontent.com/u/161134818?v=4",
+2026-03-21T02:36:23.8850446Z         "events_url": "https://api.github.com/users/NA-V10/events{/privacy}",
+2026-03-21T02:36:23.8851313Z         "followers_url": "https://api.github.com/users/NA-V10/followers",
+2026-03-21T02:36:23.8852208Z         "following_url": "https://api.github.com/users/NA-V10/following{/other_user}",
+2026-03-21T02:36:23.8853219Z         "gists_url": "https://api.github.com/users/NA-V10/gists{/gist_id}",
+2026-03-21T02:36:23.8853897Z         "gravatar_id": "",
+2026-03-21T02:36:23.8854387Z         "html_url": "https://github.com/NA-V10",
+2026-03-21T02:36:23.8854927Z         "id": 161134818,
+2026-03-21T02:36:23.8855356Z         "login": "NA-V10",
+2026-03-21T02:36:23.8855809Z         "node_id": "U_kgDOCZq44g",
+2026-03-21T02:36:23.8856460Z         "organizations_url": "https://api.github.com/users/NA-V10/orgs",
+2026-03-21T02:36:23.8857353Z         "received_events_url": "https://api.github.com/users/NA-V10/received_events",
+2026-03-21T02:36:23.8858691Z         "repos_url": "https://api.github.com/users/NA-V10/repos",
+2026-03-21T02:36:23.8859725Z         "site_admin": false,
+2026-03-21T02:36:23.8860397Z         "starred_url": "https://api.github.com/users/NA-V10/starred{/owner}{/repo}",
+2026-03-21T02:36:23.8861337Z         "subscriptions_url": "https://api.github.com/users/NA-V10/subscriptions",
+2026-03-21T02:36:23.8862063Z         "type": "User",
+2026-03-21T02:36:23.8862553Z         "url": "https://api.github.com/users/NA-V10",
+2026-03-21T02:36:23.8863270Z         "user_view_type": "public"
+2026-03-21T02:36:23.8863758Z       }
+2026-03-21T02:36:23.8864105Z     },
+2026-03-21T02:36:23.8864472Z     "repository": {
+2026-03-21T02:36:23.8864881Z       "allow_forking": true,
+2026-03-21T02:36:23.8865609Z       "archive_url": "https://api.github.com/repos/fastapi/fastapi/{archive_format}{/ref}",
+2026-03-21T02:36:23.8866410Z       "archived": false,
+2026-03-21T02:36:23.8867084Z       "assignees_url": "https://api.github.com/repos/fastapi/fastapi/assignees{/user}",
+2026-03-21T02:36:23.8868231Z       "blobs_url": "https://api.github.com/repos/fastapi/fastapi/git/blobs{/sha}",
+2026-03-21T02:36:23.8869186Z       "branches_url": "https://api.github.com/repos/fastapi/fastapi/branches{/branch}",
+2026-03-21T02:36:23.8870048Z       "clone_url": "https://github.com/fastapi/fastapi.git",
+2026-03-21T02:36:23.8871007Z       "collaborators_url": "https://api.github.com/repos/fastapi/fastapi/collaborators{/collaborator}",
+2026-03-21T02:36:23.8872103Z       "comments_url": "https://api.github.com/repos/fastapi/fastapi/comments{/number}",
+2026-03-21T02:36:23.8873187Z       "commits_url": "https://api.github.com/repos/fastapi/fastapi/commits{/sha}",
+2026-03-21T02:36:23.8874173Z       "compare_url": "https://api.github.com/repos/fastapi/fastapi/compare/{base}...{head}",
+2026-03-21T02:36:23.8875187Z       "contents_url": "https://api.github.com/repos/fastapi/fastapi/contents/{+path}",
+2026-03-21T02:36:23.8876182Z       "contributors_url": "https://api.github.com/repos/fastapi/fastapi/contributors",
+2026-03-21T02:36:23.8876979Z       "created_at": "2018-12-08T08:21:47Z",
+2026-03-21T02:36:23.8877509Z       "custom_properties": {},
+2026-03-21T02:36:23.8877987Z       "default_branch": "master",
+2026-03-21T02:36:23.8878696Z       "deployments_url": "https://api.github.com/repos/fastapi/fastapi/deployments",
+2026-03-21T02:36:23.8879843Z       "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+2026-03-21T02:36:23.8880758Z       "disabled": false,
+2026-03-21T02:36:23.8881392Z       "downloads_url": "https://api.github.com/repos/fastapi/fastapi/downloads",
+2026-03-21T02:36:23.8882281Z       "events_url": "https://api.github.com/repos/fastapi/fastapi/events",
+2026-03-21T02:36:23.8883056Z       "fork": false,
+2026-03-21T02:36:23.8883484Z       "forks": 8890,
+2026-03-21T02:36:23.8883896Z       "forks_count": 8890,
+2026-03-21T02:36:23.8884489Z       "forks_url": "https://api.github.com/repos/fastapi/fastapi/forks",
+2026-03-21T02:36:23.8885180Z       "full_name": "fastapi/fastapi",
+2026-03-21T02:36:23.8886052Z       "git_commits_url": "https://api.github.com/repos/fastapi/fastapi/git/commits{/sha}",
+2026-03-21T02:36:23.8887056Z       "git_refs_url": "https://api.github.com/repos/fastapi/fastapi/git/refs{/sha}",
+2026-03-21T02:36:23.8888011Z       "git_tags_url": "https://api.github.com/repos/fastapi/fastapi/git/tags{/sha}",
+2026-03-21T02:36:23.8888821Z       "git_url": "git://github.com/fastapi/fastapi.git",
+2026-03-21T02:36:23.8889413Z       "has_discussions": true,
+2026-03-21T02:36:23.8889895Z       "has_downloads": true,
+2026-03-21T02:36:23.8890362Z       "has_issues": true,
+2026-03-21T02:36:23.8890803Z       "has_pages": false,
+2026-03-21T02:36:23.8891251Z       "has_projects": true,
+2026-03-21T02:36:23.8891711Z       "has_pull_requests": true,
+2026-03-21T02:36:23.8892181Z       "has_wiki": false,
+2026-03-21T02:36:23.8892778Z       "homepage": "https://fastapi.tiangolo.com/",
+2026-03-21T02:36:23.8893534Z       "hooks_url": "https://api.github.com/repos/fastapi/fastapi/hooks",
+2026-03-21T02:36:23.8894303Z       "html_url": "https://github.com/fastapi/fastapi",
+2026-03-21T02:36:23.8894880Z       "id": 160919119,
+2026-03-21T02:36:23.8895314Z       "is_template": false,
+2026-03-21T02:36:23.8896086Z       "issue_comment_url": "https://api.github.com/repos/fastapi/fastapi/issues/comments{/number}",
+2026-03-21T02:36:23.8897216Z       "issue_events_url": "https://api.github.com/repos/fastapi/fastapi/issues/events{/number}",
+2026-03-21T02:36:23.8898238Z       "issues_url": "https://api.github.com/repos/fastapi/fastapi/issues{/number}",
+2026-03-21T02:36:23.8899168Z       "keys_url": "https://api.github.com/repos/fastapi/fastapi/keys{/key_id}",
+2026-03-21T02:36:23.8900076Z       "labels_url": "https://api.github.com/repos/fastapi/fastapi/labels{/name}",
+2026-03-21T02:36:23.8900797Z       "language": "Python",
+2026-03-21T02:36:23.8901453Z       "languages_url": "https://api.github.com/repos/fastapi/fastapi/languages",
+2026-03-21T02:36:23.8902301Z       "license": {
+2026-03-21T02:36:23.8902802Z         "key": "mit",
+2026-03-21T02:36:23.8903227Z         "name": "MIT License",
+2026-03-21T02:36:23.8903718Z         "node_id": "MDc6TGljZW5zZTEz",
+2026-03-21T02:36:23.8904219Z         "spdx_id": "MIT",
+2026-03-21T02:36:23.8904720Z         "url": "https://api.github.com/licenses/mit"
+2026-03-21T02:36:23.8905270Z       },
+2026-03-21T02:36:23.8905799Z       "merges_url": "https://api.github.com/repos/fastapi/fastapi/merges",
+2026-03-21T02:36:23.8906761Z       "milestones_url": "https://api.github.com/repos/fastapi/fastapi/milestones{/number}",
+2026-03-21T02:36:23.8907540Z       "mirror_url": null,
+2026-03-21T02:36:23.8907982Z       "name": "fastapi",
+2026-03-21T02:36:23.8908482Z       "node_id": "MDEwOlJlcG9zaXRvcnkxNjA5MTkxMTk=",
+2026-03-21T02:36:23.8909505Z       "notifications_url": "https://api.github.com/repos/fastapi/fastapi/notifications{?since,all,participating}",
+2026-03-21T02:36:23.8910450Z       "open_issues": 165,
+2026-03-21T02:36:23.8910898Z       "open_issues_count": 165,
+2026-03-21T02:36:23.8911356Z       "owner": {
+2026-03-21T02:36:23.8911933Z         "avatar_url": "https://avatars.githubusercontent.com/u/156354296?v=4",
+2026-03-21T02:36:23.8912918Z         "events_url": "https://api.github.com/users/fastapi/events{/privacy}",
+2026-03-21T02:36:23.8913774Z         "followers_url": "https://api.github.com/users/fastapi/followers",
+2026-03-21T02:36:23.8914678Z         "following_url": "https://api.github.com/users/fastapi/following{/other_user}",
+2026-03-21T02:36:23.8915591Z         "gists_url": "https://api.github.com/users/fastapi/gists{/gist_id}",
+2026-03-21T02:36:23.8916280Z         "gravatar_id": "",
+2026-03-21T02:36:23.8916779Z         "html_url": "https://github.com/fastapi",
+2026-03-21T02:36:23.8917320Z         "id": 156354296,
+2026-03-21T02:36:23.8917749Z         "login": "fastapi",
+2026-03-21T02:36:23.8918203Z         "node_id": "O_kgDOCVHG-A",
+2026-03-21T02:36:23.8918856Z         "organizations_url": "https://api.github.com/users/fastapi/orgs",
+2026-03-21T02:36:23.8919759Z         "received_events_url": "https://api.github.com/users/fastapi/received_events",
+2026-03-21T02:36:23.8920746Z         "repos_url": "https://api.github.com/users/fastapi/repos",
+2026-03-21T02:36:23.8921390Z         "site_admin": false,
+2026-03-21T02:36:23.8922060Z         "starred_url": "https://api.github.com/users/fastapi/starred{/owner}{/repo}",
+2026-03-21T02:36:23.8923131Z         "subscriptions_url": "https://api.github.com/users/fastapi/subscriptions",
+2026-03-21T02:36:23.8923876Z         "type": "Organization",
+2026-03-21T02:36:23.8924408Z         "url": "https://api.github.com/users/fastapi",
+2026-03-21T02:36:23.8924985Z         "user_view_type": "public"
+2026-03-21T02:36:23.8925458Z       },
+2026-03-21T02:36:23.8925816Z       "private": false,
+2026-03-21T02:36:23.8926283Z       "pull_request_creation_policy": "all",
+2026-03-21T02:36:23.8927021Z       "pulls_url": "https://api.github.com/repos/fastapi/fastapi/pulls{/number}",
+2026-03-21T02:36:23.8927760Z       "pushed_at": "2026-03-20T17:07:26Z",
+2026-03-21T02:36:23.8928498Z       "releases_url": "https://api.github.com/repos/fastapi/fastapi/releases{/id}",
+2026-03-21T02:36:23.8929227Z       "size": 40025,
+2026-03-21T02:36:23.8929703Z       "ssh_url": "git@github.com:fastapi/fastapi.git",
+2026-03-21T02:36:23.8930276Z       "stargazers_count": 96404,
+2026-03-21T02:36:23.8930972Z       "stargazers_url": "https://api.github.com/repos/fastapi/fastapi/stargazers",
+2026-03-21T02:36:23.8931924Z       "statuses_url": "https://api.github.com/repos/fastapi/fastapi/statuses/{sha}",
+2026-03-21T02:36:23.8932996Z       "subscribers_url": "https://api.github.com/repos/fastapi/fastapi/subscribers",
+2026-03-21T02:36:23.8933990Z       "subscription_url": "https://api.github.com/repos/fastapi/fastapi/subscription",
+2026-03-21T02:36:23.8934819Z       "svn_url": "https://github.com/fastapi/fastapi",
+2026-03-21T02:36:23.8935527Z       "tags_url": "https://api.github.com/repos/fastapi/fastapi/tags",
+2026-03-21T02:36:23.8936466Z       "teams_url": "https://api.github.com/repos/fastapi/fastapi/teams",
+2026-03-21T02:36:23.8937130Z       "topics": [
+2026-03-21T02:36:23.8937512Z         "api",
+2026-03-21T02:36:23.8937886Z         "async",
+2026-03-21T02:36:23.8938262Z         "asyncio",
+2026-03-21T02:36:23.8938637Z         "fastapi",
+2026-03-21T02:36:23.8939028Z         "framework",
+2026-03-21T02:36:23.8939424Z         "json",
+2026-03-21T02:36:23.8939806Z         "json-schema",
+2026-03-21T02:36:23.8940208Z         "openapi",
+2026-03-21T02:36:23.8940598Z         "openapi3",
+2026-03-21T02:36:23.8940983Z         "pydantic",
+2026-03-21T02:36:23.8941367Z         "python",
+2026-03-21T02:36:23.8941753Z         "python-types",
+2026-03-21T02:36:23.8942179Z         "python3",
+2026-03-21T02:36:23.8942558Z         "redoc",
+2026-03-21T02:36:23.8943048Z         "rest",
+2026-03-21T02:36:23.8943442Z         "starlette",
+2026-03-21T02:36:23.8943834Z         "swagger",
+2026-03-21T02:36:23.8944219Z         "swagger-ui",
+2026-03-21T02:36:23.8944621Z         "uvicorn",
+2026-03-21T02:36:23.8944994Z         "web"
+2026-03-21T02:36:23.8945354Z       ],
+2026-03-21T02:36:23.8945933Z       "trees_url": "https://api.github.com/repos/fastapi/fastapi/git/trees{/sha}",
+2026-03-21T02:36:23.8946675Z       "updated_at": "2026-03-21T00:39:59Z",
+2026-03-21T02:36:23.8947281Z       "url": "https://api.github.com/repos/fastapi/fastapi",
+2026-03-21T02:36:23.8947889Z       "visibility": "public",
+2026-03-21T02:36:23.8948348Z       "watchers": 96404,
+2026-03-21T02:36:23.8948781Z       "watchers_count": 96404,
+2026-03-21T02:36:23.8949259Z       "web_commit_signoff_required": false
+2026-03-21T02:36:23.8949757Z     },
+2026-03-21T02:36:23.8950103Z     "sender": {
+2026-03-21T02:36:23.8950678Z       "avatar_url": "https://avatars.githubusercontent.com/u/161134818?v=4",
+2026-03-21T02:36:23.8951551Z       "events_url": "https://api.github.com/users/NA-V10/events{/privacy}",
+2026-03-21T02:36:23.8952390Z       "followers_url": "https://api.github.com/users/NA-V10/followers",
+2026-03-21T02:36:23.8953396Z       "following_url": "https://api.github.com/users/NA-V10/following{/other_user}",
+2026-03-21T02:36:23.8954422Z       "gists_url": "https://api.github.com/users/NA-V10/gists{/gist_id}",
+2026-03-21T02:36:23.8955102Z       "gravatar_id": "",
+2026-03-21T02:36:23.8955574Z       "html_url": "https://github.com/NA-V10",
+2026-03-21T02:36:23.8956108Z       "id": 161134818,
+2026-03-21T02:36:23.8956519Z       "login": "NA-V10",
+2026-03-21T02:36:23.8956964Z       "node_id": "U_kgDOCZq44g",
+2026-03-21T02:36:23.8957598Z       "organizations_url": "https://api.github.com/users/NA-V10/orgs",
+2026-03-21T02:36:23.8958521Z       "received_events_url": "https://api.github.com/users/NA-V10/received_events",
+2026-03-21T02:36:23.8959359Z       "repos_url": "https://api.github.com/users/NA-V10/repos",
+2026-03-21T02:36:23.8959982Z       "site_admin": false,
+2026-03-21T02:36:23.8960627Z       "starred_url": "https://api.github.com/users/NA-V10/starred{/owner}{/repo}",
+2026-03-21T02:36:23.8961568Z       "subscriptions_url": "https://api.github.com/users/NA-V10/subscriptions",
+2026-03-21T02:36:23.8962300Z       "type": "User",
+2026-03-21T02:36:23.8962874Z       "url": "https://api.github.com/users/NA-V10",
+2026-03-21T02:36:23.8963466Z       "user_view_type": "public"
+2026-03-21T02:36:23.8963915Z     }
+2026-03-21T02:36:23.8964262Z   },
+2026-03-21T02:36:23.8964911Z   "workflow_ref": "fastapi/fastapi/.github/workflows/pre-commit.yml@refs/pull/15185/merge",
+2026-03-21T02:36:23.8965835Z   "workflow_sha": "28bf715e20da0c53be96c7d51a59ec68e824f721",
+2026-03-21T02:36:23.8966470Z   "repository_id": "160919119",
+2026-03-21T02:36:23.8966943Z   "triggering_actor": "NA-V10",
+2026-03-21T02:36:23.8967476Z   "workspace": "/home/runner/work/fastapi/fastapi",
+2026-03-21T02:36:23.8968038Z   "action": "__run"
+2026-03-21T02:36:23.8968419Z }
+2026-03-21T02:36:23.9174180Z ##[group]Run actions/checkout@v5
+2026-03-21T02:36:23.9174745Z with:
+2026-03-21T02:36:23.9175168Z   ref: b4da7abd72b56a19685d9a5672369d5ec32b1a8a
+2026-03-21T02:36:23.9175916Z   fetch-depth: 0
+2026-03-21T02:36:23.9176334Z   repository: fastapi/fastapi
+2026-03-21T02:36:23.9176978Z   token: ***
+2026-03-21T02:36:23.9177360Z   ssh-strict: true
+2026-03-21T02:36:23.9177765Z   ssh-user: git
+2026-03-21T02:36:23.9178178Z   persist-credentials: true
+2026-03-21T02:36:23.9178627Z   clean: true
+2026-03-21T02:36:23.9179041Z   sparse-checkout-cone-mode: true
+2026-03-21T02:36:23.9179525Z   fetch-tags: false
+2026-03-21T02:36:23.9179929Z   show-progress: true
+2026-03-21T02:36:23.9180328Z   lfs: false
+2026-03-21T02:36:23.9180698Z   submodules: false
+2026-03-21T02:36:23.9181105Z   set-safe-directory: true
+2026-03-21T02:36:23.9181536Z env:
+2026-03-21T02:36:23.9181887Z   HAS_SECRETS: false
+2026-03-21T02:36:23.9182293Z ##[endgroup]
+2026-03-21T02:36:24.0134331Z Syncing repository: fastapi/fastapi
+2026-03-21T02:36:24.0136547Z ##[group]Getting Git version info
+2026-03-21T02:36:24.0137291Z Working directory is '/home/runner/work/fastapi/fastapi'
+2026-03-21T02:36:24.0138352Z [command]/usr/bin/git version
+2026-03-21T02:36:24.0193262Z git version 2.53.0
+2026-03-21T02:36:24.0214910Z ##[endgroup]
+2026-03-21T02:36:24.0228113Z Temporarily overriding HOME='/home/runner/work/_temp/def6b2d4-76a4-453b-a846-fd52fc6168e5' before making global git config changes
+2026-03-21T02:36:24.0230784Z Adding repository directory to the temporary git global config as a safe directory
+2026-03-21T02:36:24.0232609Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fastapi/fastapi
+2026-03-21T02:36:24.0273986Z Deleting the contents of '/home/runner/work/fastapi/fastapi'
+2026-03-21T02:36:24.0278354Z ##[group]Initializing the repository
+2026-03-21T02:36:24.0282864Z [command]/usr/bin/git init /home/runner/work/fastapi/fastapi
+2026-03-21T02:36:24.0387317Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-03-21T02:36:24.0389130Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-03-21T02:36:24.0390763Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-03-21T02:36:24.0392090Z hint: call:
+2026-03-21T02:36:24.0392914Z hint:
+2026-03-21T02:36:24.0393775Z hint: 	git config --global init.defaultBranch <name>
+2026-03-21T02:36:24.0394808Z hint:
+2026-03-21T02:36:24.0395756Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-03-21T02:36:24.0396713Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-03-21T02:36:24.0397444Z hint:
+2026-03-21T02:36:24.0398046Z hint: 	git branch -m <name>
+2026-03-21T02:36:24.0398837Z hint:
+2026-03-21T02:36:24.0399647Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-03-21T02:36:24.0400627Z Initialized empty Git repository in /home/runner/work/fastapi/fastapi/.git/
+2026-03-21T02:36:24.0403444Z [command]/usr/bin/git remote add origin https://github.com/fastapi/fastapi
+2026-03-21T02:36:24.0437082Z ##[endgroup]
+2026-03-21T02:36:24.0438307Z ##[group]Disabling automatic garbage collection
+2026-03-21T02:36:24.0440202Z [command]/usr/bin/git config --local gc.auto 0
+2026-03-21T02:36:24.0469759Z ##[endgroup]
+2026-03-21T02:36:24.0470461Z ##[group]Setting up auth
+2026-03-21T02:36:24.0476637Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-03-21T02:36:24.0509837Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-03-21T02:36:24.0898193Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-03-21T02:36:24.0933485Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-03-21T02:36:24.1170935Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-03-21T02:36:24.1205922Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-03-21T02:36:24.1444373Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-03-21T02:36:24.1480685Z ##[endgroup]
+2026-03-21T02:36:24.1482064Z ##[group]Fetching the repository
+2026-03-21T02:36:24.1491226Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-03-21T02:36:27.7848269Z From https://github.com/fastapi/fastapi
+2026-03-21T02:36:27.7849833Z  * [new branch]          401-instead-of-403     -> origin/401-instead-of-403
+2026-03-21T02:36:27.7851075Z  * [new branch]          Fix-code-blocks-in-reference-docs-overflowing-table-width -> origin/Fix-code-blocks-in-reference-docs-overflowing-table-width
+2026-03-21T02:36:27.7875400Z  * [new branch]          Kludex-patch-1         -> origin/Kludex-patch-1
+2026-03-21T02:36:27.7876949Z  * [new branch]          add-mandatory-realm-on-basic-auth -> origin/add-mandatory-realm-on-basic-auth
+2026-03-21T02:36:27.7878455Z  * [new branch]          add-tests-for-parameter-defaults -> origin/add-tests-for-parameter-defaults
+2026-03-21T02:36:27.7880250Z  * [new branch]          additional-scripts-and-presets-in-get_swagger_ui_html -> origin/additional-scripts-and-presets-in-get_swagger_ui_html
+2026-03-21T02:36:27.7881683Z  * [new branch]          debug                  -> origin/debug
+2026-03-21T02:36:27.7882506Z  * [new branch]          debug2                 -> origin/debug2
+2026-03-21T02:36:27.7883550Z  * [new branch]          debug3                 -> origin/debug3
+2026-03-21T02:36:27.7884538Z  * [new branch]          dependabot/pip/ruff-0.13.2 -> origin/dependabot/pip/ruff-0.13.2
+2026-03-21T02:36:27.7885751Z  * [new branch]          fastapi-people-contributors -> origin/fastapi-people-contributors
+2026-03-21T02:36:27.7887133Z  * [new branch]          fastapi-people-contributors-52da447e -> origin/fastapi-people-contributors-52da447e
+2026-03-21T02:36:27.7888593Z  * [new branch]          fastapi-people-sponsors-fc0e0b1d -> origin/fastapi-people-sponsors-fc0e0b1d
+2026-03-21T02:36:27.7890074Z  * [new branch]          fastapi-topic-repos-40f04115 -> origin/fastapi-topic-repos-40f04115
+2026-03-21T02:36:27.7891422Z  * [new branch]          feature/python-tests-t -> origin/feature/python-tests-t
+2026-03-21T02:36:27.7908048Z  * [new branch]          fix-multiple-upload-file-in-swagger -> origin/fix-multiple-upload-file-in-swagger
+2026-03-21T02:36:27.7910194Z  * [new branch]          fix-nested-annotated-types-in-field_annotation_is_scalar_sequence -> origin/fix-nested-annotated-types-in-field_annotation_is_scalar_sequence
+2026-03-21T02:36:27.7912166Z  * [new branch]          fix-on_startup-parameter-to-app -> origin/fix-on_startup-parameter-to-app
+2026-03-21T02:36:27.7914110Z  * [new branch]          fix-response_model_---parameters-with-Iterable -> origin/fix-response_model_---parameters-with-Iterable
+2026-03-21T02:36:27.7915613Z  * [new branch]          llm-prompt-tr          -> origin/llm-prompt-tr
+2026-03-21T02:36:27.7916669Z  * [new branch]          master                 -> origin/master
+2026-03-21T02:36:27.7917747Z  * [new branch]          pre-commit-ci-update-config -> origin/pre-commit-ci-update-config
+2026-03-21T02:36:27.7919033Z  * [new branch]          refactor-include-router-1 -> origin/refactor-include-router-1
+2026-03-21T02:36:27.7920170Z  * [new branch]          spammers-go-home       -> origin/spammers-go-home
+2026-03-21T02:36:27.7921523Z  * [new branch]          translate-de-update-outdated-d0578ef2 -> origin/translate-de-update-outdated-d0578ef2
+2026-03-21T02:36:27.7923402Z  * [new branch]          translate-fr-update-outdated-78abe3ae -> origin/translate-fr-update-outdated-78abe3ae
+2026-03-21T02:36:27.7925323Z  * [new branch]          translate-uk-add-missing-25a3038f -> origin/translate-uk-add-missing-25a3038f
+2026-03-21T02:36:27.7926681Z  * [new branch]          translation-workflow   -> origin/translation-workflow
+2026-03-21T02:36:27.7928147Z  * [new branch]          tweak-translation-script -> origin/tweak-translation-script
+2026-03-21T02:36:27.7929469Z  * [new tag]             0.1.11                 -> 0.1.11
+2026-03-21T02:36:27.7930230Z  * [new tag]             0.1.12                 -> 0.1.12
+2026-03-21T02:36:27.7930963Z  * [new tag]             0.1.13                 -> 0.1.13
+2026-03-21T02:36:27.7931705Z  * [new tag]             0.1.14                 -> 0.1.14
+2026-03-21T02:36:27.7932446Z  * [new tag]             0.1.15                 -> 0.1.15
+2026-03-21T02:36:27.7933466Z  * [new tag]             0.1.17                 -> 0.1.17
+2026-03-21T02:36:27.7934193Z  * [new tag]             0.1.19                 -> 0.1.19
+2026-03-21T02:36:27.7934930Z  * [new tag]             0.10.0                 -> 0.10.0
+2026-03-21T02:36:27.7935677Z  * [new tag]             0.10.1                 -> 0.10.1
+2026-03-21T02:36:27.7936392Z  * [new tag]             0.10.2                 -> 0.10.2
+2026-03-21T02:36:27.7937123Z  * [new tag]             0.10.3                 -> 0.10.3
+2026-03-21T02:36:27.7937867Z  * [new tag]             0.100.0                -> 0.100.0
+2026-03-21T02:36:27.7938635Z  * [new tag]             0.100.0-beta1          -> 0.100.0-beta1
+2026-03-21T02:36:27.7939426Z  * [new tag]             0.100.0-beta2          -> 0.100.0-beta2
+2026-03-21T02:36:27.7940225Z  * [new tag]             0.100.0-beta3          -> 0.100.0-beta3
+2026-03-21T02:36:27.7940989Z  * [new tag]             0.100.1                -> 0.100.1
+2026-03-21T02:36:27.7941717Z  * [new tag]             0.101.0                -> 0.101.0
+2026-03-21T02:36:27.7942443Z  * [new tag]             0.101.1                -> 0.101.1
+2026-03-21T02:36:27.7943377Z  * [new tag]             0.102.0                -> 0.102.0
+2026-03-21T02:36:27.7944131Z  * [new tag]             0.103.0                -> 0.103.0
+2026-03-21T02:36:27.7944863Z  * [new tag]             0.103.1                -> 0.103.1
+2026-03-21T02:36:27.7945571Z  * [new tag]             0.103.2                -> 0.103.2
+2026-03-21T02:36:27.7946329Z  * [new tag]             0.104.0                -> 0.104.0
+2026-03-21T02:36:27.7947047Z  * [new tag]             0.104.1                -> 0.104.1
+2026-03-21T02:36:27.7947778Z  * [new tag]             0.105.0                -> 0.105.0
+2026-03-21T02:36:27.7948517Z  * [new tag]             0.106.0                -> 0.106.0
+2026-03-21T02:36:27.7949253Z  * [new tag]             0.107.0                -> 0.107.0
+2026-03-21T02:36:27.7949998Z  * [new tag]             0.108.0                -> 0.108.0
+2026-03-21T02:36:27.7950717Z  * [new tag]             0.109.0                -> 0.109.0
+2026-03-21T02:36:27.7951461Z  * [new tag]             0.109.1                -> 0.109.1
+2026-03-21T02:36:27.7952193Z  * [new tag]             0.109.2                -> 0.109.2
+2026-03-21T02:36:27.7953197Z  * [new tag]             0.11.0                 -> 0.11.0
+2026-03-21T02:36:27.7953971Z  * [new tag]             0.110.0                -> 0.110.0
+2026-03-21T02:36:27.7954717Z  * [new tag]             0.110.1                -> 0.110.1
+2026-03-21T02:36:27.7955485Z  * [new tag]             0.110.2                -> 0.110.2
+2026-03-21T02:36:27.7956219Z  * [new tag]             0.110.3                -> 0.110.3
+2026-03-21T02:36:27.7956965Z  * [new tag]             0.111.0                -> 0.111.0
+2026-03-21T02:36:27.7957696Z  * [new tag]             0.111.1                -> 0.111.1
+2026-03-21T02:36:27.7958439Z  * [new tag]             0.112.0                -> 0.112.0
+2026-03-21T02:36:27.7959180Z  * [new tag]             0.112.1                -> 0.112.1
+2026-03-21T02:36:27.7959930Z  * [new tag]             0.112.2                -> 0.112.2
+2026-03-21T02:36:27.7960664Z  * [new tag]             0.112.3                -> 0.112.3
+2026-03-21T02:36:27.7961673Z  * [new tag]             0.112.4                -> 0.112.4
+2026-03-21T02:36:27.7962459Z  * [new tag]             0.113.0                -> 0.113.0
+2026-03-21T02:36:27.7963404Z  * [new tag]             0.114.0                -> 0.114.0
+2026-03-21T02:36:27.7964363Z  * [new tag]             0.114.1                -> 0.114.1
+2026-03-21T02:36:27.7965109Z  * [new tag]             0.114.2                -> 0.114.2
+2026-03-21T02:36:27.7965862Z  * [new tag]             0.115.0                -> 0.115.0
+2026-03-21T02:36:27.7966588Z  * [new tag]             0.115.1                -> 0.115.1
+2026-03-21T02:36:27.7967333Z  * [new tag]             0.115.10               -> 0.115.10
+2026-03-21T02:36:27.7968087Z  * [new tag]             0.115.11               -> 0.115.11
+2026-03-21T02:36:27.7968821Z  * [new tag]             0.115.12               -> 0.115.12
+2026-03-21T02:36:27.7969563Z  * [new tag]             0.115.13               -> 0.115.13
+2026-03-21T02:36:27.7970302Z  * [new tag]             0.115.14               -> 0.115.14
+2026-03-21T02:36:27.7971082Z  * [new tag]             0.115.2                -> 0.115.2
+2026-03-21T02:36:27.7971827Z  * [new tag]             0.115.3                -> 0.115.3
+2026-03-21T02:36:27.7972573Z  * [new tag]             0.115.4                -> 0.115.4
+2026-03-21T02:36:27.7973654Z  * [new tag]             0.115.5                -> 0.115.5
+2026-03-21T02:36:27.7974417Z  * [new tag]             0.115.6                -> 0.115.6
+2026-03-21T02:36:27.7975169Z  * [new tag]             0.115.7                -> 0.115.7
+2026-03-21T02:36:27.7975906Z  * [new tag]             0.115.8                -> 0.115.8
+2026-03-21T02:36:27.7976663Z  * [new tag]             0.115.9                -> 0.115.9
+2026-03-21T02:36:27.7977401Z  * [new tag]             0.116.0                -> 0.116.0
+2026-03-21T02:36:27.7978145Z  * [new tag]             0.116.1                -> 0.116.1
+2026-03-21T02:36:27.7978959Z  * [new tag]             0.116.2                -> 0.116.2
+2026-03-21T02:36:27.7979697Z  * [new tag]             0.117.0                -> 0.117.0
+2026-03-21T02:36:27.7980462Z  * [new tag]             0.117.1                -> 0.117.1
+2026-03-21T02:36:27.7981201Z  * [new tag]             0.118.0                -> 0.118.0
+2026-03-21T02:36:27.7981939Z  * [new tag]             0.118.1                -> 0.118.1
+2026-03-21T02:36:27.7982862Z  * [new tag]             0.118.2                -> 0.118.2
+2026-03-21T02:36:27.7983638Z  * [new tag]             0.118.3                -> 0.118.3
+2026-03-21T02:36:27.7984380Z  * [new tag]             0.119.0                -> 0.119.0
+2026-03-21T02:36:27.7985111Z  * [new tag]             0.119.1                -> 0.119.1
+2026-03-21T02:36:27.7985844Z  * [new tag]             0.12.0                 -> 0.12.0
+2026-03-21T02:36:27.7986578Z  * [new tag]             0.12.1                 -> 0.12.1
+2026-03-21T02:36:27.7987316Z  * [new tag]             0.120.0                -> 0.120.0
+2026-03-21T02:36:27.7988052Z  * [new tag]             0.120.1                -> 0.120.1
+2026-03-21T02:36:27.7988810Z  * [new tag]             0.120.2                -> 0.120.2
+2026-03-21T02:36:27.7989542Z  * [new tag]             0.120.3                -> 0.120.3
+2026-03-21T02:36:27.7990270Z  * [new tag]             0.120.4                -> 0.120.4
+2026-03-21T02:36:27.7991027Z  * [new tag]             0.121.0                -> 0.121.0
+2026-03-21T02:36:27.7991760Z  * [new tag]             0.121.1                -> 0.121.1
+2026-03-21T02:36:27.7992506Z  * [new tag]             0.121.2                -> 0.121.2
+2026-03-21T02:36:27.7993508Z  * [new tag]             0.121.3                -> 0.121.3
+2026-03-21T02:36:27.7994247Z  * [new tag]             0.122.0                -> 0.122.0
+2026-03-21T02:36:27.7994984Z  * [new tag]             0.122.1                -> 0.122.1
+2026-03-21T02:36:27.7995716Z  * [new tag]             0.123.0                -> 0.123.0
+2026-03-21T02:36:27.7996448Z  * [new tag]             0.123.1                -> 0.123.1
+2026-03-21T02:36:27.7997180Z  * [new tag]             0.123.10               -> 0.123.10
+2026-03-21T02:36:27.7998108Z  * [new tag]             0.123.2                -> 0.123.2
+2026-03-21T02:36:27.7998874Z  * [new tag]             0.123.3                -> 0.123.3
+2026-03-21T02:36:27.7999628Z  * [new tag]             0.123.4                -> 0.123.4
+2026-03-21T02:36:27.8000558Z  * [new tag]             0.123.5                -> 0.123.5
+2026-03-21T02:36:27.8001292Z  * [new tag]             0.123.6                -> 0.123.6
+2026-03-21T02:36:27.8002043Z  * [new tag]             0.123.7                -> 0.123.7
+2026-03-21T02:36:27.8002977Z  * [new tag]             0.123.8                -> 0.123.8
+2026-03-21T02:36:27.8003746Z  * [new tag]             0.123.9                -> 0.123.9
+2026-03-21T02:36:27.8004475Z  * [new tag]             0.124.0                -> 0.124.0
+2026-03-21T02:36:27.8005208Z  * [new tag]             0.124.1                -> 0.124.1
+2026-03-21T02:36:27.8005937Z  * [new tag]             0.124.2                -> 0.124.2
+2026-03-21T02:36:27.8006659Z  * [new tag]             0.124.3                -> 0.124.3
+2026-03-21T02:36:27.8007412Z  * [new tag]             0.124.4                -> 0.124.4
+2026-03-21T02:36:27.8008130Z  * [new tag]             0.125.0                -> 0.125.0
+2026-03-21T02:36:27.8008856Z  * [new tag]             0.126.0                -> 0.126.0
+2026-03-21T02:36:27.8009585Z  * [new tag]             0.127.0                -> 0.127.0
+2026-03-21T02:36:27.8010302Z  * [new tag]             0.127.1                -> 0.127.1
+2026-03-21T02:36:27.8011028Z  * [new tag]             0.128.0                -> 0.128.0
+2026-03-21T02:36:27.8011745Z  * [new tag]             0.128.1                -> 0.128.1
+2026-03-21T02:36:27.8012467Z  * [new tag]             0.128.2                -> 0.128.2
+2026-03-21T02:36:27.8013470Z  * [new tag]             0.128.3                -> 0.128.3
+2026-03-21T02:36:27.8014222Z  * [new tag]             0.128.4                -> 0.128.4
+2026-03-21T02:36:27.8014943Z  * [new tag]             0.128.5                -> 0.128.5
+2026-03-21T02:36:27.8015692Z  * [new tag]             0.128.6                -> 0.128.6
+2026-03-21T02:36:27.8016424Z  * [new tag]             0.128.7                -> 0.128.7
+2026-03-21T02:36:27.8017146Z  * [new tag]             0.128.8                -> 0.128.8
+2026-03-21T02:36:27.8017889Z  * [new tag]             0.129.0                -> 0.129.0
+2026-03-21T02:36:27.8018612Z  * [new tag]             0.129.1                -> 0.129.1
+2026-03-21T02:36:27.8019348Z  * [new tag]             0.129.2                -> 0.129.2
+2026-03-21T02:36:27.8020072Z  * [new tag]             0.13.0                 -> 0.13.0
+2026-03-21T02:36:27.8020809Z  * [new tag]             0.130.0                -> 0.130.0
+2026-03-21T02:36:27.8021522Z  * [new tag]             0.131.0                -> 0.131.0
+2026-03-21T02:36:27.8022251Z  * [new tag]             0.132.0                -> 0.132.0
+2026-03-21T02:36:27.8023192Z  * [new tag]             0.132.1                -> 0.132.1
+2026-03-21T02:36:27.8023921Z  * [new tag]             0.133.0                -> 0.133.0
+2026-03-21T02:36:27.8024660Z  * [new tag]             0.133.1                -> 0.133.1
+2026-03-21T02:36:27.8025387Z  * [new tag]             0.134.0                -> 0.134.0
+2026-03-21T02:36:27.8026114Z  * [new tag]             0.135.0                -> 0.135.0
+2026-03-21T02:36:27.8026846Z  * [new tag]             0.135.1                -> 0.135.1
+2026-03-21T02:36:27.8027576Z  * [new tag]             0.14.0                 -> 0.14.0
+2026-03-21T02:36:27.8028307Z  * [new tag]             0.15.0                 -> 0.15.0
+2026-03-21T02:36:27.8029030Z  * [new tag]             0.16.0                 -> 0.16.0
+2026-03-21T02:36:27.8029749Z  * [new tag]             0.17.0                 -> 0.17.0
+2026-03-21T02:36:27.8030468Z  * [new tag]             0.18.0                 -> 0.18.0
+2026-03-21T02:36:27.8031197Z  * [new tag]             0.19.0                 -> 0.19.0
+2026-03-21T02:36:27.8031915Z  * [new tag]             0.2.0                  -> 0.2.0
+2026-03-21T02:36:27.8032629Z  * [new tag]             0.2.1                  -> 0.2.1
+2026-03-21T02:36:27.8033753Z  * [new tag]             0.20.0                 -> 0.20.0
+2026-03-21T02:36:27.8034514Z  * [new tag]             0.20.1                 -> 0.20.1
+2026-03-21T02:36:27.8035250Z  * [new tag]             0.21.0                 -> 0.21.0
+2026-03-21T02:36:27.8036156Z  * [new tag]             0.22.0                 -> 0.22.0
+2026-03-21T02:36:27.8036885Z  * [new tag]             0.23.0                 -> 0.23.0
+2026-03-21T02:36:27.8037605Z  * [new tag]             0.24.0                 -> 0.24.0
+2026-03-21T02:36:27.8038325Z  * [new tag]             0.25.0                 -> 0.25.0
+2026-03-21T02:36:27.8039049Z  * [new tag]             0.26.0                 -> 0.26.0
+2026-03-21T02:36:27.8039762Z  * [new tag]             0.27.0                 -> 0.27.0
+2026-03-21T02:36:27.8040485Z  * [new tag]             0.27.1                 -> 0.27.1
+2026-03-21T02:36:27.8041204Z  * [new tag]             0.27.2                 -> 0.27.2
+2026-03-21T02:36:27.8041944Z  * [new tag]             0.28.0                 -> 0.28.0
+2026-03-21T02:36:27.8042824Z  * [new tag]             0.29.0                 -> 0.29.0
+2026-03-21T02:36:27.8043596Z  * [new tag]             0.29.1                 -> 0.29.1
+2026-03-21T02:36:27.8044361Z  * [new tag]             0.3.0                  -> 0.3.0
+2026-03-21T02:36:27.8045079Z  * [new tag]             0.30.0                 -> 0.30.0
+2026-03-21T02:36:27.8045804Z  * [new tag]             0.30.1                 -> 0.30.1
+2026-03-21T02:36:27.8046527Z  * [new tag]             0.31.0                 -> 0.31.0
+2026-03-21T02:36:27.8047279Z  * [new tag]             0.32.0                 -> 0.32.0
+2026-03-21T02:36:27.8047996Z  * [new tag]             0.33.0                 -> 0.33.0
+2026-03-21T02:36:27.8048719Z  * [new tag]             0.34.0                 -> 0.34.0
+2026-03-21T02:36:27.8049438Z  * [new tag]             0.35.0                 -> 0.35.0
+2026-03-21T02:36:27.8050162Z  * [new tag]             0.36.0                 -> 0.36.0
+2026-03-21T02:36:27.8050891Z  * [new tag]             0.37.0                 -> 0.37.0
+2026-03-21T02:36:27.8051621Z  * [new tag]             0.38.0                 -> 0.38.0
+2026-03-21T02:36:27.8052329Z  * [new tag]             0.38.1                 -> 0.38.1
+2026-03-21T02:36:27.8053789Z  * [new tag]             0.39.0                 -> 0.39.0
+2026-03-21T02:36:27.8054422Z  * [new tag]             0.4.0                  -> 0.4.0
+2026-03-21T02:36:27.8054978Z  * [new tag]             0.40.0                 -> 0.40.0
+2026-03-21T02:36:27.8055493Z  * [new tag]             0.41.0                 -> 0.41.0
+2026-03-21T02:36:27.8056010Z  * [new tag]             0.42.0                 -> 0.42.0
+2026-03-21T02:36:27.8056535Z  * [new tag]             0.43.0                 -> 0.43.0
+2026-03-21T02:36:27.8057037Z  * [new tag]             0.44.0                 -> 0.44.0
+2026-03-21T02:36:27.8057547Z  * [new tag]             0.44.1                 -> 0.44.1
+2026-03-21T02:36:27.8058058Z  * [new tag]             0.45.0                 -> 0.45.0
+2026-03-21T02:36:27.8058588Z  * [new tag]             0.46.0                 -> 0.46.0
+2026-03-21T02:36:27.8059132Z  * [new tag]             0.47.0                 -> 0.47.0
+2026-03-21T02:36:27.8059659Z  * [new tag]             0.47.1                 -> 0.47.1
+2026-03-21T02:36:27.8060132Z  * [new tag]             0.48.0                 -> 0.48.0
+2026-03-21T02:36:27.8060592Z  * [new tag]             0.49.0                 -> 0.49.0
+2026-03-21T02:36:27.8061051Z  * [new tag]             0.49.1                 -> 0.49.1
+2026-03-21T02:36:27.8061518Z  * [new tag]             0.49.2                 -> 0.49.2
+2026-03-21T02:36:27.8061971Z  * [new tag]             0.5.0                  -> 0.5.0
+2026-03-21T02:36:27.8062433Z  * [new tag]             0.5.1                  -> 0.5.1
+2026-03-21T02:36:27.8063159Z  * [new tag]             0.50.0                 -> 0.50.0
+2026-03-21T02:36:27.8063642Z  * [new tag]             0.51.0                 -> 0.51.0
+2026-03-21T02:36:27.8064110Z  * [new tag]             0.52.0                 -> 0.52.0
+2026-03-21T02:36:27.8064803Z  * [new tag]             0.53.0                 -> 0.53.0
+2026-03-21T02:36:27.8065291Z  * [new tag]             0.53.1                 -> 0.53.1
+2026-03-21T02:36:27.8065755Z  * [new tag]             0.53.2                 -> 0.53.2
+2026-03-21T02:36:27.8066388Z  * [new tag]             0.54.0                 -> 0.54.0
+2026-03-21T02:36:27.8066854Z  * [new tag]             0.54.1                 -> 0.54.1
+2026-03-21T02:36:27.8067316Z  * [new tag]             0.54.2                 -> 0.54.2
+2026-03-21T02:36:27.8067774Z  * [new tag]             0.55.0                 -> 0.55.0
+2026-03-21T02:36:27.8068226Z  * [new tag]             0.55.1                 -> 0.55.1
+2026-03-21T02:36:27.8068689Z  * [new tag]             0.56.0                 -> 0.56.0
+2026-03-21T02:36:27.8069170Z  * [new tag]             0.56.1                 -> 0.56.1
+2026-03-21T02:36:27.8069657Z  * [new tag]             0.57.0                 -> 0.57.0
+2026-03-21T02:36:27.8070148Z  * [new tag]             0.58.0                 -> 0.58.0
+2026-03-21T02:36:27.8070612Z  * [new tag]             0.58.1                 -> 0.58.1
+2026-03-21T02:36:27.8071039Z  * [new tag]             0.59.0                 -> 0.59.0
+2026-03-21T02:36:27.8071474Z  * [new tag]             0.6.0                  -> 0.6.0
+2026-03-21T02:36:27.8071905Z  * [new tag]             0.6.1                  -> 0.6.1
+2026-03-21T02:36:27.8072334Z  * [new tag]             0.6.2                  -> 0.6.2
+2026-03-21T02:36:27.8073010Z  * [new tag]             0.6.3                  -> 0.6.3
+2026-03-21T02:36:27.8073472Z  * [new tag]             0.6.4                  -> 0.6.4
+2026-03-21T02:36:27.8073910Z  * [new tag]             0.60.0                 -> 0.60.0
+2026-03-21T02:36:27.8074342Z  * [new tag]             0.60.1                 -> 0.60.1
+2026-03-21T02:36:27.8074764Z  * [new tag]             0.60.2                 -> 0.60.2
+2026-03-21T02:36:27.8075196Z  * [new tag]             0.61.0                 -> 0.61.0
+2026-03-21T02:36:27.8075635Z  * [new tag]             0.61.1                 -> 0.61.1
+2026-03-21T02:36:27.8076064Z  * [new tag]             0.61.2                 -> 0.61.2
+2026-03-21T02:36:27.8076497Z  * [new tag]             0.62.0                 -> 0.62.0
+2026-03-21T02:36:27.8076922Z  * [new tag]             0.63.0                 -> 0.63.0
+2026-03-21T02:36:27.8077345Z  * [new tag]             0.64.0                 -> 0.64.0
+2026-03-21T02:36:27.8077764Z  * [new tag]             0.65.0                 -> 0.65.0
+2026-03-21T02:36:27.8078191Z  * [new tag]             0.65.1                 -> 0.65.1
+2026-03-21T02:36:27.8078609Z  * [new tag]             0.65.2                 -> 0.65.2
+2026-03-21T02:36:27.8079035Z  * [new tag]             0.65.3                 -> 0.65.3
+2026-03-21T02:36:27.8079469Z  * [new tag]             0.66.0                 -> 0.66.0
+2026-03-21T02:36:27.8079885Z  * [new tag]             0.66.1                 -> 0.66.1
+2026-03-21T02:36:27.8080305Z  * [new tag]             0.67.0                 -> 0.67.0
+2026-03-21T02:36:27.8080731Z  * [new tag]             0.68.0                 -> 0.68.0
+2026-03-21T02:36:27.8081156Z  * [new tag]             0.68.1                 -> 0.68.1
+2026-03-21T02:36:27.8081576Z  * [new tag]             0.68.2                 -> 0.68.2
+2026-03-21T02:36:27.8082001Z  * [new tag]             0.69.0                 -> 0.69.0
+2026-03-21T02:36:27.8082428Z  * [new tag]             0.7.0                  -> 0.7.0
+2026-03-21T02:36:27.8083080Z  * [new tag]             0.7.1                  -> 0.7.1
+2026-03-21T02:36:27.8083530Z  * [new tag]             0.70.0                 -> 0.70.0
+2026-03-21T02:36:27.8083958Z  * [new tag]             0.70.1                 -> 0.70.1
+2026-03-21T02:36:27.8084384Z  * [new tag]             0.71.0                 -> 0.71.0
+2026-03-21T02:36:27.8084803Z  * [new tag]             0.72.0                 -> 0.72.0
+2026-03-21T02:36:27.8085234Z  * [new tag]             0.73.0                 -> 0.73.0
+2026-03-21T02:36:27.8085662Z  * [new tag]             0.74.0                 -> 0.74.0
+2026-03-21T02:36:27.8086237Z  * [new tag]             0.74.1                 -> 0.74.1
+2026-03-21T02:36:27.8086684Z  * [new tag]             0.75.0                 -> 0.75.0
+2026-03-21T02:36:27.8087106Z  * [new tag]             0.75.1                 -> 0.75.1
+2026-03-21T02:36:27.8087657Z  * [new tag]             0.75.2                 -> 0.75.2
+2026-03-21T02:36:27.8088076Z  * [new tag]             0.76.0                 -> 0.76.0
+2026-03-21T02:36:27.8088527Z  * [new tag]             0.77.0                 -> 0.77.0
+2026-03-21T02:36:27.8088946Z  * [new tag]             0.77.1                 -> 0.77.1
+2026-03-21T02:36:27.8089366Z  * [new tag]             0.78.0                 -> 0.78.0
+2026-03-21T02:36:27.8089795Z  * [new tag]             0.79.0                 -> 0.79.0
+2026-03-21T02:36:27.8090216Z  * [new tag]             0.79.1                 -> 0.79.1
+2026-03-21T02:36:27.8090639Z  * [new tag]             0.8.0                  -> 0.8.0
+2026-03-21T02:36:27.8091056Z  * [new tag]             0.80.0                 -> 0.80.0
+2026-03-21T02:36:27.8091488Z  * [new tag]             0.81.0                 -> 0.81.0
+2026-03-21T02:36:27.8091915Z  * [new tag]             0.82.0                 -> 0.82.0
+2026-03-21T02:36:27.8092333Z  * [new tag]             0.83.0                 -> 0.83.0
+2026-03-21T02:36:27.8093065Z  * [new tag]             0.84.0                 -> 0.84.0
+2026-03-21T02:36:27.8093552Z  * [new tag]             0.85.0                 -> 0.85.0
+2026-03-21T02:36:27.8093983Z  * [new tag]             0.85.1                 -> 0.85.1
+2026-03-21T02:36:27.8094401Z  * [new tag]             0.85.2                 -> 0.85.2
+2026-03-21T02:36:27.8094825Z  * [new tag]             0.86.0                 -> 0.86.0
+2026-03-21T02:36:27.8095242Z  * [new tag]             0.87.0                 -> 0.87.0
+2026-03-21T02:36:27.8095666Z  * [new tag]             0.88.0                 -> 0.88.0
+2026-03-21T02:36:27.8096082Z  * [new tag]             0.89.0                 -> 0.89.0
+2026-03-21T02:36:27.8096516Z  * [new tag]             0.89.1                 -> 0.89.1
+2026-03-21T02:36:27.8096935Z  * [new tag]             0.9.0                  -> 0.9.0
+2026-03-21T02:36:27.8097350Z  * [new tag]             0.9.1                  -> 0.9.1
+2026-03-21T02:36:27.8097785Z  * [new tag]             0.90.0                 -> 0.90.0
+2026-03-21T02:36:27.8098200Z  * [new tag]             0.90.1                 -> 0.90.1
+2026-03-21T02:36:27.8098618Z  * [new tag]             0.91.0                 -> 0.91.0
+2026-03-21T02:36:27.8099038Z  * [new tag]             0.92.0                 -> 0.92.0
+2026-03-21T02:36:27.8099449Z  * [new tag]             0.93.0                 -> 0.93.0
+2026-03-21T02:36:27.8099868Z  * [new tag]             0.94.0                 -> 0.94.0
+2026-03-21T02:36:27.8100280Z  * [new tag]             0.94.1                 -> 0.94.1
+2026-03-21T02:36:27.8100694Z  * [new tag]             0.95.0                 -> 0.95.0
+2026-03-21T02:36:27.8101107Z  * [new tag]             0.95.1                 -> 0.95.1
+2026-03-21T02:36:27.8101536Z  * [new tag]             0.95.2                 -> 0.95.2
+2026-03-21T02:36:27.8101954Z  * [new tag]             0.96.0                 -> 0.96.0
+2026-03-21T02:36:27.8102368Z  * [new tag]             0.96.1                 -> 0.96.1
+2026-03-21T02:36:27.8102922Z  * [new tag]             0.97.0                 -> 0.97.0
+2026-03-21T02:36:27.8103346Z  * [new tag]             0.98.0                 -> 0.98.0
+2026-03-21T02:36:27.8103772Z  * [new tag]             0.99.0                 -> 0.99.0
+2026-03-21T02:36:27.8104184Z  * [new tag]             0.99.1                 -> 0.99.1
+2026-03-21T02:36:27.8104624Z  * [new tag]             v0.1.16                -> v0.1.16
+2026-03-21T02:36:27.8229792Z [command]/usr/bin/git rev-parse --verify --quiet b4da7abd72b56a19685d9a5672369d5ec32b1a8a^{object}
+2026-03-21T02:36:27.8272012Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin b4da7abd72b56a19685d9a5672369d5ec32b1a8a
+2026-03-21T02:36:27.9822340Z From https://github.com/fastapi/fastapi
+2026-03-21T02:36:27.9823932Z  * branch                b4da7abd72b56a19685d9a5672369d5ec32b1a8a -> FETCH_HEAD
+2026-03-21T02:36:27.9849149Z ##[endgroup]
+2026-03-21T02:36:27.9849736Z ##[group]Determining the checkout info
+2026-03-21T02:36:27.9851021Z ##[endgroup]
+2026-03-21T02:36:27.9860814Z [command]/usr/bin/git sparse-checkout disable
+2026-03-21T02:36:27.9904473Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-03-21T02:36:27.9940254Z ##[group]Checking out the ref
+2026-03-21T02:36:27.9947438Z [command]/usr/bin/git checkout --progress --force b4da7abd72b56a19685d9a5672369d5ec32b1a8a
+2026-03-21T02:36:28.2708555Z Note: switching to 'b4da7abd72b56a19685d9a5672369d5ec32b1a8a'.
+2026-03-21T02:36:28.2709066Z 
+2026-03-21T02:36:28.2709415Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-03-21T02:36:28.2710175Z changes and commit them, and you can discard any commits you make in this
+2026-03-21T02:36:28.2710955Z state without impacting any branches by switching back to a branch.
+2026-03-21T02:36:28.2711554Z 
+2026-03-21T02:36:28.2711869Z If you want to create a new branch to retain commits you create, you may
+2026-03-21T02:36:28.2712603Z do so (now or later) by using -c with the switch command. Example:
+2026-03-21T02:36:28.2713254Z 
+2026-03-21T02:36:28.2713415Z   git switch -c <new-branch-name>
+2026-03-21T02:36:28.2713705Z 
+2026-03-21T02:36:28.2713856Z Or undo this operation with:
+2026-03-21T02:36:28.2714119Z 
+2026-03-21T02:36:28.2714251Z   git switch -
+2026-03-21T02:36:28.2714435Z 
+2026-03-21T02:36:28.2714776Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-03-21T02:36:28.2715295Z 
+2026-03-21T02:36:28.2715579Z HEAD is now at b4da7abd7 Add test-query-invalid-test for validation
+2026-03-21T02:36:28.2741110Z ##[endgroup]
+2026-03-21T02:36:28.2787550Z [command]/usr/bin/git log -1 --format=%H
+2026-03-21T02:36:28.2816560Z b4da7abd72b56a19685d9a5672369d5ec32b1a8a
+2026-03-21T02:36:28.3011908Z ##[group]Run actions/setup-python@v6
+2026-03-21T02:36:28.3012210Z with:
+2026-03-21T02:36:28.3012425Z   python-version-file: .python-version
+2026-03-21T02:36:28.3012868Z   check-latest: false
+2026-03-21T02:36:28.3013237Z   token: ***
+2026-03-21T02:36:28.3013443Z   update-environment: true
+2026-03-21T02:36:28.3013682Z   allow-prereleases: false
+2026-03-21T02:36:28.3013901Z   freethreaded: false
+2026-03-21T02:36:28.3014099Z env:
+2026-03-21T02:36:28.3014286Z   HAS_SECRETS: false
+2026-03-21T02:36:28.3014479Z ##[endgroup]
+2026-03-21T02:36:28.4321818Z Resolved .python-version as 3.11
+2026-03-21T02:36:28.4323867Z ##[group]Installed versions
+2026-03-21T02:36:28.4422939Z Successfully set up CPython (3.11.15)
+2026-03-21T02:36:28.4423775Z ##[endgroup]
+2026-03-21T02:36:28.4602413Z ##[group]Run astral-sh/setup-uv@v7
+2026-03-21T02:36:28.4602974Z with:
+2026-03-21T02:36:28.4603239Z   cache-dependency-glob: pyproject.toml
+uv.lock
+
+2026-03-21T02:36:28.4603548Z   activate-environment: false
+2026-03-21T02:36:28.4603844Z   working-directory: /home/runner/work/fastapi/fastapi
+2026-03-21T02:36:28.4604294Z   github-token: ***
+2026-03-21T02:36:28.4604500Z   enable-cache: auto
+2026-03-21T02:36:28.4604697Z   restore-cache: true
+2026-03-21T02:36:28.4604887Z   save-cache: true
+2026-03-21T02:36:28.4605074Z   prune-cache: true
+2026-03-21T02:36:28.4605279Z   cache-python: false
+2026-03-21T02:36:28.4605503Z   ignore-nothing-to-cache: false
+2026-03-21T02:36:28.4605746Z   ignore-empty-workdir: false
+2026-03-21T02:36:28.4605984Z   add-problem-matchers: true
+2026-03-21T02:36:28.4606210Z   resolution-strategy: highest
+2026-03-21T02:36:28.4606432Z env:
+2026-03-21T02:36:28.4606592Z   HAS_SECRETS: false
+2026-03-21T02:36:28.4606884Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:28.4607309Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.15/x64/lib/pkgconfig
+2026-03-21T02:36:28.4607723Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:28.4608098Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:28.4608458Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:28.4608824Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.15/x64/lib
+2026-03-21T02:36:28.4609125Z ##[endgroup]
+2026-03-21T02:36:28.6315795Z Trying to find version for uv in: /home/runner/work/fastapi/fastapi/uv.toml
+2026-03-21T02:36:28.6316718Z Could not find file: /home/runner/work/fastapi/fastapi/uv.toml
+2026-03-21T02:36:28.6317236Z Trying to find version for uv in: /home/runner/work/fastapi/fastapi/pyproject.toml
+2026-03-21T02:36:28.6335040Z Could not determine uv version from uv.toml or pyproject.toml. Falling back to latest.
+2026-03-21T02:36:28.6338113Z Fetching version data from https://raw.githubusercontent.com/astral-sh/versions/main/v1/uv.ndjson ...
+2026-03-21T02:36:28.6985626Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.10.12/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-03-21T02:36:28.8845479Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/12d4ed77-86be-47d5-9351-f94db62544a0 -f /home/runner/work/_temp/56f871a1-0849-4118-87a0-67b93a95069c
+2026-03-21T02:36:29.3565262Z Added /home/runner/.local/bin to the path
+2026-03-21T02:36:29.3569621Z Added /opt/hostedtoolcache/uv/0.10.12/x86_64 to the path
+2026-03-21T02:36:29.3572455Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-03-21T02:36:29.3573862Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-03-21T02:36:29.3585292Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-03-21T02:36:29.3585797Z Successfully installed uv version 0.10.12
+2026-03-21T02:36:29.5020845Z Searching files using cache dependency glob: /home/runner/work/fastapi/fastapi/pyproject.toml,/home/runner/work/fastapi/fastapi/uv.lock
+2026-03-21T02:36:29.5064767Z /home/runner/work/fastapi/fastapi/pyproject.toml
+2026-03-21T02:36:29.5082330Z /home/runner/work/fastapi/fastapi/uv.lock
+2026-03-21T02:36:29.5109607Z Found 2 files to hash.
+2026-03-21T02:36:29.5178533Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-3.11.15-pruned-cb33073586f691a8b446bb1144aa427930d6a34bc621815977024be5ed4a3dd7
+2026-03-21T02:36:29.5591249Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-3.11.15-pruned-cb33073586f691a8b446bb1144aa427930d6a34bc621815977024be5ed4a3dd7
+2026-03-21T02:36:29.8425809Z Received 19494513 of 19494513 (100.0%), 84.9 MBs/sec
+2026-03-21T02:36:29.8426552Z Cache Size: ~19 MB (19494513 B)
+2026-03-21T02:36:29.8488707Z [command]/usr/bin/tar -xf /home/runner/work/_temp/9b830023-4f18-419f-be50-1ad637c2b9b6/cache.tzst -P -C /home/runner/work/fastapi/fastapi --use-compress-program unzstd
+2026-03-21T02:36:29.8826238Z Cache restored successfully
+2026-03-21T02:36:29.8867606Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-3.11.15-pruned-cb33073586f691a8b446bb1144aa427930d6a34bc621815977024be5ed4a3dd7
+2026-03-21T02:36:29.9530977Z ##[group]Run uv sync --locked --extra all
+2026-03-21T02:36:29.9531368Z [36;1muv sync --locked --extra all[0m
+2026-03-21T02:36:29.9584377Z shell: /usr/bin/bash -e {0}
+2026-03-21T02:36:29.9584634Z env:
+2026-03-21T02:36:29.9584814Z   HAS_SECRETS: false
+2026-03-21T02:36:29.9585112Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:29.9585576Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.15/x64/lib/pkgconfig
+2026-03-21T02:36:29.9586003Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:29.9586382Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:29.9586762Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:29.9587165Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.15/x64/lib
+2026-03-21T02:36:29.9587562Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-03-21T02:36:29.9587930Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-03-21T02:36:29.9588255Z ##[endgroup]
+2026-03-21T02:36:30.0061428Z Using CPython 3.11.15 interpreter at: /opt/hostedtoolcache/Python/3.11.15/x64/bin/python3.11
+2026-03-21T02:36:30.0062087Z Creating virtual environment at: .venv
+2026-03-21T02:36:30.0238398Z Resolved 260 packages in 1ms
+2026-03-21T02:36:30.0420807Z    Building fastapi @ file:///home/runner/work/fastapi/fastapi
+2026-03-21T02:36:30.0611245Z Downloading ty (10.2MiB)
+2026-03-21T02:36:30.0618635Z Downloading hf-xet (3.2MiB)
+2026-03-21T02:36:30.0619406Z Downloading pydantic-core (2.0MiB)
+2026-03-21T02:36:30.0708413Z Downloading tiktoken (1.1MiB)
+2026-03-21T02:36:30.0711667Z Downloading cryptography (4.3MiB)
+2026-03-21T02:36:30.0714276Z Downloading uvloop (3.6MiB)
+2026-03-21T02:36:30.0715273Z Downloading aiohttp (1.7MiB)
+2026-03-21T02:36:30.0718323Z Downloading pynacl (1.3MiB)
+2026-03-21T02:36:30.0722012Z Downloading beartype (1.3MiB)
+2026-03-21T02:36:30.0722496Z Downloading grpcio (6.4MiB)
+2026-03-21T02:36:30.0724150Z Downloading pygments (1.2MiB)
+2026-03-21T02:36:30.0726010Z Downloading temporalio (11.6MiB)
+2026-03-21T02:36:30.0727881Z Downloading mkdocs-material (8.9MiB)
+2026-03-21T02:36:30.0731244Z Downloading tokenizers (3.1MiB)
+2026-03-21T02:36:30.0735084Z Downloading botocore (13.9MiB)
+2026-03-21T02:36:30.0737153Z Downloading pillow (6.7MiB)
+2026-03-21T02:36:30.0742177Z Downloading babel (9.7MiB)
+2026-03-21T02:36:30.0747836Z Downloading black (1.7MiB)
+2026-03-21T02:36:30.0749936Z Downloading playwright (44.1MiB)
+2026-03-21T02:36:30.0754740Z Downloading sqlalchemy (3.2MiB)
+2026-03-21T02:36:30.0757551Z Downloading openai (1.0MiB)
+2026-03-21T02:36:30.0780372Z Downloading prek (4.6MiB)
+2026-03-21T02:36:30.0784695Z Downloading fastavro (3.3MiB)
+2026-03-21T02:36:30.0862446Z Downloading mkdocs (3.7MiB)
+2026-03-21T02:36:30.0892503Z Downloading lupa (2.0MiB)
+2026-03-21T02:36:30.0895047Z Downloading ruff (10.6MiB)
+2026-03-21T02:36:30.0897567Z Downloading mypy (12.8MiB)
+2026-03-21T02:36:30.7238154Z  Downloaded tiktoken
+2026-03-21T02:36:30.9607600Z  Downloaded pynacl
+2026-03-21T02:36:30.9874849Z  Downloaded pygments
+2026-03-21T02:36:31.0387693Z  Downloaded aiohttp
+2026-03-21T02:36:31.1029827Z  Downloaded pydantic-core
+2026-03-21T02:36:31.1409539Z  Downloaded lupa
+2026-03-21T02:36:31.2508160Z  Downloaded beartype
+2026-03-21T02:36:31.2552321Z  Downloaded black
+2026-03-21T02:36:31.5142615Z  Downloaded hf-xet
+2026-03-21T02:36:31.5144047Z  Downloaded tokenizers
+2026-03-21T02:36:31.6868036Z  Downloaded fastavro
+2026-03-21T02:36:31.7197229Z  Downloaded sqlalchemy
+2026-03-21T02:36:31.7471188Z  Downloaded uvloop
+2026-03-21T02:36:31.7500724Z  Downloaded mkdocs
+2026-03-21T02:36:31.8140309Z  Downloaded prek
+2026-03-21T02:36:31.8991210Z  Downloaded cryptography
+2026-03-21T02:36:32.0328207Z  Downloaded grpcio
+2026-03-21T02:36:32.0390116Z  Downloaded pillow
+2026-03-21T02:36:32.1070166Z  Downloaded openai
+2026-03-21T02:36:32.6276574Z  Downloaded ty
+2026-03-21T02:36:32.6362622Z  Downloaded ruff
+2026-03-21T02:36:32.8873157Z  Downloaded babel
+2026-03-21T02:36:33.1395186Z       Built fastapi @ file:///home/runner/work/fastapi/fastapi
+2026-03-21T02:36:33.1616919Z  Downloaded temporalio
+2026-03-21T02:36:33.6806147Z  Downloaded botocore
+2026-03-21T02:36:33.7758376Z  Downloaded playwright
+2026-03-21T02:36:33.8152862Z  Downloaded mypy
+2026-03-21T02:36:35.1317850Z  Downloaded mkdocs-material
+2026-03-21T02:36:35.1320191Z Prepared 254 packages in 5.10s
+2026-03-21T02:36:35.6677041Z Installed 254 packages in 535ms
+2026-03-21T02:36:35.6681463Z  + a2wsgi==1.10.10
+2026-03-21T02:36:35.6681824Z  + ag-ui-protocol==0.1.10
+2026-03-21T02:36:35.6682226Z  + aiohappyeyeballs==2.6.1
+2026-03-21T02:36:35.6682613Z  + aiohttp==3.13.3
+2026-03-21T02:36:35.6683106Z  + aiosignal==1.4.0
+2026-03-21T02:36:35.6683445Z  + annotated-doc==0.0.4
+2026-03-21T02:36:35.6683820Z  + annotated-types==0.7.0
+2026-03-21T02:36:35.6684180Z  + anthropic==0.83.0
+2026-03-21T02:36:35.6684508Z  + anyio==4.12.1
+2026-03-21T02:36:35.6684829Z  + argcomplete==3.6.3
+2026-03-21T02:36:35.6685183Z  + argon2-cffi==25.1.0
+2026-03-21T02:36:35.6685587Z  + argon2-cffi-bindings==25.1.0
+2026-03-21T02:36:35.6685987Z  + asttokens==3.0.1
+2026-03-21T02:36:35.6686304Z  + attrs==25.4.0
+2026-03-21T02:36:35.6686614Z  + authlib==1.6.9
+2026-03-21T02:36:35.6686936Z  + babel==2.18.0
+2026-03-21T02:36:35.6687273Z  + backports-tarfile==1.2.0
+2026-03-21T02:36:35.6687686Z  + backrefs==6.1
+2026-03-21T02:36:35.6688298Z  + beartype==0.22.9
+2026-03-21T02:36:35.6688837Z  + black==26.3.1
+2026-03-21T02:36:35.6689256Z  + blinker==1.9.0
+2026-03-21T02:36:35.6689806Z  + boto3==1.42.43
+2026-03-21T02:36:35.6690299Z  + botocore==1.42.43
+2026-03-21T02:36:35.6690783Z  + cachetools==7.0.0
+2026-03-21T02:36:35.6691388Z  + cairocffi==1.7.1
+2026-03-21T02:36:35.6691911Z  + cairosvg==2.9.0
+2026-03-21T02:36:35.6692347Z  + certifi==2026.1.4
+2026-03-21T02:36:35.6693135Z  + cffi==2.0.0
+2026-03-21T02:36:35.6693501Z  + charset-normalizer==3.4.4
+2026-03-21T02:36:35.6694046Z  + click==8.2.1
+2026-03-21T02:36:35.6694587Z  + cloudpickle==3.1.2
+2026-03-21T02:36:35.6695155Z  + cohere==5.20.7
+2026-03-21T02:36:35.6695671Z  + colorama==0.4.6
+2026-03-21T02:36:35.6696130Z  + coverage==7.13.3
+2026-03-21T02:36:35.6696643Z  + croniter==6.0.0
+2026-03-21T02:36:35.6697271Z  + cross-web==0.4.1
+2026-03-21T02:36:35.6697775Z  + cryptography==46.0.5
+2026-03-21T02:36:35.6698164Z  + cssselect2==0.8.0
+2026-03-21T02:36:35.6698780Z  + cyclic==1.0.0
+2026-03-21T02:36:35.6699212Z  + cyclopts==4.5.1
+2026-03-21T02:36:35.6699831Z  + defusedxml==0.7.1
+2026-03-21T02:36:35.6700251Z  + dirty-equals==0.11
+2026-03-21T02:36:35.6700676Z  + diskcache==5.6.3
+2026-03-21T02:36:35.6701204Z  + distro==1.9.0
+2026-03-21T02:36:35.6701704Z  + dnspython==2.8.0
+2026-03-21T02:36:35.6702312Z  + docstring-parser==0.17.0
+2026-03-21T02:36:35.6702895Z  + docutils==0.22.4
+2026-03-21T02:36:35.6703372Z  + email-validator==2.3.0
+2026-03-21T02:36:35.6704046Z  + eval-type-backport==0.3.1
+2026-03-21T02:36:35.6704574Z  + exceptiongroup==1.3.1
+2026-03-21T02:36:35.6705086Z  + execnet==2.1.2
+2026-03-21T02:36:35.6705474Z  + executing==2.2.1
+2026-03-21T02:36:35.6706000Z  + fakeredis==2.33.0
+2026-03-21T02:36:35.6706790Z  + fastapi==0.135.1 (from file:///home/runner/work/fastapi/fastapi)
+2026-03-21T02:36:35.6707380Z  + fastapi-cli==0.0.20
+2026-03-21T02:36:35.6707757Z  + fastapi-cloud-cli==0.11.0
+2026-03-21T02:36:35.6708160Z  + fastar==0.8.0
+2026-03-21T02:36:35.6708748Z  + fastavro==1.12.1
+2026-03-21T02:36:35.6709227Z  + fastmcp==2.14.5
+2026-03-21T02:36:35.6709795Z  + filelock==3.20.3
+2026-03-21T02:36:35.6710229Z  + flask==3.1.3
+2026-03-21T02:36:35.6710710Z  + frozenlist==1.8.0
+2026-03-21T02:36:35.6711233Z  + fsspec==2026.2.0
+2026-03-21T02:36:35.6711756Z  + genai-prices==0.0.52
+2026-03-21T02:36:35.6712253Z  + ghp-import==2.1.0
+2026-03-21T02:36:35.6712908Z  + gitdb==4.0.12
+2026-03-21T02:36:35.6713476Z  + gitpython==3.1.46
+2026-03-21T02:36:35.6714045Z  + google-auth==2.48.0
+2026-03-21T02:36:35.6714570Z  + google-genai==1.62.0
+2026-03-21T02:36:35.6715117Z  + googleapis-common-protos==1.72.0
+2026-03-21T02:36:35.6715656Z  + graphql-core==3.2.7
+2026-03-21T02:36:35.6716133Z  + greenlet==3.3.1
+2026-03-21T02:36:35.6716919Z  + griffe-typingdoc==0.3.1
+2026-03-21T02:36:35.6717385Z  + griffe-warnings-deprecated==1.1.1
+2026-03-21T02:36:35.6717831Z  + griffelib==2.0.0
+2026-03-21T02:36:35.6718421Z  + groq==1.0.0
+2026-03-21T02:36:35.6718903Z  + grpcio==1.78.0
+2026-03-21T02:36:35.6719444Z  + h11==0.16.0
+2026-03-21T02:36:35.6719974Z  + hf-xet==1.2.0
+2026-03-21T02:36:35.6720526Z  + hjson==3.1.0
+2026-03-21T02:36:35.6721024Z  + httpcore==1.0.9
+2026-03-21T02:36:35.6721645Z  + httptools==0.7.1
+2026-03-21T02:36:35.6722172Z  + httpx==0.28.1
+2026-03-21T02:36:35.6722859Z  + httpx-sse==0.4.3
+2026-03-21T02:36:35.6723364Z  + huggingface-hub==1.4.1
+2026-03-21T02:36:35.6723816Z  + idna==3.11
+2026-03-21T02:36:35.6724445Z  + importlib-metadata==8.7.1
+2026-03-21T02:36:35.6724825Z  + iniconfig==2.3.0
+2026-03-21T02:36:35.6725290Z  + inline-snapshot==0.31.1
+2026-03-21T02:36:35.6725815Z  + invoke==2.2.1
+2026-03-21T02:36:35.6726386Z  + itsdangerous==2.2.0
+2026-03-21T02:36:35.6726868Z  + jaraco-classes==3.4.0
+2026-03-21T02:36:35.6727350Z  + jaraco-context==6.1.0
+2026-03-21T02:36:35.6727870Z  + jaraco-functools==4.4.0
+2026-03-21T02:36:35.6728457Z  + jeepney==0.9.0
+2026-03-21T02:36:35.6728890Z  + jieba==0.42.1
+2026-03-21T02:36:35.6729361Z  + jinja2==3.1.6
+2026-03-21T02:36:35.6729988Z  + jiter==0.13.0
+2026-03-21T02:36:35.6730524Z  + jmespath==1.1.0
+2026-03-21T02:36:35.6731028Z  + jsonref==1.1.0
+2026-03-21T02:36:35.6731441Z  + jsonschema==4.26.0
+2026-03-21T02:36:35.6731959Z  + jsonschema-path==0.3.4
+2026-03-21T02:36:35.6732464Z  + jsonschema-specifications==2025.9.1
+2026-03-21T02:36:35.6733132Z  + keyring==25.7.0
+2026-03-21T02:36:35.6733631Z  + librt==0.7.8
+2026-03-21T02:36:35.6734116Z  + logfire==4.22.0
+2026-03-21T02:36:35.6734610Z  + logfire-api==4.22.0
+2026-03-21T02:36:35.6735049Z  + lupa==2.6
+2026-03-21T02:36:35.6735551Z  + markdown==3.10.1
+2026-03-21T02:36:35.6736064Z  + markdown-include-variants==0.0.8
+2026-03-21T02:36:35.6736595Z  + markdown-it-py==4.0.0
+2026-03-21T02:36:35.6737093Z  + markupsafe==3.0.3
+2026-03-21T02:36:35.6737576Z  + mcp==1.26.0
+2026-03-21T02:36:35.6738173Z  + mdurl==0.1.2
+2026-03-21T02:36:35.6738617Z  + mdx-include==1.4.2
+2026-03-21T02:36:35.6739085Z  + mergedeep==1.3.4
+2026-03-21T02:36:35.6739619Z  + mistralai==1.9.11
+2026-03-21T02:36:35.6740197Z  + mkdocs==1.6.1
+2026-03-21T02:36:35.6740646Z  + mkdocs-autorefs==1.4.3
+2026-03-21T02:36:35.6741246Z  + mkdocs-get-deps==0.2.0
+2026-03-21T02:36:35.6741782Z  + mkdocs-macros-plugin==1.5.0
+2026-03-21T02:36:35.6742199Z  + mkdocs-material==9.7.1
+2026-03-21T02:36:35.6742848Z  + mkdocs-material-extensions==1.3.1
+2026-03-21T02:36:35.6743483Z  + mkdocs-redirects==1.2.2
+2026-03-21T02:36:35.6743915Z  + mkdocstrings==1.0.2
+2026-03-21T02:36:35.6744528Z  + mkdocstrings-python==2.0.3
+2026-03-21T02:36:35.6744955Z  + more-itertools==10.8.0
+2026-03-21T02:36:35.6745437Z  + multidict==6.7.1
+2026-03-21T02:36:35.6746031Z  + mypy==1.19.1
+2026-03-21T02:36:35.6746500Z  + mypy-extensions==1.1.0
+2026-03-21T02:36:35.6747008Z  + nexus-rpc==1.2.0
+2026-03-21T02:36:35.6747618Z  + openai==2.17.0
+2026-03-21T02:36:35.6748048Z  + openapi-pydantic==0.5.1
+2026-03-21T02:36:35.6748588Z  + opentelemetry-api==1.39.1
+2026-03-21T02:36:35.6749282Z  + opentelemetry-exporter-otlp-proto-common==1.39.1
+2026-03-21T02:36:35.6749906Z  + opentelemetry-exporter-otlp-proto-http==1.39.1
+2026-03-21T02:36:35.6750468Z  + opentelemetry-instrumentation==0.60b1
+2026-03-21T02:36:35.6751003Z  + opentelemetry-instrumentation-httpx==0.60b1
+2026-03-21T02:36:35.6751510Z  + opentelemetry-proto==1.39.1
+2026-03-21T02:36:35.6751926Z  + opentelemetry-sdk==1.39.1
+2026-03-21T02:36:35.6752381Z  + opentelemetry-semantic-conventions==0.60b1
+2026-03-21T02:36:35.6753037Z  + opentelemetry-util-http==0.60b1
+2026-03-21T02:36:35.6753456Z  + orjson==3.11.7
+2026-03-21T02:36:35.6754039Z  + outcome==1.3.0.post0
+2026-03-21T02:36:35.6754389Z  + packaging==25.0
+2026-03-21T02:36:35.6754846Z  + paginate==0.5.7
+2026-03-21T02:36:35.6755329Z  + pathable==0.4.4
+2026-03-21T02:36:35.6755953Z  + pathspec==1.0.4
+2026-03-21T02:36:35.6756433Z  + pathvalidate==3.3.1
+2026-03-21T02:36:35.6757131Z  + pillow==12.1.1
+2026-03-21T02:36:35.6757486Z  + platformdirs==4.5.1
+2026-03-21T02:36:35.6757906Z  + playwright==1.58.0
+2026-03-21T02:36:35.6758497Z  + pluggy==1.6.0
+2026-03-21T02:36:35.6758938Z  + prek==0.3.2
+2026-03-21T02:36:35.6759602Z  + prometheus-client==0.24.1
+2026-03-21T02:36:35.6760142Z  + prompt-toolkit==3.0.52
+2026-03-21T02:36:35.6760524Z  + propcache==0.4.1
+2026-03-21T02:36:35.6761042Z  + protobuf==6.33.5
+2026-03-21T02:36:35.6761634Z  + psutil==7.2.2
+2026-03-21T02:36:35.6762076Z  + pwdlib==0.3.0
+2026-03-21T02:36:35.6762625Z  + py-key-value-aio==0.3.0
+2026-03-21T02:36:35.6763335Z  + py-key-value-shared==0.3.0
+2026-03-21T02:36:35.6763868Z  + pyasn1==0.6.3
+2026-03-21T02:36:35.6764305Z  + pyasn1-modules==0.4.2
+2026-03-21T02:36:35.6764704Z  + pycparser==3.0
+2026-03-21T02:36:35.6765220Z  + pydantic==2.12.5
+2026-03-21T02:36:35.6765734Z  + pydantic-ai==1.63.0
+2026-03-21T02:36:35.6766210Z  + pydantic-ai-slim==1.63.0
+2026-03-21T02:36:35.6766833Z  + pydantic-core==2.41.5
+2026-03-21T02:36:35.6767373Z  + pydantic-evals==1.63.0
+2026-03-21T02:36:35.6767817Z  + pydantic-extra-types==2.11.0
+2026-03-21T02:36:35.6768313Z  + pydantic-graph==1.63.0
+2026-03-21T02:36:35.6768961Z  + pydantic-settings==2.12.0
+2026-03-21T02:36:35.6769339Z  + pydocket==0.17.5
+2026-03-21T02:36:35.6769875Z  + pyee==13.0.0
+2026-03-21T02:36:35.6770460Z  + pygithub==2.8.1
+2026-03-21T02:36:35.6770966Z  + pygments==2.19.2
+2026-03-21T02:36:35.6771511Z  + pyjwt==2.12.0
+2026-03-21T02:36:35.6771936Z  + pymdown-extensions==10.20.1
+2026-03-21T02:36:35.6772395Z  + pynacl==1.6.2
+2026-03-21T02:36:35.6773033Z  + pyperclip==1.11.0
+2026-03-21T02:36:35.6773555Z  + pytest==9.0.2
+2026-03-21T02:36:35.6774143Z  + pytest-codspeed==4.3.0
+2026-03-21T02:36:35.6774564Z  + pytest-cov==7.0.0
+2026-03-21T02:36:35.6775079Z  + pytest-sugar==1.1.1
+2026-03-21T02:36:35.6775566Z  + pytest-timeout==2.4.0
+2026-03-21T02:36:35.6776136Z  + pytest-xdist==3.8.0
+2026-03-21T02:36:35.6776719Z  + python-dateutil==2.9.0.post0
+2026-03-21T02:36:35.6777221Z  + python-dotenv==1.2.1
+2026-03-21T02:36:35.6777763Z  + python-json-logger==4.0.0
+2026-03-21T02:36:35.6778233Z  + python-multipart==0.0.22
+2026-03-21T02:36:35.6778735Z  + python-slugify==8.0.4
+2026-03-21T02:36:35.6779238Z  + pytokens==0.4.1
+2026-03-21T02:36:35.6779654Z  + pytz==2025.2
+2026-03-21T02:36:35.6780138Z  + pyyaml==6.0.3
+2026-03-21T02:36:35.6780666Z  + pyyaml-env-tag==1.1
+2026-03-21T02:36:35.6781252Z  + rcslice==1.1.0
+2026-03-21T02:36:35.6781649Z  + redis==7.1.0
+2026-03-21T02:36:35.6782177Z  + referencing==0.36.2
+2026-03-21T02:36:35.6782915Z  + regex==2026.1.15
+2026-03-21T02:36:35.6783324Z  + requests==2.32.5
+2026-03-21T02:36:35.6783864Z  + rich==14.3.2
+2026-03-21T02:36:35.6784477Z  + rich-rst==1.3.2
+2026-03-21T02:36:35.6784974Z  + rich-toolkit==0.18.1
+2026-03-21T02:36:35.6785400Z  + rignore==0.7.6
+2026-03-21T02:36:35.6786021Z  + rpds-py==0.30.0
+2026-03-21T02:36:35.6786486Z  + rsa==4.9.1
+2026-03-21T02:36:35.6787085Z  + ruff==0.15.0
+2026-03-21T02:36:35.6787587Z  + s3transfer==0.16.0
+2026-03-21T02:36:35.6788060Z  + secretstorage==3.5.0
+2026-03-21T02:36:35.6788525Z  + sentry-sdk==2.52.0
+2026-03-21T02:36:35.6789094Z  + shellingham==1.5.4
+2026-03-21T02:36:35.6789570Z  + six==1.17.0
+2026-03-21T02:36:35.6790156Z  + smmap==5.0.2
+2026-03-21T02:36:35.6790677Z  + sniffio==1.3.1
+2026-03-21T02:36:35.6791191Z  + sortedcontainers==2.4.0
+2026-03-21T02:36:35.6791640Z  + sqlalchemy==2.0.46
+2026-03-21T02:36:35.6792099Z  + sqlmodel==0.0.32
+2026-03-21T02:36:35.6792786Z  + sse-starlette==3.2.0
+2026-03-21T02:36:35.6793258Z  + starlette==0.52.1
+2026-03-21T02:36:35.6793943Z  + strawberry-graphql==0.307.1
+2026-03-21T02:36:35.6794481Z  + super-collections==0.6.2
+2026-03-21T02:36:35.6794969Z  + temporalio==1.20.0
+2026-03-21T02:36:35.6795493Z  + tenacity==9.1.3
+2026-03-21T02:36:35.6795991Z  + termcolor==3.3.0
+2026-03-21T02:36:35.6796452Z  + text-unidecode==1.3
+2026-03-21T02:36:35.6797043Z  + tiktoken==0.12.0
+2026-03-21T02:36:35.6797454Z  + tinycss2==1.5.1
+2026-03-21T02:36:35.6798000Z  + tokenizers==0.22.2
+2026-03-21T02:36:35.6798460Z  + tqdm==4.67.3
+2026-03-21T02:36:35.6799231Z  + trio==0.32.0
+2026-03-21T02:36:35.6799578Z  + ty==0.0.21
+2026-03-21T02:36:35.6800143Z  + typer==0.24.1
+2026-03-21T02:36:35.6800571Z  + typer-slim==0.21.2
+2026-03-21T02:36:35.6801180Z  + types-orjson==3.6.2
+2026-03-21T02:36:35.6801701Z  + types-protobuf==6.32.1.20251210
+2026-03-21T02:36:35.6802308Z  + types-requests==2.32.4.20260107
+2026-03-21T02:36:35.6802970Z  + types-ujson==5.10.0.20250822
+2026-03-21T02:36:35.6803462Z  + typing-extensions==4.15.0
+2026-03-21T02:36:35.6803957Z  + typing-inspection==0.4.2
+2026-03-21T02:36:35.6804421Z  + ujson==5.12.0
+2026-03-21T02:36:35.6805003Z  + urllib3==2.6.3
+2026-03-21T02:36:35.6805547Z  + uvicorn==0.40.0
+2026-03-21T02:36:35.6805965Z  + uvloop==0.22.1
+2026-03-21T02:36:35.6806475Z  + watchdog==6.0.0
+2026-03-21T02:36:35.6807008Z  + watchfiles==1.1.1
+2026-03-21T02:36:35.6807538Z  + wcwidth==0.5.3
+2026-03-21T02:36:35.6808044Z  + webencodings==0.5.1
+2026-03-21T02:36:35.6808524Z  + websockets==15.0.1
+2026-03-21T02:36:35.6809008Z  + werkzeug==3.1.6
+2026-03-21T02:36:35.6809670Z  + wrapt==1.17.3
+2026-03-21T02:36:35.6810093Z  + xai-sdk==1.6.1
+2026-03-21T02:36:35.6810563Z  + yarl==1.22.0
+2026-03-21T02:36:35.6811090Z  + zipp==3.23.0
+2026-03-21T02:36:35.6924577Z ##[group]Run uvx prek run --from-ref origin/${GITHUB_BASE_REF} --to-ref HEAD --show-diff-on-failure
+2026-03-21T02:36:35.6925294Z [36;1muvx prek run --from-ref origin/${GITHUB_BASE_REF} --to-ref HEAD --show-diff-on-failure[0m
+2026-03-21T02:36:35.6976994Z shell: /usr/bin/bash -e {0}
+2026-03-21T02:36:35.6977250Z env:
+2026-03-21T02:36:35.6977438Z   HAS_SECRETS: false
+2026-03-21T02:36:35.6977721Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:35.6978162Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.15/x64/lib/pkgconfig
+2026-03-21T02:36:35.6978585Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:35.6978957Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:35.6979336Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:35.6979731Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.15/x64/lib
+2026-03-21T02:36:35.6980173Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-03-21T02:36:35.6980559Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-03-21T02:36:35.6980852Z ##[endgroup]
+2026-03-21T02:36:35.8376763Z Downloading prek (5.5MiB)
+2026-03-21T02:36:35.8837462Z  Downloaded prek
+2026-03-21T02:36:35.8860526Z Installed 1 package in 2ms
+2026-03-21T02:36:37.5631728Z check for added large files..............................................Passed
+2026-03-21T02:36:37.5632574Z check toml...........................................(no files to check)Skipped
+2026-03-21T02:36:37.5633542Z check yaml...........................................(no files to check)Skipped
+2026-03-21T02:36:37.5695084Z fix end of files.........................................................Passed
+2026-03-21T02:36:37.5752429Z trim trailing whitespace.................................................Passed
+2026-03-21T02:36:37.6333081Z ruff check...............................................................Passed
+2026-03-21T02:36:37.6881655Z ruff format..............................................................Failed
+2026-03-21T02:36:37.6882386Z - hook id: local-ruff-format
+2026-03-21T02:36:37.6883157Z - exit code: 1
+2026-03-21T02:36:37.6883548Z - files were modified by this hook
+2026-03-21T02:36:37.6883860Z 
+2026-03-21T02:36:37.6884014Z   1 file reformatted
+2026-03-21T02:36:47.5350070Z mypy check...............................................................Passed
+2026-03-21T02:36:47.7999303Z ty check.................................................................Passed
+2026-03-21T02:36:48.3846929Z add-permalinks-pages.....................................................Passed
+2026-03-21T02:36:48.3847783Z generate README.md from index.md.....................(no files to check)Skipped
+2026-03-21T02:36:48.7388179Z update languages.........................................................Passed
+2026-03-21T02:36:48.7389231Z ensure non-translated files are not modified.........(no files to check)Skipped
+2026-03-21T02:36:48.7391148Z fix translations.....................................(no files to check)Skipped
+2026-03-21T02:36:48.7391719Z 
+2026-03-21T02:36:48.7391912Z hint: Some hooks made changes to the files.
+2026-03-21T02:36:48.7392577Z If you are seeing this message in CI, reproduce locally with: `prek run --all-files`
+2026-03-21T02:36:48.7393715Z To run prek as part of Git workflow, use `prek install` to set up Git shims.
+2026-03-21T02:36:48.7394227Z 
+2026-03-21T02:36:48.7394436Z All changes made by hooks:
+2026-03-21T02:36:48.7447206Z diff --git a/tests/test_ambiguous_params.py b/tests/test_ambiguous_params.py
+2026-03-21T02:36:48.7447934Z index 47106aca7..43f9c0589 100644
+2026-03-21T02:36:48.7448383Z --- a/tests/test_ambiguous_params.py
+2026-03-21T02:36:48.7448882Z +++ b/tests/test_ambiguous_params.py
+2026-03-21T02:36:48.7449408Z @@ -73,6 +73,7 @@ def test_multiple_annotations():
+2026-03-21T02:36:48.7450056Z      response = client.get("/multi-query", params={"foo": "1"})
+2026-03-21T02:36:48.7450442Z      assert response.status_code == 422
+2026-03-21T02:36:48.7450740Z  
+2026-03-21T02:36:48.7451255Z +
+2026-03-21T02:36:48.7451568Z  def test_query_invalid_type():
+2026-03-21T02:36:48.7451860Z      app = FastAPI()
+2026-03-21T02:36:48.7452105Z  
+2026-03-21T02:36:48.7507525Z ##[error]Process completed with exit code 1.
+2026-03-21T02:36:48.7579787Z ##[group]Run pre-commit-ci/lite-action@v1.1.0
+2026-03-21T02:36:48.7580116Z with:
+2026-03-21T02:36:48.7580306Z   msg: 🎨 Auto format
+2026-03-21T02:36:48.7580510Z env:
+2026-03-21T02:36:48.7580680Z   HAS_SECRETS: false
+2026-03-21T02:36:48.7580953Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:48.7581378Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.15/x64/lib/pkgconfig
+2026-03-21T02:36:48.7581801Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:48.7582181Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:48.7582547Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:48.7583151Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.15/x64/lib
+2026-03-21T02:36:48.7583544Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-03-21T02:36:48.7583904Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-03-21T02:36:48.7584225Z ##[endgroup]
+2026-03-21T02:36:48.8280902Z tests/test_ambiguous_params.py: needs update
+2026-03-21T02:36:48.8341878Z fetching pr...
+2026-03-21T02:36:50.0066911Z saving artifact...
+2026-03-21T02:36:50.5782222Z artifact published!
+2026-03-21T02:36:50.5915897Z ##[group]Run exit 1
+2026-03-21T02:36:50.5916234Z [36;1mexit 1[0m
+2026-03-21T02:36:50.5984349Z shell: /usr/bin/bash -e {0}
+2026-03-21T02:36:50.5984597Z env:
+2026-03-21T02:36:50.5984780Z   HAS_SECRETS: false
+2026-03-21T02:36:50.5985074Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:50.5985515Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.15/x64/lib/pkgconfig
+2026-03-21T02:36:50.5985939Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:50.5986320Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:50.5986710Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.15/x64
+2026-03-21T02:36:50.5987101Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.15/x64/lib
+2026-03-21T02:36:50.5987522Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-03-21T02:36:50.5987919Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-03-21T02:36:50.5988274Z   PRE_COMMIT_CI_LITE_ARTIFACT: true
+2026-03-21T02:36:50.5988529Z ##[endgroup]
+2026-03-21T02:36:50.6059046Z ##[error]Process completed with exit code 1.
+2026-03-21T02:36:50.6095573Z Post job cleanup.
+2026-03-21T02:36:50.6425018Z Post job cleanup.
+2026-03-21T02:36:50.7213607Z [command]/usr/bin/git version
+2026-03-21T02:36:50.7250653Z git version 2.53.0
+2026-03-21T02:36:50.7288775Z Temporarily overriding HOME='/home/runner/work/_temp/e90aadf9-7e17-4d04-abb1-5ecc31e52e5e' before making global git config changes
+2026-03-21T02:36:50.7289858Z Adding repository directory to the temporary git global config as a safe directory
+2026-03-21T02:36:50.7294358Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fastapi/fastapi
+2026-03-21T02:36:50.7331006Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-03-21T02:36:50.7366150Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-03-21T02:36:50.7645005Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-03-21T02:36:50.7669147Z http.https://github.com/.extraheader
+2026-03-21T02:36:50.7679934Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-03-21T02:36:50.7714591Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-03-21T02:36:50.7964046Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-03-21T02:36:50.7997117Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-03-21T02:36:50.8357715Z Cleaning up orphan processes
+2026-03-21T02:36:50.8638650Z ##[warning]Node.js 20 actions are deprecated. The following actions are running on Node.js 20 and may not work as expected: pre-commit-ci/lite-action@v1.1.0. Actions will be forced to run with Node.js 24 by default starting June 2nd, 2026. Please check if updated versions of these actions are available that support Node.js 24. To opt into Node.js 24 now, set the FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true environment variable on the runner or in your workflow file. Once Node.js 24 becomes the default, you can temporarily opt out by setting ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

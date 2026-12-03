@@ -1,0 +1,57 @@
+{
+  "description": "Sample CI failure logs (anonymised), fetched 2026-03-21",
+  "last_green": {
+    "run_id": 23237636566,
+    "sha": "4a246b99390606838815e8e30de4ffc7bd3c8bd9",
+    "created_at": "2026-03-18T09:20:56Z",
+    "workflow": "Example CI"
+  },
+  "failed_runs": [
+    {
+      "run_id": 23293501637,
+      "sha": "8e0faa93d2822e4e6236614ab4634a202789f665",
+      "created_at": "2026-03-19T11:51:26Z",
+      "workflow": "Example CI",
+      "failed_job": {
+        "job_id": 67734795244,
+        "name": "Backend Lint",
+        "failure_reason": "Black formatter: 2 files would be reformatted (app/api/auth.py, tests/core/test_posthog.py)"
+      },
+      "fixtures": {
+        "log": "logs/log-job-67734795244.txt"
+      }
+    },
+    {
+      "run_id": 23298275686,
+      "sha": "6f339e87d2037742045f84178fb90895a7dc0c9d",
+      "created_at": "2026-03-19T13:53:44Z",
+      "workflow": "Example CI",
+      "failed_job": {
+        "job_id": 67751717878,
+        "name": "Backend Tests",
+        "failure_reason": "uv install error: markupsafe==3.0.3 from PyTorch CPU index has no wheel for cp312 (only cp314)"
+      },
+      "fixtures": {
+        "log": "logs/log-job-67751717878.txt"
+      }
+    },
+    {
+      "run_id": 23298647653,
+      "sha": "c82c32b8893be43b339215462d6b764a3c5cac51",
+      "created_at": "2026-03-19T14:02:05Z",
+      "workflow": "Example CI",
+      "failed_job": {
+        "job_id": 67753088432,
+        "name": "Backend Tests",
+        "failure_reason": "uv install error: pymupdf==1.27.2.2 has no wheel for manylinux_2_39_x86_64 (only macosx_10_9_x86_64)"
+      },
+      "fixtures": {
+        "log": "logs/log-job-67753088432.txt"
+      }
+    }
+  ],
+  "inter_failure_comparisons": [
+    "commits/compare-23293501637-to-23298275686.json",
+    "commits/compare-23293501637-to-23298647653.json"
+  ]
+}

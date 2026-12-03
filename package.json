@@ -1,0 +1,29 @@
+{
+  "name": "ci-culprit-scout",
+  "main": "./index.ts",
+  "module": "./index.ts",
+  "types": "./index.ts",
+  "scripts": {
+    "typecheck": "bun x tsc --noEmit",
+    "eval:proven-benchmark": "bun run evals/score-proven-benchmark.ts",
+    "eval:benchmark-evidence": "bun run evals/generate-benchmark-evidence-index.ts",
+    "ground-truth": "bun run .claude/skills/ci-ground-truth/scripts/find-ground-truth.ts",
+    "triage:finalize": "bun run .claude/skills/ci-culprit-scout/scripts/finalize-triage.ts"
+  },
+  "exports": {
+    ".": "./index.ts"
+  },
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^25.5.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@octokit/rest": "^22.0.1",
+    "posthog-node": "^5.28.5"
+  }
+}

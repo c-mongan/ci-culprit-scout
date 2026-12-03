@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "description": "Default benchmark repo set for ci-benchmark skill. Covers 10 languages, 3 complexity tiers, diverse failure types.",
+  "repos": [
+    {
+      "name": "denoland/deno",
+      "language": "Rust",
+      "complexity": "high",
+      "ci_notes": "Multi-platform matrix (Linux/macOS/Windows), Rust + V8 build, ~5600 failures",
+      "expected_failure_types": ["code-break", "infra", "intermittent"],
+      "size": "large"
+    },
+    {
+      "name": "django/django",
+      "language": "Python",
+      "complexity": "high",
+      "ci_notes": "Matrix across Python versions + DB backends (SQLite/PostgreSQL/MySQL), ~3000 failures",
+      "expected_failure_types": ["code-break", "environment", "intermittent"],
+      "size": "large"
+    },
+    {
+      "name": "spring-projects/spring-boot",
+      "language": "Java",
+      "complexity": "high",
+      "ci_notes": "Gradle-based, multi-module, integration tests with embedded servers, ~1800 failures",
+      "expected_failure_types": ["code-break", "environment", "infra"],
+      "size": "large"
+    },
+    {
+      "name": "laravel/framework",
+      "language": "PHP",
+      "complexity": "medium",
+      "ci_notes": "PHPUnit matrix across PHP versions, ~4500 failures",
+      "expected_failure_types": ["code-break", "environment", "intermittent"],
+      "size": "medium"
+    },
+    {
+      "name": "rails/rails",
+      "language": "Ruby",
+      "complexity": "high",
+      "ci_notes": "Matrix across Ruby versions + DB backends, multi-gem monorepo, ~550 failures",
+      "expected_failure_types": ["code-break", "environment", "intermittent"],
+      "size": "large"
+    },
+    {
+      "name": "hashicorp/terraform",
+      "language": "Go",
+      "complexity": "high",
+      "ci_notes": "Go tests, acceptance tests with cloud providers, Docker builds, ~3700 failures",
+      "expected_failure_types": ["code-break", "infra", "environment"],
+      "size": "large"
+    },
+    {
+      "name": "llvm/llvm-project",
+      "language": "C++",
+      "complexity": "high",
+      "ci_notes": "Massive monorepo, CMake-based, cross-platform builds, ~29000 failures",
+      "expected_failure_types": ["code-break", "infra", "environment", "intermittent"],
+      "size": "monorepo"
+    },
+    {
+      "name": "home-assistant/core",
+      "language": "Python",
+      "complexity": "high",
+      "ci_notes": "Pytest, Docker, integration tests with IoT device mocks, ~19000 failures",
+      "expected_failure_types": ["code-break", "environment", "intermittent", "infra"],
+      "size": "large"
+    },
+    {
+      "name": "vitejs/vite",
+      "language": "TypeScript",
+      "complexity": "medium",
+      "ci_notes": "Node.js matrix, Playwright E2E tests, ~1800 failures",
+      "expected_failure_types": ["code-break", "intermittent", "environment"],
+      "size": "medium"
+    },
+    {
+      "name": "SeleniumHQ/selenium",
+      "language": "Java",
+      "complexity": "high",
+      "ci_notes": "Multi-language (Java/Python/Ruby/JS/C#), browser matrix, Docker grid, ~6100 failures",
+      "expected_failure_types": ["intermittent", "infra", "code-break", "environment"],
+      "size": "large"
+    },
+    {
+      "name": "containerd/containerd",
+      "language": "Go",
+      "complexity": "high",
+      "ci_notes": "Go tests + integration tests with container runtimes, multi-platform, ~6400 failures",
+      "expected_failure_types": ["infra", "code-break", "intermittent"],
+      "size": "large"
+    },
+    {
+      "name": "biomejs/biome",
+      "language": "Rust",
+      "complexity": "medium",
+      "ci_notes": "Rust CI, cross-platform, WASM builds, ~5800 failures",
+      "expected_failure_types": ["code-break", "environment", "infra"],
+      "size": "medium"
+    },
+    {
+      "name": "gradle/gradle",
+      "language": "Java",
+      "complexity": "high",
+      "ci_notes": "Self-bootstrapping build tool, Kotlin/Java mix, massive test suite, ~6000 failures",
+      "expected_failure_types": ["code-break", "intermittent", "infra", "environment"],
+      "size": "large"
+    },
+    {
+      "name": "prometheus/prometheus",
+      "language": "Go",
+      "complexity": "medium",
+      "ci_notes": "Go tests, Docker image builds, cross-platform binaries, ~6300 failures",
+      "expected_failure_types": ["code-break", "infra", "environment"],
+      "size": "medium"
+    },
+    {
+      "name": "vapor/vapor",
+      "language": "Swift",
+      "complexity": "medium",
+      "ci_notes": "Swift Package Manager, Linux + macOS matrix, ~157 failures",
+      "expected_failure_types": ["code-break", "environment", "infra"],
+      "size": "medium"
+    },
+    {
+      "name": "sveltejs/svelte",
+      "language": "TypeScript",
+      "complexity": "medium",
+      "ci_notes": "Node.js tests, Playwright, compiler tests, ~2500 failures",
+      "expected_failure_types": ["code-break", "intermittent", "environment"],
+      "size": "medium"
+    },
+    {
+      "name": "square/okhttp",
+      "language": "Kotlin",
+      "complexity": "medium",
+      "ci_notes": "Gradle, JVM matrix, TLS/networking tests, ~1300 failures",
+      "expected_failure_types": ["code-break", "intermittent", "infra"],
+      "size": "medium"
+    },
+    {
+      "name": "docker/compose",
+      "language": "Go",
+      "complexity": "medium",
+      "ci_notes": "Go tests, Docker-in-Docker integration tests, ~724 failures",
+      "expected_failure_types": ["infra", "code-break", "environment"],
+      "size": "medium"
+    },
+    {
+      "name": "symfony/symfony",
+      "language": "PHP",
+      "complexity": "high",
+      "ci_notes": "Multi-component monorepo, PHP version matrix, ~19600 failures",
+      "expected_failure_types": ["code-break", "environment", "intermittent", "infra"],
+      "size": "large"
+    },
+    {
+      "name": "nushell/nushell",
+      "language": "Rust",
+      "complexity": "medium",
+      "ci_notes": "Rust CI, cross-platform (Linux/macOS/Windows), plugin system, ~1100 failures",
+      "expected_failure_types": ["code-break", "environment", "infra"],
+      "size": "medium"
+    }
+  ],
+  "coverage": {
+    "languages": ["Rust", "Python", "Java", "PHP", "Ruby", "Go", "C++", "TypeScript", "Swift", "Kotlin"],
+    "complexity_tiers": {
+      "high": ["denoland/deno", "django/django", "spring-projects/spring-boot", "rails/rails", "hashicorp/terraform", "llvm/llvm-project", "home-assistant/core", "SeleniumHQ/selenium", "containerd/containerd", "gradle/gradle", "symfony/symfony"],
+      "medium": ["laravel/framework", "vitejs/vite", "biomejs/biome", "prometheus/prometheus", "vapor/vapor", "sveltejs/svelte", "square/okhttp", "docker/compose", "nushell/nushell"]
+    },
+    "failure_type_coverage": {
+      "code-break": "All repos",
+      "infra": "denoland/deno, hashicorp/terraform, llvm/llvm-project, SeleniumHQ/selenium, containerd/containerd, docker/compose, prometheus/prometheus",
+      "intermittent": "django/django, laravel/framework, rails/rails, home-assistant/core, vitejs/vite, SeleniumHQ/selenium, sveltejs/svelte, square/okhttp, gradle/gradle",
+      "environment": "spring-projects/spring-boot, laravel/framework, rails/rails, django/django, biomejs/biome, vapor/vapor, nushell/nushell"
+    },
+    "size_distribution": {
+      "monorepo": ["llvm/llvm-project"],
+      "large": ["denoland/deno", "django/django", "spring-projects/spring-boot", "rails/rails", "hashicorp/terraform", "home-assistant/core", "SeleniumHQ/selenium", "containerd/containerd", "gradle/gradle", "symfony/symfony"],
+      "medium": ["laravel/framework", "vitejs/vite", "biomejs/biome", "prometheus/prometheus", "vapor/vapor", "sveltejs/svelte", "square/okhttp", "docker/compose", "nushell/nushell"]
+    }
+  }
+}
